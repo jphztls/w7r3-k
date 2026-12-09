@@ -47,9 +47,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .btnrow>button.on,.btnrow>button:active{background:var(--ink);color:var(--surface)}
 .top-bd{border-top:1px solid var(--ink)}
 .stn{height:calc(var(--row)*1.6 + 1px)}
-.stn>button{display:flex;align-items:center;justify-content:center;gap:var(--pad)}
-.stn img{width:calc(var(--row)*1.1);height:calc(var(--row)*1.1);border-radius:50%;border:1px solid var(--ink);object-fit:cover;flex:none;background:var(--ink)}
-@media (max-width:520px),(orientation:landscape) and (max-height:500px){.stn>button span{display:none}}
+.stn>button{flex:none!important;display:flex;align-items:center;justify-content:center;padding:0 var(--pad);border:0!important}
+.stn>button+button{border-left:0}
+.stn img{width:calc(var(--row)*1.1);height:calc(var(--row)*1.1);border-radius:50%;object-fit:cover;flex:none;background:var(--ink)}
+.stn>button.favb{margin-left:auto}
 /* disco: gira piano, un giro ogni 12 secondi */
 .stage{flex:1 1 60%;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;container-type:size;padding:var(--sp);--sp:var(--space-3);--npH:calc(var(--fs)*1.6 + var(--lead) + var(--space-3))}
 @media (pointer:coarse){.stage{--sp:var(--space-2);--npH:calc(var(--fs)*1.6 + var(--lead) + var(--space-2))}.np{margin-top:var(--space-2)!important}}
@@ -81,8 +82,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .list .row .fav{flex:none;width:calc(var(--row) + var(--pad));height:100%;margin-right:calc(-1*var(--pad));display:flex;align-items:center;justify-content:center;cursor:pointer}
 .list .row .fav i{display:block;width:var(--dot);height:var(--dot);border:1px solid currentColor;border-radius:50%}
 .list .row .fav.on i{background:currentColor}
-.stn .favb i{display:block;width:calc(var(--row)*1.1);height:calc(var(--row)*1.1);border-radius:50%;border:1px solid currentColor;display:flex;align-items:center;justify-content:center;font-style:normal}
-.stn .favb i::after{content:"";width:var(--dot);height:var(--dot);border-radius:50%;background:currentColor}
+
 .list{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .list .row{cursor:pointer}
 .list .row.on{background:var(--ink);color:var(--surface)}
@@ -475,6 +475,7 @@ async function runSearch(q){
   if(!S.q){S.loading=false;refreshArch();return}
   let w=S.q.split(/\s+/);const hit=STATIONS.find(x=>x.id===norm(w[0])||norm(x.name)===norm(w[0])||norm(x.full)===norm(w[0]));
   if(hit){S.only=hit.id;w=w.slice(1)}
+  else if(view!=="griglia"&&src!=="fav")S.only=src;
   const text=w.join(" "),ids=S.only?[S.only]:STATIONS.map(x=>x.id);
   S.loading=true;refreshArch();
   const res=await Promise.allSettled(ids.map(id=>text?SRCH[id](text):archFirst(id)));
@@ -586,7 +587,7 @@ function renderList(){
     L.innerHTML=h;return;
   }
   if(S.q){
-    let h=S.items.map((it,i)=>archRow(it,`data-sr="${i}"`,true)).join("");
+    let h=S.items.map((it,i)=>archRow(it,`data-sr="${i}"`,!S.only)).join("");
     if(S.loading)h+=`<div class="note">Cerco${S.only?" su "+esc(stOf(S.only).full):" su tutte le radio"}…</div>`;
     else if(!S.items.length)h+=`<div class="note">Nessun risultato.</div>`;
     L.innerHTML=h;return;
@@ -610,8 +611,9 @@ $("#list").addEventListener("click",e=>{
   else if(r.dataset.more)loadMore();
 });
 $$("[data-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;$$("[data-mode]").forEach(x=>x.classList.toggle("on",x===b));$("#list").scrollTop=0;renderList()});
-$("#stn").innerHTML=`<button data-src="fav" class="favb" aria-label="Preferiti"><i></i><span>PREFERITI</span></button>`+STATIONS.map(x=>`<button data-src="${x.id}" aria-label="${esc(x.full)}"><img src="${esc(x.logo)}" alt="" referrerpolicy="no-referrer"><span>${esc(x.name.toUpperCase())}</span></button>`).join("");
-function selStation(id,quiet){src=id==="fav"?"fav":stOf(id).id;store.set("src",src);$$("[data-src]").forEach(x=>x.classList.toggle("on",x.dataset.src===src));$("#list").scrollTop=0;if(!quiet)renderList()}
+$("#stn").innerHTML=STATIONS.map(x=>`<button data-src="${x.id}" aria-label="${esc(x.full)}" title="${esc(x.full)}"><img src="${esc(x.logo)}" alt="" referrerpolicy="no-referrer"></button>`).join("")+`<button data-src="fav" class="favb">PREFERITI</button>`;
+function selStation(id,quiet){const was=src;src=id==="fav"?"fav":stOf(id).id;store.set("src",src);$$("[data-src]").forEach(x=>x.classList.toggle("on",x.dataset.src===src));$("#list").scrollTop=0;
+  if(S.q&&was!==src&&src!=="fav"){runSearch(S.q);return}if(!quiet)renderList()}
 $$("[data-src]").forEach(b=>b.onclick=()=>selStation(b.dataset.src));
 
 setInterval(()=>{$("#clock").textContent=hhmm(new Date())},1000);
@@ -620,7 +622,7 @@ setInterval(()=>{$("#clock").textContent=hhmm(new Date())},1000);
 let view=store.get("view","disco");
 const VIEWS=["disco","griglia","schermo"],VNAME={disco:"DISCO",griglia:"GRIGLIA",schermo:"SCHERMO INTERO"};if(!VIEWS.includes(view))view="disco";
 function setView(v){view=v;store.set("view",v);document.body.classList.toggle("v-griglia",v==="griglia");document.body.classList.toggle("v-schermo",v==="schermo");
-  $("#viewb").textContent=VNAME[v];if(v==="griglia"){renderGrid();centerGrid()}}
+  $("#viewb").textContent=VNAME[v];if(S.q)runSearch(S.q);if(v==="griglia"){renderGrid();centerGrid()}}
 
 $("#viewb").onclick=()=>setView(VIEWS[(VIEWS.indexOf(view)+1)%VIEWS.length]);
 $("#fs-disc").addEventListener("click",()=>$("#play").click());   // a schermo intero il disco della radio fa play/pausa
