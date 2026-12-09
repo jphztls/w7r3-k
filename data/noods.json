@@ -1,6 +1,28 @@
 {
 "shows": [
 {
+"id": "shows/tia-cousins-9th-december-26",
+"t": "Tia Cousins",
+"d": "2026-12-09",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/tia-cousins-9th-december-26/ae8eee1ecc-1796592826/cover-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/tia-cousins-9th-december-26",
+"mc": "",
+"desc": "",
+"tracks": "Leaf Miner & Lily - Red Wash 2\n\nK. Leimer - Assemble and Diffuse\n\nJ.R. Bohannon - Skating\n\nMice Parade - Dasher, Prancer, Donner & Blitzen\n\nSmog - Teenage Spaceship\n\nAmerica - Submarine Ladies\n\nBeulah - Santa Claus Kissed Me\n\nLeonard Cohen - Winter Lady (Album Version)\n\nJohn Fahey - On the Sunny Side of the Ocean\n\nJohn Cale - Hanky Panky Nohow (Remastered 2024)\n\nBonnie Dobson - You Never Wanted Me\n\nPsychic TV - The Orchids\n\nThe Chameleons - P.S. Goodbye",
+"artist": ""
+},
+{
+"id": "shows/noods-x-and1-history-of-and1-9th-december-26",
+"t": "Noods X AND1: History of AND1",
+"d": "2026-12-09",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/noods-x-and1-history-of-and1-9th-december-26/a8c9e941bf-1796592790/cover-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/noods-x-and1-history-of-and1-9th-december-26",
+"mc": "",
+"desc": "J Bandz of Closed Chapters presents the History of AND1, featuring spoken word segments, music from the brand's mixtapes, and audio commercials from the brand's peak, to talk through the history of AND1 from its inception in 1993 to today.",
+"tracks": "M.O.P. - We Run New York (feat. Teflon)\n\nOutkast - So Fresh, So Clean (feat. Snoop Dogg & Sleepy Brown) [Stankonia Radio Remix]\n\nCommon - 1999 (feat. Sadat X) [Radio Version]\n\nCapone-N-Noreaga - Invincible\n\nJust-Ice - Moshitup\n\nDJ Envy featuring 3LW - Can I Talk To U (featuring 3LW)\n\nNaam Brigade - Early in the Game (feat. Freeway)\n\nCommon - 1999\n\nLord Tariq - Cant Stop the Reign\n\nRoyce Da 5'9\" - My Friend\n\nDirtbag - Here We Go (Without Timbaland)\n\nMasta Killa - Old Man (feat. Ol' Dirty Bastard & RZA)",
+"artist": ""
+},
+{
 "id": "shows/fox-mulder-meets-beth-gibbons-w-brussi-9th-december-26",
 "t": "Fox Mulder meets Beth Gibbons w/ Brussi",
 "d": "2026-12-09",
@@ -387,24 +409,6 @@
 }
 ],
 "schedule": [
-{
-"t": "Tia Cousins",
-"s": "2026-12-09T14:00:00.000Z",
-"e": "2026-12-09T15:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-30T14:57:41Z-512x512.jpeg"
-},
-{
-"t": "Zoe Pea",
-"s": "2026-12-09T15:00:00.000Z",
-"e": "2026-12-09T16:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-30T15:04:00Z-512x512.jpeg"
-},
-{
-"t": "Stevie Whisper's Donkeyland (R)",
-"s": "2026-12-09T16:00:00.000Z",
-"e": "2026-12-09T17:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T16:56:47Z-512x512.jpeg"
-},
 {
 "t": "Back To The Future w/ Murphy McFly",
 "s": "2026-12-09T17:00:00.000Z",
