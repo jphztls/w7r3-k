@@ -27,14 +27,14 @@
 *::-webkit-scrollbar{display:none;width:0;height:0}
 html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;background:var(--surface);color:var(--ink);font:400 var(--fs)/var(--row) var(--font-sans)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.app{position:absolute;inset:0;display:grid;grid-template-rows:calc(var(--bar) + env(safe-area-inset-top)) minmax(0,1fr) calc(var(--bar) + env(safe-area-inset-bottom))}
+.app{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:calc(var(--bar) + env(safe-area-inset-top)) minmax(0,1fr) calc(var(--bar) + env(safe-area-inset-bottom))}
 .top,.bot{display:flex;align-items:center;justify-content:space-between;padding:0 var(--sr) 0 var(--sl);white-space:nowrap;gap:var(--space-4)}
 .top{padding-top:env(safe-area-inset-top)}.bot{padding-bottom:env(safe-area-inset-bottom)}
 .dot{display:inline-block;width:var(--dot);height:var(--dot);border:1px solid var(--ink);border-radius:50%;vertical-align:-1px}
 .dot.on{background:var(--ink)}
 #theme{width:var(--row);height:var(--row);display:flex;align-items:center;justify-content:flex-end}
 #theme .dot{background:var(--ink)}
-.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:0;padding:0 var(--sr) 0 var(--sl)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0;padding:0 var(--sr) 0 var(--sl)}
 .pane{display:flex;flex-direction:column;border:1px solid var(--ink);min-height:0;min-width:0;overflow:hidden}
 .pane+.pane{border-left:0}
 .row{display:flex;align-items:center;gap:var(--pad);height:calc(var(--row) + 1px);padding:0 var(--pad);border-bottom:1px solid var(--ink);white-space:nowrap;flex:none;min-width:0}
@@ -94,14 +94,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .list .row .s{flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;font-style:italic}
 .note{padding:calc((var(--row) - var(--lead))/2) var(--pad);line-height:var(--lead);font-style:italic;border-bottom:1px solid var(--ink)}
 /* selettore di vista, in basso a sinistra */
-#views{display:flex;gap:var(--space-4)}
+#views{display:flex;gap:var(--space-4);min-width:0}
+@media (max-width:560px){#views button:not(.on){display:none}}   /* telefono: si vede solo la vista attuale, toccandola si passa alla successiva */
 #views button{display:flex;align-items:center;gap:var(--pad);text-transform:uppercase;height:var(--bar)}
 #views .dot{background:none}#views button.on .dot{background:var(--ink)}
 #topnp{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;display:none}
 body.v-griglia #topnp{display:block}
 /* vista GRIGLIA: tutti i canali live in quadrati, più grande dello schermo, si trascina */
 #grid{display:none;position:relative;overflow:hidden;border:1px solid var(--ink);grid-column:1/-1;grid-row:1/-1}
-body.v-griglia .pane{display:none}
+body.v-griglia .pane,body.v-schermo .pane{visibility:hidden}
+body.v-griglia #embed,body.v-schermo #embed{visibility:visible}
+body.v-griglia #embed.show,body.v-schermo #embed.show{position:fixed;left:var(--sl);bottom:calc(var(--bar) + env(safe-area-inset-bottom) + var(--space-3));width:min(420px,80vw);z-index:5;border:1px solid var(--ink)}
+#grid{z-index:2}
+#left{grid-column:1;grid-row:1}#right{grid-column:2;grid-row:1}
 #gridin{position:absolute;left:0;top:0;display:grid;will-change:transform;--tile:clamp(150px,22vmax,300px);grid-auto-rows:var(--tile)}
 .tile{position:relative;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--ink) center/cover no-repeat;overflow:hidden;cursor:pointer}
 .tile.on{outline:2px solid var(--ink);outline-offset:-2px}
@@ -133,19 +138,40 @@ body.v-griglia #grid{display:flex}
 #gbar .srch[hidden]{display:none}
 .gnote{position:absolute;left:var(--pad);top:calc((var(--row) - var(--lead))/2);line-height:var(--lead);font-style:italic;pointer-events:none}
 /* vista SCHERMO INTERO: solo disco e descrizione */
-body.v-schermo #right,body.v-schermo #ctl{display:none}
-body.v-schermo .main{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
-body.v-schermo #desc{max-height:none;flex:1 1 40%}
-body.v-schermo .disc{cursor:pointer}
-@media (orientation:landscape){
-  body.v-schermo #left{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
-  body.v-schermo #desc{border-top:0;border-left:1px solid var(--ink);max-height:none}
-  body.v-schermo #left:has(#desc:empty){grid-template-columns:minmax(0,1fr)}
+/* vista SCHERMO INTERO: copertina come sfondo, titolo in basso a sinistra con il disco della radio,
+   descrizione in alto a destra, tracklist in basso a destra */
+#fs{display:none;position:relative;z-index:2;grid-column:1/-1;grid-row:1/-1;border:1px solid var(--ink);overflow:hidden;background:var(--ink) center/cover no-repeat;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:var(--space-3);padding:var(--space-3)}
+body.v-schermo #fs{display:grid}
+.fsp{background:var(--surface);color:var(--ink);border:1px solid var(--ink);padding:calc((var(--row) - var(--lead))/2) var(--pad);line-height:var(--lead);overflow-y:auto;overscroll-behavior:contain;white-space:pre-wrap;word-wrap:break-word;min-height:0;max-height:100%}
+.fsp:empty{display:none}
+#fs-desc{grid-column:2;grid-row:1;align-self:start;font-size:calc(var(--fs)*1.25);line-height:calc(var(--fs)*1.6)}
+#fs-tk{grid-column:2;grid-row:2;align-self:end}
+#fs-tk .h{text-transform:uppercase;display:block}
+#fs-ti{grid-column:1;grid-row:2;align-self:end;justify-self:start;max-width:100%;white-space:normal;overflow:visible}
+#fs-disc{width:calc(var(--row)*3);height:calc(var(--row)*3);border-radius:50%;border:1px solid var(--ink);background:var(--ink) center/cover no-repeat;animation:spin 12s linear infinite;animation-play-state:paused;cursor:pointer;margin:var(--space-2) 0}
+#fs-disc.spin{animation-play-state:running}
+#fs-t{font-size:calc(var(--fs)*2);line-height:calc(var(--fs)*2.4);display:flex;align-items:flex-start;gap:var(--pad)}
+#fs-t span:first-child{min-width:0}
+@media (orientation:portrait){
+  #fs{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto}
+  #fs-desc{grid-column:1;grid-row:1;max-height:35vh}
+  #fs-tk{grid-column:1;grid-row:3;max-height:25vh}
+  #fs-ti{grid-column:1;grid-row:4}
 }
+/* pallino per salvare ciò che suona nei preferiti */
+.favnow{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--row);height:var(--lead);cursor:pointer;vertical-align:middle}
+.favnow i{display:block;width:var(--dot);height:var(--dot);border:1px solid currentColor;border-radius:50%}
+.favnow.on i{background:currentColor}
+.favnow[hidden]{display:none}
+#fs-t .favnow{height:calc(var(--fs)*2.4)}
+.npt{display:flex;align-items:center;justify-content:center;gap:var(--pad);max-width:100%}
+.npt #np-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #toast{position:fixed;left:50%;bottom:calc(var(--bar) + 14px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:0 var(--pad);display:none;white-space:nowrap;z-index:9}
 @media (orientation:portrait) and (max-width:820px){
   .main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.15fr) minmax(0,1fr)}
   .pane+.pane{border-left:1px solid var(--ink);border-top:0}
+  #right{grid-column:1;grid-row:2}
   #desc{max-height:28%}
 }
 </style>
@@ -157,7 +183,7 @@ body.v-schermo .disc{cursor:pointer}
     <section class="pane" id="left" style="position:relative">
       <div class="stage">
         <div class="disc" id="disc"><span id="disc-l">RAD-1</span></div>
-        <div class="np"><div id="np-t">Scegli una radio</div><div id="np-s">&nbsp;</div></div>
+        <div class="np"><div class="npt"><div id="np-t">Scegli una radio</div><span class="favnow" id="np-fav" hidden aria-label="aggiungi ai preferiti"><i></i></span></div><div id="np-s">&nbsp;</div></div>
       </div>
       <div id="desc"></div>
       <div id="embed"></div>
@@ -174,9 +200,10 @@ body.v-schermo .disc{cursor:pointer}
       <div class="row srch" id="srow" hidden><span>CERCA</span><input type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="cerca nell'archivio, anche: nomeradio testo"><span class="x" aria-label="cancella">×</span></div>
       <div class="list" id="list"></div>
     </section>
+    <section id="fs"><div class="fsp" id="fs-desc"></div><div class="fsp" id="fs-tk"></div><div class="fsp" id="fs-ti"><div id="fs-disc" aria-label="play o pausa"></div><div id="fs-t"><span></span><span class="favnow" id="fs-fav" hidden aria-label="aggiungi ai preferiti"><i></i></span></div><div id="fs-s"></div></div></section>
     <section id="grid"><div id="gview"><div id="gridin"></div></div><div id="gbar"><button data-gm="live">LIVE</button><button data-gm="arch">ARCHIVIO</button><button data-gm="fav">PREFERITI</button><div class="row srch" id="gsrch" hidden><span>CERCA</span><input type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="cerca nell'archivio"><span class="x" aria-label="cancella">×</span></div></div></section>
   </div>
-  <div class="bot"><span id="views"><button data-view="disco"><span class="dot"></span>DISCO</button><button data-view="griglia"><span class="dot"></span>GRIGLIA</button><button data-view="schermo"><span class="dot"></span>SCHERMO INTERO</button></span><span>Jacopo Leccia 261209</span></div>
+  <div class="bot"><span id="views"><button data-view="disco"><span class="dot"></span>DISCO</button><button data-view="griglia"><span class="dot"></span>GRIGLIA</button><button data-view="schermo"><span class="dot"></span>SCHERMO<span class="lg">&nbsp;INTERO</span></button></span><span>Jacopo Leccia 261209</span></div>
 </div>
 <div id="toast"></div>
 <audio id="au" preload="none" playsinline></audio>
@@ -228,16 +255,27 @@ let mode="live", src=store.get("src","nts");
 const au=$("#au");
 const playingLive=()=>!!cur&&!arch;
 
-function setDisc(img,label){const d=$("#disc");d.style.backgroundImage=img?`url("${img}")`:"";d.classList.toggle("img",!!img);$("#disc-l").textContent=label||""}
-function setNP(t,s){$("#np-t").textContent=t||" ";$("#np-s").textContent=s||" ";topNP()}
+function setDisc(img,label){const d=$("#disc");d.style.backgroundImage=img?`url("${img}")`:"";d.classList.toggle("img",!!img);$("#disc-l").textContent=label||"";syncNow()}
+function setNP(t,s){$("#np-t").textContent=t||" ";$("#np-s").textContent=s||" ";topNP();syncNow()}
 function setDesc(desc,tracks){
   let h=desc?`<div class="dx">${esc(desc)}</div>`:"";
   if(tracks)h+=`<div class="tk"><span class="h">TRACKLIST</span>${esc(tracks)}</div>`;
-  $("#desc").innerHTML=h;$("#desc").scrollTop=0;
+  $("#desc").innerHTML=h;$("#desc").scrollTop=0;NOW.desc=desc||"";NOW.tracks=tracks||"";syncNow();
 }
 function setStatus(t,on){$("#status").textContent=t;topNP()}
 function topNP(){const st=$("#status").textContent,t=$("#np-t").textContent.trim();$("#topnp").textContent=st&&st!=="—"?t+" · "+st:""}
-function spin(on){$("#disc").classList.toggle("spin",!!on)}
+function spin(on){$("#disc").classList.toggle("spin",!!on);$("#fs-disc").classList.toggle("spin",!!on)}
+const NOW={desc:"",tracks:""};let syncQ=0;
+function syncNow(){if(syncQ)return;syncQ=requestAnimationFrame(()=>{syncQ=0;
+  const playing=arch||cur,on=arch?isFavSh(arch):cur?isFavCh(cur.id):false;
+  $$(".favnow").forEach(f=>{f.hidden=!playing;f.classList.toggle("on",on)});
+  const sid=arch?archSrc:cur&&cur.stn,st=sid?stOf(sid):null;
+  $("#fs").style.backgroundImage=$("#disc").style.backgroundImage;
+  $("#fs-disc").style.backgroundImage=st?`url("${st.logo}")`:"";
+  $("#fs-t span").textContent=$("#np-t").textContent;$("#fs-s").textContent=$("#np-s").textContent;
+  $("#fs-desc").textContent=NOW.desc;
+  $("#fs-tk").innerHTML=NOW.tracks?`<span class="h">TRACKLIST</span>${esc(NOW.tracks)}`:"";})}
+function toggleFavNow(){if(arch)toggleFavSh(arch);else if(cur)toggleFavCh(cur.id)}
 function ctlMode(m){   // live | arch
   $("#inforow").style.display=m==="live"?"":"none";
   $("#seekrow").style.display=m==="arch"?"":"none";
@@ -497,8 +535,8 @@ function playArchive(it,sid,list){
 const keyOf=it=>it.play.url;
 let favCh=store.get("favCh",[]),favSh=store.get("favSh",[]);
 const isFavCh=id=>favCh.includes(id),isFavSh=it=>favSh.some(x=>keyOf(x)===keyOf(it));
-function toggleFavCh(id){favCh=isFavCh(id)?favCh.filter(x=>x!==id):[...favCh,id];store.set("favCh",favCh);renderList()}
-function toggleFavSh(it){if(isFavSh(it))favSh=favSh.filter(x=>keyOf(x)!==keyOf(it));else{const{tl,...o}=it;favSh=[Object.assign(o,{tl}),...favSh]}store.set("favSh",favSh);renderList()}
+function toggleFavCh(id){favCh=isFavCh(id)?favCh.filter(x=>x!==id):[...favCh,id];store.set("favCh",favCh);renderList();syncNow();if(view==="griglia"&&gmode==="fav")renderGrid()}
+function toggleFavSh(it){if(isFavSh(it))favSh=favSh.filter(x=>keyOf(x)!==keyOf(it));else{const{tl,...o}=it;favSh=[Object.assign(o,{tl}),...favSh]}store.set("favSh",favSh);renderList();syncNow();if(view==="griglia"&&gmode==="fav")renderGrid()}
 const favDot=(on,attr)=>`<span class="fav${on?" on":""}" ${attr} aria-label="preferito"><i></i></span>`;
 
 /* ---------- elenco a destra ---------- */
@@ -564,8 +602,10 @@ setInterval(()=>{$("#clock").textContent=hhmm(new Date())},1000);
 let view=store.get("view","disco");
 function setView(v){view=v;store.set("view",v);document.body.classList.toggle("v-griglia",v==="griglia");document.body.classList.toggle("v-schermo",v==="schermo");
   $$("[data-view]").forEach(b=>b.classList.toggle("on",b.dataset.view===v));if(v==="griglia"){renderGrid();centerGrid()}}
-$$("[data-view]").forEach(b=>b.onclick=()=>setView(b.dataset.view));
-$("#disc").addEventListener("click",()=>{if(view==="schermo")$("#play").click()});   // a schermo intero il disco fa play/pausa
+const VIEWS=["disco","griglia","schermo"];
+$$("[data-view]").forEach(b=>b.onclick=()=>setView(b.dataset.view===view?VIEWS[(VIEWS.indexOf(view)+1)%VIEWS.length]:b.dataset.view));
+$("#fs-disc").addEventListener("click",()=>$("#play").click());   // a schermo intero il disco della radio fa play/pausa
+$$(".favnow").forEach(f=>f.addEventListener("click",e=>{e.stopPropagation();toggleFavNow()}));
 const G={x:0,y:0,vx:0,vy:0,raf:0};
 function tileImg(c){const n=nowp[c.id]||{};return n.img||c.img||(LIVE.includes(c)?stOf(c.stn).logo:"")}   // canali senza immagine: quadrato nero con il nome
 let gmode=store.get("gmode","live"),GE=[];
