@@ -666,7 +666,8 @@ setInterval(()=>{$("#clock").textContent=hhmm(new Date())},1000);
 
 /* ---------- viste: DISCO (predefinita), GRIGLIA e SCHERMO INTERO ---------- */
 let view=store.get("view","disco");
-const VIEWS=["disco","griglia","schermo","sintonia"],VNAME={disco:"DISCO",griglia:"GRIGLIA",schermo:"SCHERMO INTERO",sintonia:"SINTONIA"};if(!VIEWS.includes(view)||view==="sintonia")view="disco";   // la sintonia ha bisogno di un tocco per partire
+const VIEWS=["disco","griglia","schermo"],   // "sintonia" tolta per ora (Jacopo 10/12): codice tenuto, basta rimetterla qui
+VNAME={disco:"DISCO",griglia:"GRIGLIA",schermo:"SCHERMO INTERO",sintonia:"SINTONIA"};if(!VIEWS.includes(view)||view==="sintonia")view="disco";   // la sintonia ha bisogno di un tocco per partire
 function setView(v){const was=view;view=v;store.set("view",v);document.body.classList.toggle("v-griglia",v==="griglia");document.body.classList.toggle("v-schermo",v==="schermo");document.body.classList.toggle("v-sintonia",v==="sintonia");
   if(was==="sintonia"&&v!=="sintonia")tuStop();if(v==="sintonia"&&was!=="sintonia")tuStart();
   $("#viewb").textContent=VNAME[v];if(S.q)runSearch(S.q);if(v==="griglia"){renderGrid();centerGrid()}}
