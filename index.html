@@ -73,7 +73,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #dfull .dx{font-family:var(--font-mono);font-size:calc(var(--fs)*2);line-height:calc(var(--fs)*2.4)}
 #dfull .tk{margin-top:auto;padding-top:var(--space-3);line-height:var(--lead)}
 #dfull .h{text-transform:uppercase;display:block}
-#left.full #dfull{display:flex}
+#left.full #dfull{display:flex;height:calc(100cqh - 2*var(--sp));width:100cqw;padding:0 var(--pad);box-sizing:border-box}
+#desc .ti{display:none;padding:0 var(--pad);overflow:hidden;text-overflow:ellipsis}
+#left.full #desc .mq{display:none}
+#left.full #desc .ti{display:block}
+#left.full .np{display:none}
 #left.full .discw{display:none}
 #desc .mq{display:inline-block;padding:0 var(--pad);will-change:transform}
 #desc .mq.run{animation:mq var(--dur,20s) linear infinite}
@@ -302,7 +306,7 @@ function setNP(t,s){$("#np-t").textContent=t||" ";$("#np-s").textContent=s||" 
 function setDesc(desc,tracks){
   const one=t=>String(t||"").replace(/\s*\n+\s*/g," · ").trim();
   const txt=[one(desc),tracks?"TRACKLIST: "+one(tracks):""].filter(Boolean).join("   —   ");
-  $("#desc").innerHTML=`<span class="mq">${esc(txt)||"&nbsp;"}</span>`;
+  $("#desc").innerHTML=`<span class="mq">${esc(txt)||"&nbsp;"}</span><span class="ti"></span>`;
   $("#dfull").innerHTML=(desc?`<div class="dx">${esc(desc)}</div>`:"")+(tracks?`<div class="tk"><span class="h">TRACKLIST</span>${esc(tracks)}</div>`:"");$("#dfull").scrollTop=0;NOW.desc=desc||"";NOW.tracks=tracks||"";mqFit();syncNow();
 }
 function mqFit(){const d=$("#desc"),m=$("#desc .mq");if(!m)return;m.classList.remove("run");const W=d.clientWidth,w=m.scrollWidth;
@@ -332,7 +336,7 @@ function syncNow(){if(syncQ)return;syncQ=requestAnimationFrame(()=>{syncQ=0;
   const im=NOW.img;if(im!==NOW.toneOf){NOW.toneOf=im;tone(im).then(l=>{if(NOW.img===im)document.body.classList.toggle("fs-nero",l>.6)})}
   $("#fs-disc").style.backgroundImage=st?`url("${st.logo}")`:"";
   const dl=$("#disc-logo");dl.style.backgroundImage=st?`url("${st.logo}")`:"";dl.classList.toggle("on",!!st&&$("#disc").classList.contains("img"));
-  $("#fs-t span").textContent=$("#np-t").textContent;$("#fs-s").textContent=$("#np-s").textContent;
+  $("#fs-t span").textContent=$("#np-t").textContent;const ti=$("#desc .ti");if(ti)ti.textContent=$("#np-t").textContent;$("#fs-s").textContent=$("#np-s").textContent;
   $("#fs-desc").textContent=NOW.desc;
   $("#fs-tk").innerHTML=NOW.tracks?`<span class="h">TRACKLIST</span>${esc(NOW.tracks)}`:"";})}
 function toggleFavNow(){if(arch)toggleFavSh(arch);else if(cur)toggleFavCh(cur.id)}
