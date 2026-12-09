@@ -72,10 +72,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .fader{flex:1;height:100%;position:relative;cursor:pointer;touch-action:none}
 .fader i{position:absolute;top:0;bottom:0;width:3px;background:var(--ink);margin-left:-1px}
 /* lettori SoundCloud/Mixcloud: nascosti, comandati dai pulsanti dell'app; si mostrano solo se il telefono blocca l'avvio */
-#embed{position:absolute;left:-10000px;top:0;width:400px;height:120px;overflow:hidden}
-#embed.show{position:static;width:auto;height:auto;flex:none;border-top:1px solid var(--ink);background:var(--surface)}
-#embed iframe{display:block;width:100%;height:120px;border:0}
-#embed.mc iframe{height:60px}
+/* deve restare "visibile" (Mixcloud parte solo se il lettore è sullo schermo): 2px trasparenti in un angolo */
+#embed{position:fixed;right:0;bottom:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden}
+#embed iframe{display:block;width:2px;height:2px;border:0}
+#embed.show{position:static;width:auto;height:auto;opacity:1;pointer-events:auto;flex:none;border-top:1px solid var(--ink);background:var(--surface)}
+#embed.show iframe{width:100%;height:120px}
+#embed.show.mc iframe{height:60px}
 .list .row .fav{flex:none;width:calc(var(--row) + var(--pad));height:100%;margin-right:calc(-1*var(--pad));display:flex;align-items:center;justify-content:center;cursor:pointer}
 .list .row .fav i{display:block;width:var(--dot);height:var(--dot);border:1px solid currentColor;border-radius:50%}
 .list .row .fav.on i{background:currentColor}
@@ -321,8 +323,9 @@ const loadScript=u=>scripts[u]||(scripts[u]=new Promise((res,rej)=>{const e=docu
 function killWidget(){wgGen++;wg=null;const b=$("#embed");b.innerHTML="";b.className=""}
 async function startWidget(p){
   const gen=++wgGen,box=$("#embed"),dark=document.documentElement.dataset.theme==="dark";
-  let started=false;const ok=()=>{if(gen!==wgGen)return false;if(!started){started=true;box.className=box.className.replace("show","").trim()}return true};
+  let started=false;const ok=()=>{if(gen!==wgGen)return false;if(!started){started=true;box.classList.remove("show")}return true};
   box.className=p.type==="mixcloud"?"mc":"sc";
+  setTimeout(()=>{if(gen===wgGen&&!started){box.classList.add("show");setStatus("TOCCA ▶ NEL LETTORE",false)}},6000);
   const f=document.createElement("iframe");f.allow="autoplay; encrypted-media";
   if(p.type==="mixcloud"){
     f.src=`https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&mini=1&autoplay=1${dark?"":"&light=1"}&feed=${encodeURIComponent(new URL(p.url).pathname)}`;
@@ -348,7 +351,6 @@ async function startWidget(p){
     wg={toggle:()=>w.toggle(),seek:v=>{if(dur)w.seekTo(v*dur*1000)},vol:v=>w.setVolume(Math.round(v*100))};
     w.play();
   }
-  setTimeout(()=>{if(gen===wgGen&&!started){box.classList.add("show");setStatus("TOCCA ▶ NEL LETTORE",false)}},5000);
 }
 function playArchive(it,sid,list){
   arch=it;archSrc=sid;queue=list||queue;
