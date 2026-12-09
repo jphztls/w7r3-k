@@ -294,7 +294,7 @@ const ARCH={
       this.items.push({t:e.title.trim()+(e.artists?" w/ "+e.artists:""),sub:"",ds:fmtDate(e.startAt),img:e.image&&e.image.url,desc:e.description||"",tracks:e.tracks||"",play})}}},
   noods:{items:[],more:true,async load(){
     const d=await noods();this.more=false;
-    for(const e of d.shows)this.items.push({t:e.t,sub:"",ds:fmtDate(e.d),img:e.img,desc:e.desc||"",tracks:e.tracks||"",play:e.sc?{type:"soundcloud",url:e.sc}:{type:"mixcloud",url:e.mc}})}}
+    for(const e of d.shows)this.items.push({t:e.t,sub:"",ds:fmtDate(e.d),img:e.img,desc:e.desc||"",tracks:(e.tracks||"").replace(/\n{2,}/g,"\n"),play:e.sc?{type:"soundcloud",url:e.sc}:{type:"mixcloud",url:e.mc}})}}
 };
 let loading=false;
 async function loadMore(){const A=ARCH[src];if(!A.more||loading)return;loading=true;renderList();
