@@ -1,6 +1,17 @@
 {
 "shows": [
 {
+"id": "shows/back-to-the-future-w-murphy-mcfly-9th-december-26",
+"t": "Back To The Future w/ Murphy McFly",
+"d": "2026-12-09",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/back-to-the-future-w-murphy-mcfly-9th-december-26/f3584a9677-1796851826/09-spud-roots-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/back-to-the-future-w-murphy-3",
+"mc": "",
+"desc": "",
+"tracks": "Barn Owl        Lotus Cloud\n\nHecate's Dream  -   Sir Richard Bishop\n\nMagic Lantern   -   Vampires In Heat\n\nWild Strawberries   -   Eternal Tapestry\n\nThe Myrrors     -   Warpainting\n\nThe Emkays  -   Through the Pines\n\nThe Kynds   -   So, If Someone Sends You Flowers Babe\n\nLos Belkings    -   Sabor Dulce\n\nDe Evergreens   -   Es Lilin\n\nAra Macao   -   Canyon\n\nSandy Samuel        I Like Sado Music\n\nThe Doobie Brother      Takin' it to the Streets\n\nSteely Dan  -   Do It Again\n\nJuana Molina    -   Caravanas\n\nHelado Tropical -   Soledad\n\nSerge Guirao    -   En chanteur\n\nMauro Santoro   -   Lover Message\n\nCamomilla   -   Queen of the Night\n\nWanexa  -   The Man From Colours\n\nCharlie -   Spacer Woman\n\nBlue Nile   -   Tinseltown in the Rain\n\nBilly Idol  -   Eyes Without a Trace\n\nGodley & Creme  -   Cry",
+"artist": "Spud Roots"
+},
+{
 "id": "shows/tia-cousins-9th-december-26",
 "t": "Tia Cousins",
 "d": "2026-12-09",
@@ -54,6 +65,17 @@
 "desc": "Closing out 2026 with a bassy, rhyhmic workout as a brief respite from the chaos of the world right now. Hoping for better changes in 2027.",
 "tracks": "Linda Lo - HYDROTHERAPY\n\nAryu Jassika - U Like Gqom Things\n\nJuan Atkins, Moritz von Oswald & Borderland - Transport\n\nCloset Yi - Erhigh\n\nD.K. - Assault From Java\n\nHoly Tongue - Coca (feat. Dali de Saint Paul)\n\nrRoxymore - Reconnect\n\nSTREIKTHROUGH - 1st train back home (Maude Vôs Remix)\n\nx3Butterfly - Solitary Refuge\n\nDJ Sprinter - A1 (Seq)\n\nPALMI - Peligrosa\n\nSobolik - Skip Dub\n\nChanchuyo - Relajo (w/ DNZA)\n\nIti - Black Rose",
 "artist": ""
+},
+{
+"id": "shows/yakka-w-tony-t-90s-italian-rap-special-8th-december-26",
+"t": "Yakka w/ Tony T (90s Italian Rap Special)",
+"d": "2026-12-08",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/yakka-w-tony-t-90s-italian-rap-special-8th-december-26/f7cfa594e8-1796851244/08-yakka-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/yakka-w-tony-t-italian-rap",
+"mc": "",
+"desc": "",
+"tracks": "Melma e merda       Subsumo\n\nCarry D -   La Musica\n\nColle Der Fomento   -   Cinque a Uno\n\nSangue Misto    -   Piglia Male\n\nKaos    -   Fastidio\n\nLou X   -   La ragione e l'odio\n\nIce One -   Giorno Dopo Giorno\n\nNEFFA FEAT Deda, Sean & Kaos One    -   Strategie Dell'universo (Remix)\n\nInoki & Joe Cassano     Giorno e notte\n\nFritz Da Cat    -   Omega 1.24\n\nAssalti Frontali        Banditi\n\nKaos    -   Intro\n\nColle Der Fomento   -   Pornrockers\n\nLa Pina -   In Media Ci Sto Dentro\n\nTony T      Yakka Sound Freestyle Part 1\n\nTony T      Yakka Sound Freestyle Part 2\n\nChief & Soci    -   Mazz' e Panell'\n\nDJ Gruff    -   Senza Te",
+"artist": "Yakka"
 },
 {
 "id": "shows/beyond-the-four-walls-w-jeeves-8th-december-26",
@@ -410,12 +432,6 @@
 ],
 "schedule": [
 {
-"t": "Back To The Future w/ Murphy McFly",
-"s": "2026-12-09T17:00:00.000Z",
-"e": "2026-12-09T19:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T14:39:26Z-512x512.jpeg"
-},
-{
 "t": "Hellfire Video Club",
 "s": "2026-12-09T19:00:00.000Z",
 "e": "2026-12-09T21:00:00.000Z",
@@ -590,7 +606,7 @@
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-09-10T13:23:16Z-512x512.jpg"
 },
 {
-"t": "Vitamine FM",
+"t": "Vitamine FM w/ Malo Z",
 "s": "2026-12-11T22:00:00.000Z",
 "e": "2026-12-11T23:00:00.000Z",
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-31T12:47:32Z-512x512.jpeg"
