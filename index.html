@@ -700,7 +700,7 @@ function centerGrid(){const t=$("#gridin .tile.on"),g=$("#gview");if(t){G.x=g.cl
    la stazione fuori sintonia è anche ovattata con un filtro. NTS non lo permette: lì solo volume e fruscio. */
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const TU={ctx:null,ng:null,slots:new Map(),list:[],x:0,on:false,paused:false,vx:0,raf:0,idle:0,U:140};
-function tuCors(c){return !/ntslive\.net/.test(c.url)&&!(IOS&&/\.m3u8/.test(c.url))}
+function tuCors(c){return !/ntslive\.net/.test(c.url)&&!/\.m3u8/.test(c.url)}
 function tuCtx(){
   if(!TU.ctx){const C=window.AudioContext||window.webkitAudioContext;const ctx=TU.ctx=new C();
     const len=ctx.sampleRate*2,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);let b0=0,b1=0,b2=0;
@@ -730,8 +730,9 @@ function tuAudio(){if(!TU.ctx)return;const now=TU.ctx.currentTime,v=TU.paused?0:
   TU.list.forEach((c,i)=>{const d=Math.abs(TU.x-i);if(d<=1.6)tuSlot(i);else if(d>2.6)tuDrop(c.id)});
   for(const sl of TU.slots.values()){const i=TU.list.indexOf(sl.c);if(i<0){tuDrop(sl.c.id);continue}
     const l=sl.live?tuLevel(i):0;best=Math.max(best,l);   // finché la stazione non suona, si sente il fruscio
-    if(sl.cors){sl.g.gain.setTargetAtTime(l*v,now,.03);sl.f.frequency.setTargetAtTime(500*Math.pow(36,l),now,.03)}
-    else if(IOS)sl.el.muted=l*v<.5;else sl.el.volume=Math.min(1,l*v)}
+    const off=tuLevel(i)===0||v===0;
+    if(sl.cors){sl.g.gain.setTargetAtTime(l*v,now,.03);sl.f.frequency.setTargetAtTime(500*Math.pow(36,l),now,.03);sl.el.muted=off}
+    else if(IOS)sl.el.muted=off||l*v<.5;else{sl.el.muted=off;sl.el.volume=Math.min(1,l*v)}}
   TU.ng.gain.setTargetAtTime((1-best)*.5*v,now,.03);
 }
 setInterval(()=>{if(TU.on)tuAudio()},1000);
