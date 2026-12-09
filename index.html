@@ -318,7 +318,7 @@ function atmCover(id,title,genres,bg,fg){
   const fam=ATM_SERIF.includes(id)?'"Xanh Mono"':'"Nimbus Sans"',T=title.toUpperCase();let fs=140,ls;
   for(;fs>30;fs-=4){ls=wrap(T,fs+"px "+fam,S-2*P);if(ls.length*fs*.95<S*.55&&ls.every(l=>x.measureText(l).width<=S-2*P))break}
   x.font=fs+"px "+fam;let y=S-P-(ls.length-1)*fs*.95;for(const l of ls){x.fillText(l,S/2,y);y+=fs*.95}
-  return cv.toDataURL("image/png");
+  return new Promise(r=>cv.toBlob(b=>r(b?URL.createObjectURL(b):cv.toDataURL("image/png")),"image/png"));   // URL corto: più leggero da ridisegnare
 }
 async function loadGroups(){
   await Promise.allSettled([
@@ -329,7 +329,7 @@ async function loadGroups(){
       try{await Promise.all([document.fonts.load('80px "Nimbus Sans"'),document.fonts.load('80px "Xanh Mono"')])}catch(e){}
       ATM.length=0;if(j.enabled)for(const c of j.channels){const m=meta[c.documentId]||{},pf=m.poster&&m.poster.formats||{},pu=m.poster&&((pf.medium||pf.small||{}).url||m.poster.url);
         ATM.push({id:"atm-"+c.documentId,stn:"lyl",name:c.title,st:"Atmospheres",url:c.streamUrl,desc:m.description||"",
-          img:pu?(pu.startsWith("/")?"https://strapi.lyl.live"+pu:pu):atmCover(c.documentId,m.title||c.title,m.genresText||"",m.backgroundColor,m.textColor)})}
+          img:pu?(pu.startsWith("/")?"https://strapi.lyl.live"+pu:pu):await atmCover(c.documentId,m.title||c.title,m.genresText||"",m.backgroundColor,m.textColor)})}
       if(playingLive()&&ATM.includes(cur))showLive(cur)})
   ]);
   if(mode==="live")renderList();
