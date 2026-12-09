@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>RAD-1</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RAD-1">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#ffffff">
+<style>
+/* Grado Zero v4: due valori, un peso, una misura, un filetto */
+@font-face{font-family:"Nimbus Sans";src:url("fonts/NimbusSans-Regular.woff2?m=98") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Nimbus Sans";src:url("fonts/NimbusSans-Italic.woff2?m=98") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+:root{color-scheme:light;--surface:#fff;--ink:#000;
+--font-sans:"Nimbus Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+--space-1:4px;--space-2:6px;--space-3:14px;--space-4:24px;
+--fs:13px;--row:22px;--pad:6px;--bar:30px;--dot:10px;--lead:calc(var(--fs)*1.3);
+--sl:max(var(--space-3),env(safe-area-inset-left));--sr:max(var(--space-3),env(safe-area-inset-right))}
+:root[data-theme="dark"]{color-scheme:dark;--surface:#000;--ink:#fff}
+@media (pointer:coarse){:root{--fs:15px;--row:32px}}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;scrollbar-width:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;background:var(--surface);color:var(--ink);font:400 var(--fs)/var(--row) var(--font-sans)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.app{position:absolute;inset:0;display:grid;grid-template-rows:calc(var(--bar) + env(safe-area-inset-top)) minmax(0,1fr) calc(var(--bar) + env(safe-area-inset-bottom))}
+.top,.bot{display:flex;align-items:center;justify-content:space-between;padding:0 var(--sr) 0 var(--sl);white-space:nowrap;gap:var(--space-4)}
+.top{padding-top:env(safe-area-inset-top)}.bot{padding-bottom:env(safe-area-inset-bottom)}
+.dot{display:inline-block;width:var(--dot);height:var(--dot);border:1px solid var(--ink);border-radius:50%;vertical-align:-1px}
+.dot.on{background:var(--ink)}
+#theme{width:var(--row);height:var(--row);display:flex;align-items:center;justify-content:flex-end}
+#theme .dot{background:var(--ink)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:0;padding:0 var(--sr) 0 var(--sl)}
+.pane{display:flex;flex-direction:column;border:1px solid var(--ink);min-height:0;min-width:0;overflow:hidden}
+.pane+.pane{border-left:0}
+.row{display:flex;align-items:center;gap:var(--pad);height:calc(var(--row) + 1px);padding:0 var(--pad);border-bottom:1px solid var(--ink);white-space:nowrap;flex:none;min-width:0}
+.row>.t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.row>.r{flex:none}
+.hd{text-transform:uppercase}
+/* righe di bottoni-cella che si dividono la larghezza */
+.btnrow{display:flex;height:calc(var(--row) + 1px);border-bottom:1px solid var(--ink);flex:none}
+.btnrow>button{flex:1;text-transform:uppercase;min-width:0}
+.btnrow>button+button{border-left:1px solid var(--ink)}
+.btnrow>button.on,.btnrow>button:active{background:var(--ink);color:var(--surface)}
+.top-bd{border-top:1px solid var(--ink)}
+.stn{height:calc(var(--row)*1.6 + 1px)}
+.stn>button{display:flex;align-items:center;justify-content:center;gap:var(--pad)}
+.stn img{width:calc(var(--row)*1.1);height:calc(var(--row)*1.1);border-radius:50%;border:1px solid var(--ink);object-fit:cover;flex:none;background:var(--ink)}
+@media (max-width:520px),(orientation:landscape) and (max-height:500px){.stn>button span{display:none}}
+/* disco */
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;container-type:size;padding:var(--sp);--sp:var(--space-3);--npH:calc(var(--fs)*1.6 + var(--lead) + var(--space-3))}
+@media (pointer:coarse){.stage{--sp:var(--space-2)}.np{margin-top:var(--space-2)!important}.stage{--npH:calc(var(--fs)*1.6 + var(--lead) + var(--space-2))}}
+.disc{position:relative;width:min(100cqw - 2*var(--sp),100cqh - 2*var(--sp) - var(--npH));aspect-ratio:1;border-radius:50%;border:1px solid var(--ink);background:var(--ink) center/cover no-repeat;display:flex;align-items:center;justify-content:center;animation:spin 1.8s linear infinite;animation-play-state:paused;flex:none}
+.disc.spin{animation-play-state:running}
+.disc span{color:var(--surface);text-transform:uppercase;text-align:center;padding:0 18%;line-height:var(--lead)}
+.disc.img span{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.np{margin-top:var(--space-3);text-align:center;max-width:100%;line-height:var(--lead)}
+.np div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#np-t{font-size:calc(var(--fs)*1.25);line-height:calc(var(--fs)*1.6)}
+/* fader volume */
+.fader{flex:1;height:100%;position:relative;cursor:pointer;touch-action:none}
+.fader i{position:absolute;top:0;bottom:0;width:3px;background:var(--ink);margin-left:-1px}
+#embed{flex:none;border-top:1px solid var(--ink);display:none;background:var(--surface)}
+#embed iframe{display:block;width:100%;border:0}
+/* elenco */
+.list{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.list .row{cursor:pointer}
+.list .row.on{background:var(--ink);color:var(--surface)}
+.list .sec{margin-top:var(--space-3);border-top:1px solid var(--ink);cursor:default}
+.list .sec:first-child{margin-top:0;border-top:0}
+.list .row .d{flex:none;width:7ch}
+.list .row .s{flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;font-style:italic}
+.note{padding:calc((var(--row) - var(--lead))/2) var(--pad);line-height:var(--lead);font-style:italic;border-bottom:1px solid var(--ink)}
+#sc-full{flex:1;min-height:0;display:none}
+#sc-full iframe{width:100%;height:100%;border:0;display:block}
+#toast{position:fixed;left:50%;bottom:calc(var(--bar) + 14px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:0 var(--pad);display:none;white-space:nowrap;z-index:9}
+/* telefono in verticale: disco sopra, elenco sotto */
+@media (orientation:portrait) and (max-width:820px){
+  .main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.05fr) minmax(0,1fr)}
+  .pane+.pane{border-left:1px solid var(--ink);border-top:0}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><span>RAD-1</span><button id="theme" aria-label="tema chiaro o scuro"><span class="dot"></span></button></div>
+  <div class="main">
+    <section class="pane" id="left">
+      <div class="stage">
+        <div class="disc" id="disc"><span id="disc-l">RAD-1</span></div>
+        <div class="np"><div id="np-t">Scegli una radio</div><div id="np-s">&nbsp;</div></div>
+      </div>
+      <div id="embed"></div>
+      <div id="livebox">
+        <div class="row top-bd"><span class="t" id="status">—</span><span class="r" id="clock"></span></div>
+        <div class="row" id="volrow"><span>VOLUME</span><div class="fader" id="vol"><i></i></div><span class="r" id="volv" style="width:3ch;text-align:right">80</span></div>
+        <div class="btnrow" style="border-bottom:0"><button id="prev" aria-label="precedente">⏮</button><button id="play" aria-label="play">▶</button><button id="next" aria-label="successiva">⏭</button></div>
+      </div>
+    </section>
+    <section class="pane" id="right">
+      <div class="btnrow stn" id="stn"></div>
+      <div class="btnrow"><button data-mode="live" class="on">DIRETTA</button><button data-mode="arch">ARCHIVIO</button></div>
+      <div class="list" id="list"></div>
+      <div id="sc-full"></div>
+    </section>
+  </div>
+  <div class="bot"><span id="foot"><span class="dot" id="foot-dot"></span>&nbsp; <span id="foot-t">FERMO</span></span><span>Jacopo Leccia 261209</span></div>
+</div>
+<div id="toast"></div>
+<audio id="au" preload="none" playsinline></audio>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem("rad1:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("rad1:"+k,JSON.stringify(v))}catch(e){}}};
+function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2500)}
+async function getJSON(u){const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw new Error(r.status);return r.json()}
+const fmtDate=s=>{const d=new Date(s);if(isNaN(d))return"";return String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")+"."+String(d.getFullYear()).slice(2)};
+
+/* blocchi per sembrare un'app: niente zoom, niente rimbalzo (lo scorrimento resta nell'elenco) */
+["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
+document.addEventListener("dblclick",e=>e.preventDefault());
+document.addEventListener("touchmove",e=>{if(!e.target.closest(".list,.fader"))e.preventDefault()},{passive:false});
+
+/* tema */
+const setTheme=t=>{document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#000000":"#ffffff";store.set("theme",t)};
+setTheme(store.get("theme",matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+$("#theme").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+
+/* ---------- radio in diretta ---------- */
+/* logo: le immagini del profilo Mixcloud di ogni radio */
+const MC="https://thumbnailer.mixcloud.com/unsafe/640x640/profile/";
+const STATIONS=[
+  {id:"nts",name:"NTS",full:"NTS Radio",logo:MC+"6/c/6/2/4cae-6e61-411c-adb6-9d9cd3e9112c.jpg"},
+  {id:"raheem",name:"Raheem",full:"Radio Raheem",logo:MC+"5/1/1/1/0581-8a1a-44e0-9833-b0a71eb031d2"},
+  {id:"lyl",name:"LYL",full:"LYL Radio",logo:MC+"5/0/9/1/6131-21c7-44db-8d9e-2bd73a9ad8d2"},
+  {id:"noods",name:"Noods",full:"Noods Radio",logo:MC+"4/2/0/7/b42f-3949-4830-9a38-79ade5d696bc"}
+];
+const stOf=id=>STATIONS.find(x=>x.id===id)||STATIONS[0];
+const LIVE=[
+  {id:"nts1",stn:"nts",name:"NTS 1",st:"Londra",url:"https://stream-relay-geo.ntslive.net/stream"},
+  {id:"nts2",stn:"nts",name:"NTS 2",st:"Londra",url:"https://stream-relay-geo.ntslive.net/stream2"},
+  {id:"raheem",stn:"raheem",name:"Radio Raheem",st:"Milano",url:"https://radioraheem.out.airtime.pro/radioraheem_b"},
+  {id:"lyl",stn:"lyl",name:"LYL Radio",st:"Lione",url:"https://radio.lyl.live/hls/live.m3u8"},
+  {id:"noods",stn:"noods",name:"Noods Radio",st:"Bristol",url:"https://noods-radio.radiocult.fm/stream"}
+];
+const MIX=[],ATM=[];           // NTS Infinite Mixtapes e LYL Atmospheres, caricati dalle loro API
+const nowp={};                 // id -> {t:titolo show, img:copertina}
+const allLive=()=>[...LIVE.slice(0,2),...MIX,LIVE[2],LIVE[3],...ATM,LIVE[4]];
+let cur=null;                  // canale in diretta selezionato
+let arch=null;                 // show d'archivio in riproduzione
+let mode="live",src=store.get("src","nts");
+const au=$("#au");
+
+function setDisc(img,label){const d=$("#disc");d.style.backgroundImage=img?`url("${img}")`:"";d.classList.toggle("img",!!img);$("#disc-l").textContent=label||""}
+function setNP(t,s){$("#np-t").textContent=t||" ";$("#np-s").textContent=s||" "}
+function setStatus(t,on){$("#status").textContent=t;$("#foot-t").textContent=t;$("#foot-dot").classList.toggle("on",!!on)}
+function spin(on){$("#disc").classList.toggle("spin",!!on)}
+
+function showLive(ch){
+  const n=nowp[ch.id]||{};
+  setDisc(n.img||ch.img||stOf(ch.stn).logo,ch.name);
+  setNP(n.t||ch.name,n.t?ch.name+(ch.st?" · "+ch.st:""):(ch.st||""));
+  mediaMeta(n.t||ch.name,ch.name,n.img||ch.img||stOf(ch.stn).logo);
+}
+function playLive(ch){
+  stopArchive();
+  cur=ch;store.set("cur",ch.id);
+  if(ch.stn!==src&&mode==="live")selStation(ch.stn);
+  showLive(ch);
+  au.src=ch.url+(ch.url.includes("?")?"&":"?")+"t="+Date.now();   // sempre il punto attuale della diretta
+  setStatus("CARICAMENTO",false);
+  au.play().catch(()=>{setStatus("PREMI ▶",false)});
+  renderList();
+}
+function stopLive(){au.pause();au.removeAttribute("src");au.load();spin(false);$("#play").textContent="▶"}
+au.addEventListener("playing",()=>{setStatus("IN DIRETTA",true);spin(true);$("#play").textContent="❚❚";if("mediaSession"in navigator)navigator.mediaSession.playbackState="playing"});
+au.addEventListener("waiting",()=>setStatus("CARICAMENTO",false));
+au.addEventListener("pause",()=>{if(arch)return;setStatus("IN PAUSA",false);spin(false);$("#play").textContent="▶";if("mediaSession"in navigator)navigator.mediaSession.playbackState="paused"});
+au.addEventListener("error",()=>{if(!au.getAttribute("src"))return;setStatus("STREAM NON DISPONIBILE",false);spin(false);$("#play").textContent="▶"});
+
+function togglePlay(){
+  if(!cur){playLive(LIVE[0]);return}
+  if(au.paused||!au.getAttribute("src"))playLive(cur);   // riprende dalla diretta, non da dove si era fermato
+  else au.pause();
+}
+function step(d){const L=allLive();const i=Math.max(0,L.findIndex(c=>c===cur));playLive(L[(i+d+L.length)%L.length])}
+$("#play").onclick=togglePlay;$("#prev").onclick=()=>step(-1);$("#next").onclick=()=>step(1);
+
+/* volume (su iPhone il volume si cambia solo con i tasti: la riga si nasconde) */
+const volEl=$("#vol");let vol=store.get("vol",0.8);
+function setVol(v){vol=Math.min(1,Math.max(0,v));au.volume=vol;volEl.firstElementChild.style.left=(vol*100)+"%";$("#volv").textContent=Math.round(vol*100);store.set("vol",vol)}
+au.volume=0.5;if(au.volume!==0.5)$("#volrow").style.display="none";setVol(vol);
+volEl.addEventListener("pointerdown",e=>{volEl.setPointerCapture(e.pointerId);const f=ev=>{const r=volEl.getBoundingClientRect();setVol((ev.clientX-r.left)/r.width)};f(e);volEl.onpointermove=f;volEl.onpointerup=()=>{volEl.onpointermove=null}});
+
+/* schermata di blocco / centro di controllo */
+function mediaMeta(title,artist,img){
+  if(!("mediaSession"in navigator))return;
+  try{navigator.mediaSession.metadata=new MediaMetadata({title:title||"RAD-1",artist:artist||"",album:"RAD-1",artwork:img?[{src:img,sizes:"512x512"}]:[{src:"icon-512.png",sizes:"512x512",type:"image/png"}]})}catch(e){}
+}
+if("mediaSession"in navigator){
+  const ms=navigator.mediaSession;
+  try{ms.setActionHandler("play",()=>{if(cur)playLive(cur)});ms.setActionHandler("pause",()=>au.pause());ms.setActionHandler("nexttrack",()=>step(1));ms.setActionHandler("previoustrack",()=>step(-1))}catch(e){}
+}
+
+/* titoli in onda */
+async function refreshNow(){
+  const jobs=[
+    getJSON("https://www.nts.live/api/v2/live").then(j=>{for(const r of j.results){const n=r.now||{},m=(n.embeds&&n.embeds.details&&n.embeds.details.media)||{};
+      nowp["nts"+r.channel_name]={t:(n.embeds&&n.embeds.details&&n.embeds.details.name)||n.broadcast_title,img:m.picture_medium_large||m.background_medium_large}}}),
+    getJSON("https://radioraheem.airtime.pro/api/live-info-v2").then(j=>{const s=j.shows&&j.shows.current;nowp.raheem={t:s?s.name:""}}),
+    getJSON("https://api.radiocult.fm/api/station/noods-radio/schedule/live").then(j=>{const c=j.result&&j.result.content;nowp.noods={t:c&&j.result.status!=="offAir"?c.title:""}})
+  ];
+  await Promise.allSettled(jobs);
+  if(cur&&!arch)showLive(cur);
+  if(mode==="live")renderList();
+}
+async function loadGroups(){
+  await Promise.allSettled([
+    getJSON("https://www.nts.live/api/v2/mixtapes").then(j=>{MIX.length=0;for(const m of j.results)MIX.push({id:"mx-"+m.mixtape_alias,stn:"nts",name:m.title,st:"NTS Infinite Mixtape",url:m.audio_stream_endpoint,img:m.media&&(m.media.picture_medium_large||m.media.picture_medium)})}),
+    getJSON("https://strapi.lyl.live/api/lyl/subradio/streams").then(j=>{ATM.length=0;if(j.enabled)for(const c of j.channels)ATM.push({id:"atm-"+c.documentId,stn:"lyl",name:c.title,st:"LYL Atmospheres",url:c.streamUrl})})
+  ]);
+  if(mode==="live")renderList();
+}
+
+/* ---------- archivio ---------- */
+const ARCH={
+  nts:{name:"NTS",items:[],next:"https://www.nts.live/api/v2/collections/recently-added?offset=0&limit=30",
+    async load(u){const j=await getJSON(u);const o=j.metadata.resultset;this.next=o.offset+o.limit<o.count?`https://www.nts.live/api/v2/collections/recently-added?offset=${o.offset+o.limit}&limit=30`:null;
+      for(const e of j.results){const a=(e.audio_sources||[])[0];if(!a)continue;const m=e.media||{};
+        this.items.push({t:e.name,s:e.location_long||"",d:e.broadcast,img:m.picture_medium_large||m.background_medium_large,src:a.source,url:a.url})}}},
+  raheem:mixcloud("Radio Raheem","radioraheem_milano"),
+  lyl:mixcloud("LYL Radio","lylradio"),
+  noods:{name:"Noods Radio",sc:"https://soundcloud.com/noodsradio",items:[]}
+};
+function mixcloud(name,user){return{name,items:[],next:`https://api.mixcloud.com/${user}/cloudcasts/?limit=30`,
+  async load(u){const j=await getJSON(u);this.next=j.paging&&j.paging.next||null;
+    for(const c of j.data)this.items.push({t:c.name,s:"",d:c.created_time,img:c.pictures&&(c.pictures.extra_large||c.pictures.large),src:"mixcloud",url:"https://www.mixcloud.com"+c.key,key:c.key})}}}
+let loading=false;
+async function loadMore(){const A=ARCH[src];if(!A.next||loading)return;loading=true;renderList();
+  try{await A.load(A.next)}catch(e){toast("Archivio non raggiungibile");A.err=true}
+  loading=false;renderList()}
+
+function embedURL(it){
+  const dark=document.documentElement.dataset.theme==="dark";
+  if(it.src==="mixcloud"){const key=it.key||new URL(it.url).pathname;
+    return{h:60,u:`https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&mini=1&autoplay=1${dark?"":"&light=1"}&feed=${encodeURIComponent(key)}`}}
+  if(it.src==="soundcloud"){const u=it.url.split("?")[0];
+    return{h:120,u:`https://w.soundcloud.com/player/?url=${encodeURIComponent(u)}&auto_play=true&color=%23000000&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false`}}
+  return null;
+}
+function playArchive(it){
+  const e=embedURL(it);if(!e){toast("Formato non supportato");return}
+  stopLive();arch=it;
+  setDisc(it.img||stOf(src).logo,ARCH[src].name);setNP(it.t,ARCH[src].name+(it.d?" · "+fmtDate(it.d):""));
+  $("#livebox").style.display="none";
+  const box=$("#embed");box.innerHTML=`<iframe allow="autoplay; encrypted-media" height="${e.h}" src="${esc(e.u)}"></iframe>`;box.style.display="block";
+  spin(true);setStatus("ARCHIVIO · "+ARCH[src].name.toUpperCase(),true);
+  mediaMeta(it.t,ARCH[src].name,it.img||stOf(src).logo);
+  renderList();
+}
+function stopArchive(){if(!arch&&$("#embed").style.display!=="block")return;arch=null;$("#embed").innerHTML="";$("#embed").style.display="none";$("#livebox").style.display="";spin(false)}
+
+/* ---------- elenco a destra ---------- */
+function liveRow(c){const n=nowp[c.id];return`<div class="row${cur===c&&!arch?" on":""}" data-live="${esc(c.id)}"><span class="t">${esc(c.name)}</span>${n&&n.t?`<span class="s">${esc(n.t)}</span>`:""}</div>`}
+function renderList(){
+  const L=$("#list"),sc=$("#sc-full");
+  if(mode==="live"){
+    sc.style.display="none";L.style.display="";
+    let h=LIVE.filter(c=>c.stn===src).map(liveRow).join("");
+    if(src==="nts"&&MIX.length)h+=`<div class="row sec hd"><span class="t">INFINITE MIXTAPES</span></div>`+MIX.map(liveRow).join("");
+    if(src==="lyl"&&ATM.length)h+=`<div class="row sec hd"><span class="t">ATMOSPHERES</span></div>`+ATM.map(liveRow).join("");
+    L.innerHTML=h;return;
+  }
+  const A=ARCH[src];
+  if(A.sc){   // Noods: l'archivio recente è solo su SoundCloud, si usa il loro lettore con l'elenco
+    L.style.display="none";sc.style.display="block";
+    if(!sc.dataset.on){sc.innerHTML=`<iframe allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=${encodeURIComponent(A.sc)}&color=%23000000&hide_related=true&show_comments=false&show_reposts=false&show_teaser=false&visual=false"></iframe>`;sc.dataset.on=1}
+    return;
+  }
+  sc.style.display="none";L.style.display="";
+  if(!A.items.length&&A.next&&!loading&&!A.err){loadMore();}
+  let h=A.items.map((it,i)=>`<div class="row${arch===it?" on":""}" data-arch="${i}"><span class="d">${fmtDate(it.d)}</span><span class="t">${esc(it.t)}</span></div>`).join("");
+  if(loading)h+=`<div class="note">Carico…</div>`;
+  else if(A.next)h+=`<div class="row" data-more="1"><span class="t">ALTRI SHOW</span></div>`;
+  else if(!A.items.length)h+=`<div class="note">Nessuno show trovato.</div>`;
+  L.innerHTML=h;
+}
+$("#list").addEventListener("click",e=>{
+  const r=e.target.closest(".row");if(!r)return;
+  if(r.dataset.live){const c=allLive().find(x=>x.id===r.dataset.live);if(c){if(cur===c&&!au.paused&&!arch)au.pause();else playLive(c)}}
+  else if(r.dataset.arch!=null){playArchive(ARCH[src].items[+r.dataset.arch])}
+  else if(r.dataset.more){loadMore()}
+});
+$$("[data-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;$$("[data-mode]").forEach(x=>x.classList.toggle("on",x===b));$("#list").scrollTop=0;renderList()});
+/* selettore della radio, in cima a destra */
+$("#stn").innerHTML=STATIONS.map(x=>`<button data-src="${x.id}" aria-label="${esc(x.full)}"><img src="${esc(x.logo)}" alt="" referrerpolicy="no-referrer"><span>${esc(x.name.toUpperCase())}</span></button>`).join("");
+function selStation(id){src=stOf(id).id;store.set("src",src);$$("[data-src]").forEach(x=>x.classList.toggle("on",x.dataset.src===src));$("#list").scrollTop=0;renderList()}
+$$("[data-src]").forEach(b=>b.onclick=()=>selStation(b.dataset.src));
+
+/* orologio */
+setInterval(()=>{const d=new Date();$("#clock").textContent=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")},1000);
+
+/* avvio */
+cur=allLive().find(c=>c.id===store.get("cur"))||null;
+if(cur)showLive(cur);
+selStation(src);
+refreshNow();loadGroups().then(()=>{const id=store.get("cur");if(!cur&&id){cur=allLive().find(c=>c.id===id)||null;if(cur)showLive(cur)}});
+setInterval(refreshNow,60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshNow()});
+
+if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))
+  navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
+let swReloaded=false;   // nuova versione: ricarica una volta, ma mai mentre si ascolta
+if("serviceWorker"in navigator)navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!swReloaded&&navigator.serviceWorker.controller&&au.paused&&!arch){swReloaded=true;location.reload()}});
+</script>
+</body>
+</html>
