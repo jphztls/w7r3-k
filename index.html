@@ -400,7 +400,8 @@ const ARCH={
    LYL e Noods nei file che il robot di GitHub aggiorna (data/lyl.json, data/noods.json). */
 const norm=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 let lylIdxP=null;
-const lylIdx=()=>lylIdxP||(lylIdxP=getJSON("data/lyl.json").then(d=>d.episodes.map(e=>({stn:"lyl",t:e.t+(e.a?" w/ "+e.a:""),sub:"",ds:fmtDate(e.d),dt:Date.parse(e.d)||0,img:e.img,desc:e.desc,tracks:e.tr,play:mkPlay(e.au,e.mc,e.sc)}))).catch(e=>{lylIdxP=null;throw e}));
+const LST="https://static.lyl.live/uploads/",lu=u=>!u||/^https?:/.test(u)?u:LST+u;
+const lylIdx=()=>lylIdxP||(lylIdxP=getJSON("data/lyl.json",{cache:"default"}).then(d=>d.episodes.map(e=>({stn:"lyl",t:e.t+(e.a?" w/ "+e.a:""),sub:"",ds:fmtDate(e.d),dt:Date.parse(e.d)||0,img:lu(e.img),desc:"",tracks:"",lid:e.id,_s:e.w,play:mkPlay(lu(e.au),e.mc,e.sc)}))).catch(e=>{lylIdxP=null;throw e}));
 const findIn=(L,q)=>{const w=norm(q).split(/\s+/).filter(Boolean);return L.filter(it=>{const h=it._s||(it._s=norm([it.t,it._a,it.desc,it.tracks].join(" ")));return w.every(x=>h.includes(x))})};
 const SRCH={
   nts:async q=>{const j=await getJSON(`https://www.nts.live/api/v2/search?q=${encodeURIComponent(q)}&version=2&offset=0&limit=40&types[]=episode`);
@@ -482,6 +483,7 @@ function playArchive(it,sid,list){
   setDisc(it.img||st.logo,st.full);
   setNP(it.t,[st.full,it.ds].filter(Boolean).join(" · "));
   setDesc(it.desc,it.tracks);$("#desc").dataset.k="";
+  if(it.lid&&!it.desc&&!it.tracks)lylQ('query($id:ID!){episode(documentId:$id){description tracks}}',{id:it.lid}).then(d=>{const e=d.episode||{};it.desc=e.description||"";it.tracks=e.tracks||"";if(arch===it)setDesc(it.desc,it.tracks)}).catch(()=>{});
   if(it.ep)getJSON(it.ep).then(j=>{const d=strip(j.description_html)||j.description;if(d)it.desc=d;delete it.ep;if(arch===it)setDesc(it.desc,it.tracks)}).catch(()=>{});
   if(!it.tracks&&it.tl)getJSON(it.tl).then(j=>{const L=(j.results||[]).map(x=>(x.artist||"")+(x.title?" – "+x.title:""));if(L.length){it.tracks=L.join("\n");if(arch===it)setDesc(it.desc,it.tracks)}}).catch(()=>{});
   mediaMeta(it.t,st.full,it.img||st.logo);
