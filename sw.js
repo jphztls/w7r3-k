@@ -1,5 +1,5 @@
 // Rete prima, cache come riserva (come DSP-1). Le richieste verso altri siti (stream, API) non passano di qui.
-const CACHE = "rad1-v27";               // alzare a ogni rilascio
+const CACHE = "rad1-v28";               // alzare a ogni rilascio
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "fonts/NimbusSans-Regular.woff2?m=98", "fonts/NimbusSans-Italic.woff2?m=98", "fonts/XanhMono-Regular.woff2?m=98"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE)
   .then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" }))))

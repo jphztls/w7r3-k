@@ -52,12 +52,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .stn img{width:calc(var(--row)*1.1);height:calc(var(--row)*1.1);border-radius:50%;object-fit:cover;flex:none;background:var(--ink)}
 .stn>button.favb{margin-left:auto}
 /* disco: gira piano, un giro ogni 12 secondi */
-.stage{flex:1 1 60%;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;container-type:size;padding:var(--sp);--sp:var(--space-3);--npH:calc(var(--fs)*1.6 + var(--lead) + var(--space-3))}
+.stage{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;container-type:size;padding:0;--sp:var(--space-3);--npH:calc(var(--fs)*1.6 + var(--lead) + var(--space-3))}
 @media (pointer:coarse){.stage{--sp:var(--space-2);--npH:calc(var(--fs)*1.6 + var(--lead) + var(--space-2))}.np{margin-top:var(--space-2)!important}}
 .disc{position:relative;width:100%;height:100%;border-radius:50%;border:1px solid var(--ink);background:var(--ink) center/cover no-repeat;display:flex;align-items:center;justify-content:center;animation:spin 12s linear infinite;animation-play-state:paused;flex:none}
 .disc.spin{animation-play-state:running}
 .disc{cursor:pointer}
-.discw{position:relative;flex:none;width:min(100cqw - 2*var(--sp),100cqh - 2*var(--sp) - var(--npH));height:min(100cqw - 2*var(--sp),100cqh - 2*var(--sp) - var(--npH))}
+.discw{position:relative;flex:none;--d:min(100cqw - 2*var(--sp),100cqh - 2*var(--sp) - var(--npH));width:var(--d);height:var(--d);margin-top:var(--sp)}   /* sempre in alto, alla stessa distanza dei lati */
 #disc-logo{position:absolute;left:39%;top:39%;width:22%;height:22%;border-radius:50%;background:var(--ink) center/cover no-repeat;display:none;pointer-events:none}
 #disc-logo.on{display:block}
 #ctl .row{border-bottom:0}
@@ -68,13 +68,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .np div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #np-t{font-size:calc(var(--fs)*1.25);line-height:calc(var(--fs)*1.6)}
 /* descrizione completa di ciò che si ascolta, in mono */
-#desc{flex:0 1 auto;max-height:32%;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-top:1px solid var(--ink);padding:calc((var(--row) - var(--lead))/2) var(--pad);white-space:pre-wrap;word-wrap:break-word}
-#desc:empty{display:none}
+#desc{flex:none;overflow:hidden;border-top:1px solid var(--ink);padding:calc((var(--row) - var(--lead))/2) 0;white-space:nowrap;font-family:var(--font-mono);font-size:calc(var(--fs)*2);line-height:calc(var(--fs)*2.4);height:calc(var(--fs)*2.4 + var(--row) - var(--lead))}
+#desc .mq{display:inline-block;padding:0 var(--pad);will-change:transform}
+#desc .mq.run{animation:mq var(--dur,20s) linear infinite}
+@keyframes mq{from{transform:translateX(var(--w0))}to{transform:translateX(-100%)}}
 #desc .dx{font-family:var(--font-mono);font-size:calc(var(--fs)*2);line-height:calc(var(--fs)*2.4)}
 #desc .tk{line-height:var(--lead)}
 #desc .dx+.tk{margin-top:var(--space-3)}
 #desc .h{text-transform:uppercase;display:block}
-@media (orientation:landscape) and (max-height:500px){#desc{max-height:30%}#desc .dx{font-size:calc(var(--fs)*1.5);line-height:calc(var(--fs)*1.85)}}
+
 .fader{flex:1;height:100%;position:relative;cursor:pointer;touch-action:none}
 .fader i{position:absolute;top:0;bottom:0;width:3px;background:var(--ink);margin-left:-1px}
 /* lettori SoundCloud/Mixcloud: nascosti, comandati dai pulsanti dell'app; si mostrano solo se il telefono blocca l'avvio */
@@ -206,7 +208,6 @@ body.v-sintonia #embed{visibility:visible}
   .main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.15fr) minmax(0,1fr)}
   .pane+.pane{border-left:1px solid var(--ink);border-top:0}
   #right{grid-column:1;grid-row:2}
-  #desc{max-height:28%}
 }
 </style>
 </head>
@@ -293,10 +294,14 @@ const playingLive=()=>!!cur&&!arch;
 function setDisc(img,label){const d=$("#disc");d.style.backgroundImage=img?`url("${img}")`:"";d.classList.toggle("img",!!img);$("#disc-l").textContent=label||"";NOW.img=img||"";syncNow()}
 function setNP(t,s){$("#np-t").textContent=t||" ";$("#np-s").textContent=s||" ";topNP();syncNow()}
 function setDesc(desc,tracks){
-  let h=desc?`<div class="dx">${esc(desc)}</div>`:"";
-  if(tracks)h+=`<div class="tk"><span class="h">TRACKLIST</span>${esc(tracks)}</div>`;
-  $("#desc").innerHTML=h;$("#desc").scrollTop=0;NOW.desc=desc||"";NOW.tracks=tracks||"";syncNow();
+  const one=t=>String(t||"").replace(/\s*\n+\s*/g," · ").trim();
+  const txt=[one(desc),tracks?"TRACKLIST: "+one(tracks):""].filter(Boolean).join("   —   ");
+  $("#desc").innerHTML=`<span class="mq">${esc(txt)||"&nbsp;"}</span>`;NOW.desc=desc||"";NOW.tracks=tracks||"";mqFit();syncNow();
 }
+function mqFit(){const d=$("#desc"),m=$("#desc .mq");if(!m)return;m.classList.remove("run");const W=d.clientWidth,w=m.scrollWidth;
+  if(!W||w<=W)return;   // ci sta: resta ferma
+  m.style.setProperty("--w0",W+"px");m.style.setProperty("--dur",((W+w)/60).toFixed(1)+"s");void m.offsetWidth;m.classList.add("run")}   // 60 px al secondo
+addEventListener("resize",()=>mqFit());
 function setStatus(t,on){$("#status").textContent=t;topNP()}
 function topNP(){const st=$("#status").textContent,t=$("#np-t").textContent.trim();$("#topnp").textContent=st&&st!=="—"?t+" · "+st:""}
 function spin(on){$("#disc").classList.toggle("spin",!!on);$$("#gridin .tile.on").forEach(t=>t.classList.toggle("spin",!!on));$("#fs-disc").classList.toggle("spin",!!on)}
