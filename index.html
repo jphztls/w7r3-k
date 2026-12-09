@@ -715,7 +715,8 @@ const SIL="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAg
 function tuMake(cors){const el=new Audio(),o={el,cors};if(cors)el.crossOrigin="anonymous";el.preload="auto";
   if(cors){o.src=TU.ctx.createMediaElementSource(el);o.f=TU.ctx.createBiquadFilter();o.f.type="lowpass";o.f.Q.value=.8;o.g=TU.ctx.createGain();o.g.gain.value=0;o.src.connect(o.f);o.f.connect(o.g);o.g.connect(TU.ctx.destination)}
   else{if(IOS)el.muted=true;else el.volume=0}
-  el.addEventListener("playing",()=>{if(TU.on)tuAudio()});return o}
+  el.addEventListener("playing",()=>{o.live=true;if(TU.on)tuAudio()});
+  for(const ev of ["waiting","pause","emptied","error"])el.addEventListener(ev,()=>{o.live=false;if(TU.on)tuAudio()});return o}
 function tuPool(){if(TU.pool)return;TU.pool={c:[],p:[]};for(let k=0;k<4;k++)for(const cors of [true,false]){const o=tuMake(cors);o.el.src=SIL;o.el.play().catch(()=>{});(cors?TU.pool.c:TU.pool.p).push(o)}}
 function tuSlot(i){const c=TU.list[i];if(!c)return null;let sl=TU.slots.get(c.id);if(sl)return sl;
   const cors=tuCors(c),P=cors?TU.pool.c:TU.pool.p;sl=P.pop()||tuMake(cors);sl.c=c;
@@ -728,17 +729,18 @@ function tuAudio(){if(!TU.ctx)return;const now=TU.ctx.currentTime,v=TU.paused?0:
   // stazioni vicine collegate, lontane chiuse
   TU.list.forEach((c,i)=>{const d=Math.abs(TU.x-i);if(d<=1.6)tuSlot(i);else if(d>2.6)tuDrop(c.id)});
   for(const sl of TU.slots.values()){const i=TU.list.indexOf(sl.c);if(i<0){tuDrop(sl.c.id);continue}
-    const ready=sl.el.readyState>=3&&!sl.el.paused,l=ready?tuLevel(i):0;best=Math.max(best,l);
+    const l=sl.live?tuLevel(i):0;best=Math.max(best,l);   // finché la stazione non suona, si sente il fruscio
     if(sl.cors){sl.g.gain.setTargetAtTime(l*v,now,.03);sl.f.frequency.setTargetAtTime(500*Math.pow(36,l),now,.03)}
     else if(IOS)sl.el.muted=l*v<.5;else sl.el.volume=Math.min(1,l*v)}
   TU.ng.gain.setTargetAtTime((1-best)*.5*v,now,.03);
-  clearTimeout(TU.idle);TU.idle=setTimeout(()=>{for(const sl of [...TU.slots.values()]){const i=TU.list.indexOf(sl.c);if(i<0||tuLevel(i)===0)tuDrop(sl.c.id)}},10000);   // ferma: resta solo ciò che si sente
 }
+setInterval(()=>{if(TU.on)tuAudio()},1000);
 function tuNear(){const i=Math.max(0,Math.min(TU.list.length-1,Math.round(TU.x)));return{i,c:TU.list[i],l:tuLevel(i)}}
 function tuRead(){if(view!=="sintonia")return;const{c,l}=tuNear();if(!c)return;const n=nowp[c.id]||{};
   $("#tu-st").textContent=stOf(c.stn).name+" · "+c.name;$("#tu-t").textContent=n.t||c.st||" ";
   $("#tu-s").textContent=TU.paused?"PAUSA":l>.9?" ":l>0?"fuori sintonia":"fruscio";}
-function tuDraw(){const d=$("#tu-dial");$("#tu-scale").style.transform=`translateX(${d.clientWidth/2-TU.x*TU.U}px)`;tuRead();tuAudio()}
+function tuDraw(){const d=$("#tu-dial");$("#tu-scale").style.transform=`translateX(${d.clientWidth/2-TU.x*TU.U}px)`;tuRead();tuAudio();
+  clearTimeout(TU.idle);TU.idle=setTimeout(()=>{for(const sl of [...TU.slots.values()]){const i=TU.list.indexOf(sl.c);if(i<0||tuLevel(i)===0)tuDrop(sl.c.id)}},10000)}   // ferma da 10 s: resta collegato solo ciò che si sente
 function tuRender(){TU.list=allLive();TU.U=matchMedia("(pointer:coarse)").matches?110:140;const sc=$("#tu-scale");
   sc.style.setProperty("--u",(TU.U-8)+"px");sc.style.setProperty("--tick",TU.U/10+"px");sc.style.width=((TU.list.length-1)*TU.U+1)+"px";
   sc.innerHTML=TU.list.map((c,i)=>`<i class="m" style="left:${i*TU.U}px"></i><span class="n ${i%2?"dn":"up"}" style="left:${i*TU.U}px">${esc(c.name)}</span>`).join("");tuDraw()}
