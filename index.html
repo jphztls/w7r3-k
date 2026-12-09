@@ -175,6 +175,24 @@ body.v-schermo.fs-nero #fs,body.v-schermo.fs-nero .top,body.v-schermo.fs-nero .b
   #fs-ti{grid-column:1;grid-row:4}
 }
 @media (orientation:landscape) and (max-height:500px){#fs-desc{font-size:calc(var(--fs)*1.5);line-height:calc(var(--fs)*1.85)}}
+/* vista SINTONIA: manopola orizzontale con tutte le dirette, ago fisso al centro */
+#tune{display:none;position:relative;z-index:2;grid-column:1/-1;grid-row:1/-1;border:1px solid var(--ink);background:var(--surface);overflow:hidden;flex-direction:column;touch-action:none;user-select:none;-webkit-user-select:none}
+body.v-sintonia #tune{display:flex}
+body.v-sintonia .pane{visibility:hidden}
+body.v-sintonia #embed{visibility:visible}
+#tu-read{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:var(--space-3) var(--pad);cursor:pointer;gap:var(--space-2)}
+#tu-st{text-transform:uppercase}
+#tu-t{font-size:calc(var(--fs)*2);line-height:calc(var(--fs)*2.4);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tu-s{font-style:italic}
+#tu-dial{position:relative;flex:none;height:calc(var(--row)*5);border-top:1px solid var(--ink);overflow:hidden;cursor:grab}
+#tu-dial.drag{cursor:grabbing}
+#tu-scale{position:absolute;top:0;bottom:0;left:0;will-change:transform;
+  background:repeating-linear-gradient(to right,var(--ink) 0 1px,transparent 1px var(--tick)) 0 50%/100% calc(var(--row)*.6) no-repeat}
+#tu-scale .m{position:absolute;top:calc(50% - var(--row)*.6);height:calc(var(--row)*1.2);width:1px;background:var(--ink)}
+#tu-scale .n{position:absolute;transform:translateX(-50%);white-space:nowrap;text-transform:uppercase;line-height:var(--lead);max-width:var(--u);overflow:hidden;text-overflow:ellipsis;text-align:center}
+#tu-scale .n.up{top:calc(var(--space-2))}
+#tu-scale .n.dn{bottom:calc(var(--space-2))}
+#tu-needle{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--ink);pointer-events:none}
 /* pallino per salvare ciò che suona nei preferiti */
 .favnow{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--row);height:var(--lead);cursor:pointer;vertical-align:middle}
 .favnow i{display:block;width:var(--dot);height:var(--dot);border:1px solid currentColor;border-radius:50%}
@@ -217,6 +235,7 @@ body.v-schermo.fs-nero #fs,body.v-schermo.fs-nero .top,body.v-schermo.fs-nero .b
       <div class="list" id="list"></div>
     </section>
     <section id="fs"><div class="fsp" id="fs-desc"></div><div class="fsp" id="fs-tk"></div><div class="fsp" id="fs-ti"><div id="fs-disc" aria-label="play o pausa"></div><div id="fs-t"><span></span><span class="favnow" id="fs-fav" hidden aria-label="aggiungi ai preferiti"><i></i></span></div><div id="fs-s"></div></div></section>
+    <section id="tune"><div id="tu-read" aria-label="pausa o ripresa"><div id="tu-st">SINTONIA</div><div id="tu-t">&nbsp;</div><div id="tu-s">&nbsp;</div></div><div id="tu-dial"><div id="tu-scale"></div><div id="tu-needle"></div></div></section>
     <section id="grid"><div id="gview"><div id="gridin"></div></div><div id="gbar"><button data-gm="live">LIVE</button><button data-gm="arch">ARCHIVIO</button><button data-gm="fav">PREFERITI</button><div class="row srch" id="gsrch" hidden><input type="search" placeholder="CERCA" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="cerca nell'archivio"><span class="x" aria-label="cancella">×</span></div></div></section>
   </div>
   <div class="bot"><button id="viewb" aria-label="cambia vista">DISCO</button><span>Jacopo Leccia 261209</span></div>
@@ -324,7 +343,7 @@ function playLive(ch){
   au.src=ch.url+(ch.url.includes("?")?"&":"?")+"t="+Date.now();   // sempre il punto attuale della diretta
   setStatus("CARICAMENTO",false);
   au.play().catch(()=>setStatus("PREMI ▶",false));
-  renderList();if(view==="griglia")renderGrid();
+  renderList();if(view==="griglia")renderGrid();if(view==="sintonia")tuRead();
 }
 function onPlay(){setStatus(arch?"ARCHIVIO · "+stOf(archSrc).full.toUpperCase():"IN DIRETTA",true);spin(true);$("#play").textContent="❚❚";if("mediaSession"in navigator)navigator.mediaSession.playbackState="playing"}
 function onPause(){setStatus("IN PAUSA",false);spin(false);$("#play").textContent="▶";if("mediaSession"in navigator)navigator.mediaSession.playbackState="paused"}
@@ -395,7 +414,7 @@ async function refreshNow(){
   if(nc){nowp.noods=nowp.noods||{};if(!nowp.noods.t)nowp.noods.t=nc.t;if(nc.img)nowp.noods.img=nc.img}
   if(playingLive())showLive(cur);
   if(mode==="live")renderList();
-  if(view==="griglia")renderGrid();
+  if(view==="griglia")renderGrid();if(view==="sintonia")tuRead();
 }
 /* copertina ricostruita come sul sito di LYL: fondo colorato, generi in alto, titolo grande in basso */
 const ATM_COL={w33tm3b7swbid9qi18qxcbx6:["#bfdfe7","#1d1d1b"],fres324wva88bfuf1026sjwp:["#ffffff","#1d1d1b"],mx8c4j3x4hf5vxeupwrofn98:["#ffffff","#1d1d1b"],aqd8ocrpc1ys0b8je616nq4a:["#cfc4e6","#1d1d1b"]};   // colori presi dal sito (l'API non li dà)
@@ -425,7 +444,7 @@ async function loadGroups(){
       if(playingLive()&&ATM.includes(cur))showLive(cur)})
   ]);
   if(mode==="live")renderList();
-  if(view==="griglia")renderGrid();
+  if(view==="griglia")renderGrid();if(view==="sintonia")tuRead();
 }
 
 /* ---------- archivio: stesso formato per tutte le radio ----------
@@ -555,7 +574,7 @@ function playArchive(it,sid,list){
   ctlMode("arch");onProgress(0,0);setStatus("CARICAMENTO",false);spin(false);
   if(it.play.type==="audio"){killWidget();au.src=it.play.url;au.play().catch(()=>setStatus("PREMI ▶",false))}
   else{stopAudio();startWidget(it.play).catch(()=>{setStatus("LETTORE NON DISPONIBILE",false)})}
-  renderList();if(view==="griglia")renderGrid();
+  renderList();if(view==="griglia")renderGrid();if(view==="sintonia")tuRead();
 }
 
 /* ---------- preferiti: canali e show salvati ---------- */
@@ -628,8 +647,9 @@ setInterval(()=>{$("#clock").textContent=hhmm(new Date())},1000);
 
 /* ---------- viste: DISCO (predefinita), GRIGLIA e SCHERMO INTERO ---------- */
 let view=store.get("view","disco");
-const VIEWS=["disco","griglia","schermo"],VNAME={disco:"DISCO",griglia:"GRIGLIA",schermo:"SCHERMO INTERO"};if(!VIEWS.includes(view))view="disco";
-function setView(v){view=v;store.set("view",v);document.body.classList.toggle("v-griglia",v==="griglia");document.body.classList.toggle("v-schermo",v==="schermo");
+const VIEWS=["disco","griglia","schermo","sintonia"],VNAME={disco:"DISCO",griglia:"GRIGLIA",schermo:"SCHERMO INTERO",sintonia:"SINTONIA"};if(!VIEWS.includes(view)||view==="sintonia")view="disco";   // la sintonia ha bisogno di un tocco per partire
+function setView(v){const was=view;view=v;store.set("view",v);document.body.classList.toggle("v-griglia",v==="griglia");document.body.classList.toggle("v-schermo",v==="schermo");document.body.classList.toggle("v-sintonia",v==="sintonia");
+  if(was==="sintonia"&&v!=="sintonia")tuStop();if(v==="sintonia"&&was!=="sintonia")tuStart();
   $("#viewb").textContent=VNAME[v];if(S.q)runSearch(S.q);if(v==="griglia"){renderGrid();centerGrid()}}
 
 $("#viewb").onclick=()=>setView(VIEWS[(VIEWS.indexOf(view)+1)%VIEWS.length]);
@@ -672,6 +692,77 @@ function centerGrid(){const t=$("#gridin .tile.on"),g=$("#gview");if(t){G.x=g.cl
   g.addEventListener("pointerup",up);g.addEventListener("pointercancel",()=>{drag=null;g.classList.remove("drag")});
   g.addEventListener("wheel",e=>{e.preventDefault();G.x-=e.deltaX;G.y-=e.deltaY;clampGrid()},{passive:false});
   addEventListener("resize",()=>{if(view==="griglia")clampGrid()});
+})();
+
+/* ---------- vista SINTONIA: passare da una diretta all'altra come con una radio FM ----------
+   Le stazioni vicine all'ago restano collegate (a volume zero), così il passaggio è immediato.
+   Tra una stazione e l'altra suona un fruscio generato qui; dove il server lo permette (CORS)
+   la stazione fuori sintonia è anche ovattata con un filtro. NTS non lo permette: lì solo volume e fruscio. */
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const TU={ctx:null,ng:null,slots:new Map(),list:[],x:0,on:false,paused:false,vx:0,raf:0,idle:0,U:140};
+function tuCors(c){return !/ntslive\.net/.test(c.url)&&!(IOS&&/\.m3u8/.test(c.url))}
+function tuCtx(){
+  if(!TU.ctx){const C=window.AudioContext||window.webkitAudioContext;const ctx=TU.ctx=new C();
+    const len=ctx.sampleRate*2,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);let b0=0,b1=0,b2=0;
+    for(let i=0;i<len;i++){const w=Math.random()*2-1;b0=.99765*b0+w*.099046;b1=.963*b1+w*.2965164;b2=.57*b2+w*1.0526913;d[i]=(b0+b1+b2+w*.1848)*.18}   // fruscio rosa
+    const src=ctx.createBufferSource();src.buffer=buf;src.loop=true;const bp=ctx.createBiquadFilter();bp.type="bandpass";bp.frequency.value=2500;bp.Q.value=.4;
+    TU.ng=ctx.createGain();TU.ng.gain.value=0;src.connect(bp);bp.connect(TU.ng);TU.ng.connect(ctx.destination);src.start()}
+  if(TU.ctx.state==="suspended")TU.ctx.resume().catch(()=>{});
+}
+/* lettori riusabili, "sbloccati" al primo tocco (iPhone permette di far partire l'audio solo da un tocco):
+   quelli col filtro (per i server che lo permettono) e quelli semplici */
+const SIL="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+function tuMake(cors){const el=new Audio(),o={el,cors};if(cors)el.crossOrigin="anonymous";el.preload="auto";
+  if(cors){o.src=TU.ctx.createMediaElementSource(el);o.f=TU.ctx.createBiquadFilter();o.f.type="lowpass";o.f.Q.value=.8;o.g=TU.ctx.createGain();o.g.gain.value=0;o.src.connect(o.f);o.f.connect(o.g);o.g.connect(TU.ctx.destination)}
+  else{if(IOS)el.muted=true;else el.volume=0}
+  el.addEventListener("playing",()=>{if(TU.on)tuAudio()});return o}
+function tuPool(){if(TU.pool)return;TU.pool={c:[],p:[]};for(let k=0;k<4;k++)for(const cors of [true,false]){const o=tuMake(cors);o.el.src=SIL;o.el.play().catch(()=>{});(cors?TU.pool.c:TU.pool.p).push(o)}}
+function tuSlot(i){const c=TU.list[i];if(!c)return null;let sl=TU.slots.get(c.id);if(sl)return sl;
+  const cors=tuCors(c),P=cors?TU.pool.c:TU.pool.p;sl=P.pop()||tuMake(cors);sl.c=c;
+  if(sl.g)sl.g.gain.value=0;else if(IOS)sl.el.muted=true;else sl.el.volume=0;
+  sl.el.src=c.url;if(!TU.paused)sl.el.play().catch(()=>{});TU.slots.set(c.id,sl);return sl}
+function tuDrop(id){const sl=TU.slots.get(id);if(!sl)return;sl.el.pause();sl.el.removeAttribute("src");sl.el.load();if(sl.g)sl.g.gain.value=0;
+  TU.slots.delete(id);sl.c=null;(sl.cors?TU.pool.c:TU.pool.p).push(sl)}
+const tuLevel=i=>{const d=Math.abs(TU.x-i);const t=Math.max(0,1-d/.45);return t*t*(3-2*t)};
+function tuAudio(){if(!TU.ctx)return;const now=TU.ctx.currentTime,v=TU.paused?0:vol;let best=0;
+  // stazioni vicine collegate, lontane chiuse
+  TU.list.forEach((c,i)=>{const d=Math.abs(TU.x-i);if(d<=1.6)tuSlot(i);else if(d>2.6)tuDrop(c.id)});
+  for(const sl of TU.slots.values()){const i=TU.list.indexOf(sl.c);if(i<0){tuDrop(sl.c.id);continue}
+    const ready=sl.el.readyState>=3&&!sl.el.paused,l=ready?tuLevel(i):0;best=Math.max(best,l);
+    if(sl.cors){sl.g.gain.setTargetAtTime(l*v,now,.03);sl.f.frequency.setTargetAtTime(500*Math.pow(36,l),now,.03)}
+    else if(IOS)sl.el.muted=l*v<.5;else sl.el.volume=Math.min(1,l*v)}
+  TU.ng.gain.setTargetAtTime((1-best)*.5*v,now,.03);
+  clearTimeout(TU.idle);TU.idle=setTimeout(()=>{for(const sl of [...TU.slots.values()]){const i=TU.list.indexOf(sl.c);if(i<0||tuLevel(i)===0)tuDrop(sl.c.id)}},10000);   // ferma: resta solo ciò che si sente
+}
+function tuNear(){const i=Math.max(0,Math.min(TU.list.length-1,Math.round(TU.x)));return{i,c:TU.list[i],l:tuLevel(i)}}
+function tuRead(){if(view!=="sintonia")return;const{c,l}=tuNear();if(!c)return;const n=nowp[c.id]||{};
+  $("#tu-st").textContent=stOf(c.stn).name+" · "+c.name;$("#tu-t").textContent=n.t||c.st||" ";
+  $("#tu-s").textContent=TU.paused?"PAUSA":l>.9?" ":l>0?"fuori sintonia":"fruscio";}
+function tuDraw(){const d=$("#tu-dial");$("#tu-scale").style.transform=`translateX(${d.clientWidth/2-TU.x*TU.U}px)`;tuRead();tuAudio()}
+function tuRender(){TU.list=allLive();TU.U=matchMedia("(pointer:coarse)").matches?110:140;const sc=$("#tu-scale");
+  sc.style.setProperty("--u",(TU.U-8)+"px");sc.style.setProperty("--tick",TU.U/10+"px");sc.style.width=((TU.list.length-1)*TU.U+1)+"px";
+  sc.innerHTML=TU.list.map((c,i)=>`<i class="m" style="left:${i*TU.U}px"></i><span class="n ${i%2?"dn":"up"}" style="left:${i*TU.U}px">${esc(c.name)}</span>`).join("");tuDraw()}
+function tuGo(target){cancelAnimationFrame(TU.raf);const step=()=>{TU.x+=(target-TU.x)*.18;if(Math.abs(target-TU.x)<.002)TU.x=target;tuDraw();if(TU.x!==target)TU.raf=requestAnimationFrame(step)};TU.raf=requestAnimationFrame(step)}
+function tuSnap(){const r=Math.round(TU.x);if(Math.abs(TU.x-r)<.3)tuGo(Math.max(0,Math.min(TU.list.length-1,r)))}   // calamita leggera sulla stazione vicina
+function tuStart(){
+  au.pause();killWidget();spin(false);TU.on=true;TU.paused=false;tuCtx();tuPool();
+  TU.list=allLive();const i=cur?TU.list.indexOf(cur):0;TU.x=i<0?0:i;tuRender();
+}
+function tuStop(){TU.on=false;cancelAnimationFrame(TU.raf);const{c,l}=tuNear(),play=!TU.paused&&l>.5;
+  for(const id of [...TU.slots.keys()])tuDrop(id);if(TU.ng)TU.ng.gain.value=0;
+  if(play&&c)playLive(c);   // si continua ad ascoltare la stazione sintonizzata
+}
+(()=>{const d=$("#tu-dial");let drag=null;
+  d.addEventListener("pointerdown",e=>{cancelAnimationFrame(TU.raf);drag={x:e.clientX,tx:TU.x,lx:e.clientX,lt:performance.now(),v:0};d.setPointerCapture(e.pointerId);d.classList.add("drag")});
+  d.addEventListener("pointermove",e=>{if(!drag)return;const now=performance.now();drag.v=(e.clientX-drag.lx)/Math.max(1,now-drag.lt);drag.lx=e.clientX;drag.lt=now;
+    TU.x=Math.max(-.5,Math.min(TU.list.length-.5,drag.tx-(e.clientX-drag.x)/TU.U));tuDraw()});
+  const up=()=>{if(!drag)return;let v=performance.now()-drag.lt>80?0:-drag.v*16/TU.U;drag=null;d.classList.remove("drag");
+    const tick=()=>{TU.x=Math.max(-.5,Math.min(TU.list.length-.5,TU.x+v));v*=.93;tuDraw();if(Math.abs(v)>.002)TU.raf=requestAnimationFrame(tick);else tuSnap()};TU.raf=requestAnimationFrame(tick)};
+  d.addEventListener("pointerup",up);d.addEventListener("pointercancel",up);
+  let wT=0;$("#tune").addEventListener("wheel",e=>{e.preventDefault();cancelAnimationFrame(TU.raf);TU.x=Math.max(-.5,Math.min(TU.list.length-.5,TU.x+(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)/TU.U/2));tuDraw();clearTimeout(wT);wT=setTimeout(tuSnap,350)},{passive:false});
+  addEventListener("keydown",e=>{if(view!=="sintonia"||e.target.closest("input"))return;if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();const s=e.key==="ArrowLeft"?-1:1;tuGo(Math.max(0,Math.min(TU.list.length-1,e.shiftKey?Math.round(TU.x)+s:TU.x+s*.05)))}});
+  $("#tu-read").addEventListener("click",()=>{TU.paused=!TU.paused;tuCtx();for(const sl of TU.slots.values()){if(TU.paused)sl.el.pause();else sl.el.play().catch(()=>{})}tuDraw()});
+  addEventListener("resize",()=>{if(view==="sintonia")tuRender()});
 })();
 
 /* avvio */
