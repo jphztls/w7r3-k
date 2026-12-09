@@ -93,6 +93,25 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .list .row .h5{flex:none;width:5ch}
 .list .row .s{flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;font-style:italic}
 .note{padding:calc((var(--row) - var(--lead))/2) var(--pad);line-height:var(--lead);font-style:italic;border-bottom:1px solid var(--ink)}
+/* selettore di vista, in basso a sinistra */
+#views{display:flex;gap:var(--space-4)}
+#views button{display:flex;align-items:center;gap:var(--pad);text-transform:uppercase;height:var(--bar)}
+#views .dot{background:none}#views button.on .dot{background:var(--ink)}
+#topnp{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;display:none}
+body.v-griglia #topnp{display:block}
+/* vista GRIGLIA: tutti i canali live in quadrati, più grande dello schermo, si trascina */
+#grid{display:none;position:relative;overflow:hidden;border:1px solid var(--ink);touch-action:none;cursor:grab;grid-column:1/-1;grid-row:1/-1}
+#grid.drag{cursor:grabbing}
+body.v-griglia #grid{display:block}
+body.v-griglia .pane{display:none}
+#gridin{position:absolute;left:0;top:0;display:grid;will-change:transform;--tile:clamp(150px,22vmax,300px);grid-auto-rows:var(--tile)}
+.tile{position:relative;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--ink) center/cover no-repeat;overflow:hidden;cursor:pointer}
+.tile .cap{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--ink);padding:calc((var(--row) - var(--lead))/2) var(--pad);line-height:var(--lead)}
+.tile .cap div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile .cap .s{font-style:italic}
+.tile.on .cap{background:var(--ink);color:var(--surface)}
+.tile .nm{position:absolute;inset:0 0 auto 0;padding:var(--pad);color:var(--surface);text-transform:uppercase;display:none}
+.tile.noimg .nm{display:block}
 #toast{position:fixed;left:50%;bottom:calc(var(--bar) + 14px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:0 var(--pad);display:none;white-space:nowrap;z-index:9}
 @media (orientation:portrait) and (max-width:820px){
   .main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.15fr) minmax(0,1fr)}
@@ -103,7 +122,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </head>
 <body>
 <div class="app">
-  <div class="top"><span>RAD-1</span><button id="theme" aria-label="tema chiaro o scuro"><span class="dot"></span></button></div>
+  <div class="top"><span>RAD-1</span><span id="topnp"></span><button id="theme" aria-label="tema chiaro o scuro"><span class="dot"></span></button></div>
   <div class="main">
     <section class="pane" id="left" style="position:relative">
       <div class="stage">
@@ -124,8 +143,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <div class="btnrow" id="moderow"><button data-mode="live" class="on">DIRETTA</button><button data-mode="arch">ARCHIVIO</button></div>
       <div class="list" id="list"></div>
     </section>
+    <section id="grid"><div id="gridin"></div></section>
   </div>
-  <div class="bot"><span><span class="dot" id="foot-dot"></span>&nbsp; <span id="foot-t">FERMO</span></span><span>Jacopo Leccia 261209</span></div>
+  <div class="bot"><span id="views"><button data-view="disco"><span class="dot"></span>DISCO</button><button data-view="griglia"><span class="dot"></span>GRIGLIA</button></span><span>Jacopo Leccia 261209</span></div>
 </div>
 <div id="toast"></div>
 <audio id="au" preload="none" playsinline></audio>
@@ -145,7 +165,7 @@ const GIORNI=["DOMENICA","LUNEDÌ","MARTEDÌ","MERCOLEDÌ","GIOVEDÌ","VENERDÌ"
 
 ["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
 document.addEventListener("dblclick",e=>e.preventDefault());
-document.addEventListener("touchmove",e=>{if(!e.target.closest(".list,.fader,#desc"))e.preventDefault()},{passive:false});
+document.addEventListener("touchmove",e=>{if(!e.target.closest(".list,.fader,#desc,#grid"))e.preventDefault()},{passive:false});
 
 const setTheme=t=>{document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#000000":"#ffffff";store.set("theme",t)};
 setTheme(store.get("theme",matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
@@ -178,13 +198,14 @@ const au=$("#au");
 const playingLive=()=>!!cur&&!arch;
 
 function setDisc(img,label){const d=$("#disc");d.style.backgroundImage=img?`url("${img}")`:"";d.classList.toggle("img",!!img);$("#disc-l").textContent=label||""}
-function setNP(t,s){$("#np-t").textContent=t||" ";$("#np-s").textContent=s||" "}
+function setNP(t,s){$("#np-t").textContent=t||" ";$("#np-s").textContent=s||" ";topNP()}
 function setDesc(desc,tracks){
   let h=desc?`<div class="dx">${esc(desc)}</div>`:"";
   if(tracks)h+=`<div class="tk"><span class="h">TRACKLIST</span>${esc(tracks)}</div>`;
   $("#desc").innerHTML=h;$("#desc").scrollTop=0;
 }
-function setStatus(t,on){$("#status").textContent=t;$("#foot-t").textContent=t;$("#foot-dot").classList.toggle("on",!!on)}
+function setStatus(t,on){$("#status").textContent=t;topNP()}
+function topNP(){const t=$("#np-t").textContent.trim();$("#topnp").textContent=(t&&t!=="Scegli una radio"?"· "+t+" · ":"")+$("#status").textContent}
 function spin(on){$("#disc").classList.toggle("spin",!!on)}
 function ctlMode(m){   // live | arch
   $("#inforow").style.display=m==="live"?"":"none";
@@ -208,7 +229,7 @@ function playLive(ch){
   au.src=ch.url+(ch.url.includes("?")?"&":"?")+"t="+Date.now();   // sempre il punto attuale della diretta
   setStatus("CARICAMENTO",false);
   au.play().catch(()=>setStatus("PREMI ▶",false));
-  renderList();
+  renderList();if(view==="griglia")renderGrid();
 }
 function onPlay(){setStatus(arch?"ARCHIVIO · "+stOf(archSrc).full.toUpperCase():"IN DIRETTA",true);spin(true);$("#play").textContent="❚❚";if("mediaSession"in navigator)navigator.mediaSession.playbackState="playing"}
 function onPause(){setStatus("IN PAUSA",false);spin(false);$("#play").textContent="▶";if("mediaSession"in navigator)navigator.mediaSession.playbackState="paused"}
@@ -279,6 +300,7 @@ async function refreshNow(){
   if(nc){nowp.noods=nowp.noods||{};if(!nowp.noods.t)nowp.noods.t=nc.t;if(nc.img)nowp.noods.img=nc.img}
   if(playingLive())showLive(cur);
   if(mode==="live")renderList();
+  if(view==="griglia")renderGrid();
 }
 async function loadGroups(){
   await Promise.allSettled([
@@ -286,6 +308,7 @@ async function loadGroups(){
     getJSON("https://strapi.lyl.live/api/lyl/subradio/streams").then(j=>{ATM.length=0;if(j.enabled)for(const c of j.channels)ATM.push({id:"atm-"+c.documentId,stn:"lyl",name:c.title,st:"Atmospheres",url:c.streamUrl})})
   ]);
   if(mode==="live")renderList();
+  if(view==="griglia")renderGrid();
 }
 
 /* ---------- archivio: stesso formato per tutte le radio ----------
@@ -333,7 +356,7 @@ async function startWidget(p){
     await loadScript("https://widget.mixcloud.com/media/js/widgetApi.js");if(gen!==wgGen)return;
     const w=Mixcloud.PlayerWidget(f);await w.ready;if(gen!==wgGen)return;
     let dur=0;w.getDuration().then(d=>dur=d);
-    w.events.play.on(()=>{if(ok())onPlay()});w.events.pause.on(()=>{if(gen===wgGen)onPause()});
+    w.events.play.on(()=>{w.getDuration().then(d=>{if(d)dur=d});if(ok())onPlay()});w.events.pause.on(()=>{if(gen===wgGen)onPause()});
     w.events.ended.on(()=>{if(gen===wgGen)step(1)});
     w.events.progress.on((pos,d)=>{if(gen===wgGen){if(d)dur=d;onProgress(pos,dur)}});
     wg={toggle:()=>w.togglePlay(),seek:v=>{if(dur)w.seek(v*dur)}};
@@ -344,10 +367,10 @@ async function startWidget(p){
     await loadScript("https://w.soundcloud.com/player/api.js");if(gen!==wgGen)return;
     const w=SC.Widget(f),E=SC.Widget.Events;let dur=0;
     await new Promise(r=>w.bind(E.READY,r));if(gen!==wgGen)return;
-    w.getDuration(d=>dur=d/1000);w.setVolume(Math.round(vol*100));
-    w.bind(E.PLAY,()=>{if(ok())onPlay()});w.bind(E.PAUSE,()=>{if(gen===wgGen)onPause()});
+    const getDur=()=>w.getDuration(d=>{if(d)dur=d/1000});getDur();w.setVolume(Math.round(vol*100));
+    w.bind(E.PLAY,()=>{getDur();if(ok())onPlay()});w.bind(E.PAUSE,()=>{if(gen===wgGen)onPause()});
     w.bind(E.FINISH,()=>{if(gen===wgGen)step(1)});
-    w.bind(E.PLAY_PROGRESS,e=>{if(gen===wgGen)onProgress(e.currentPosition/1000,dur)});
+    w.bind(E.PLAY_PROGRESS,e=>{if(gen!==wgGen)return;if(!dur&&e.relativePosition>0)dur=e.currentPosition/1000/e.relativePosition;onProgress(e.currentPosition/1000,dur)});
     wg={toggle:()=>w.toggle(),seek:v=>{if(dur)w.seekTo(v*dur*1000)},vol:v=>w.setVolume(Math.round(v*100))};
     w.play();
   }
@@ -425,10 +448,42 @@ $$("[data-src]").forEach(b=>b.onclick=()=>selStation(b.dataset.src));
 
 setInterval(()=>{$("#clock").textContent=hhmm(new Date())},1000);
 
+/* ---------- viste: DISCO (predefinita) e GRIGLIA ---------- */
+let view=store.get("view","disco");
+function setView(v){view=v;store.set("view",v);document.body.classList.toggle("v-griglia",v==="griglia");
+  $$("[data-view]").forEach(b=>b.classList.toggle("on",b.dataset.view===v));if(v==="griglia"){renderGrid();centerGrid()}}
+$$("[data-view]").forEach(b=>b.onclick=()=>setView(b.dataset.view));
+const G={x:0,y:0,vx:0,vy:0,raf:0};
+function tileImg(c){const n=nowp[c.id]||{};return n.img||c.img||(c.stn==="lyl"||c.stn==="raheem"||c.stn==="noods"?stOf(c.stn).logo:"")}
+function renderGrid(){
+  const L=allLive(),cols=Math.max(2,Math.ceil(Math.sqrt(L.length))),gi=$("#gridin");
+  gi.style.gridTemplateColumns=`repeat(${cols},var(--tile))`;
+  gi.innerHTML=L.map(c=>{const n=nowp[c.id]||{},img=tileImg(c);
+    return`<div class="tile${playingLive()&&cur===c?" on":""}${img?"":" noimg"}" data-g="${esc(c.id)}"${img?` style="background-image:url('${esc(img)}')"`:""}><div class="nm">${esc(c.name)}</div><div class="cap"><div>${esc(stOf(c.stn).name.toUpperCase()+" · "+c.name)}</div><div class="s">${esc(n.t||c.st||"")}&nbsp;</div></div></div>`}).join("");
+  clampGrid();
+}
+function bounds(){const g=$("#grid"),gi=$("#gridin");const minX=Math.min(0,g.clientWidth-gi.offsetWidth),minY=Math.min(0,g.clientHeight-gi.offsetHeight);
+  return{minX,minY,cx:g.clientWidth>gi.offsetWidth?(g.clientWidth-gi.offsetWidth)/2:null,cy:g.clientHeight>gi.offsetHeight?(g.clientHeight-gi.offsetHeight)/2:null}}
+function clampGrid(){const b=bounds();G.x=b.cx!=null?b.cx:Math.max(b.minX,Math.min(0,G.x));G.y=b.cy!=null?b.cy:Math.max(b.minY,Math.min(0,G.y));$("#gridin").style.transform=`translate(${G.x}px,${G.y}px)`}
+function centerGrid(){const t=$("#gridin .tile.on"),g=$("#grid");if(t){G.x=g.clientWidth/2-(t.offsetLeft+t.offsetWidth/2);G.y=g.clientHeight/2-(t.offsetTop+t.offsetHeight/2)}clampGrid()}
+(()=>{const g=$("#grid");let drag=null;
+  g.addEventListener("pointerdown",e=>{cancelAnimationFrame(G.raf);drag={x:e.clientX,y:e.clientY,gx:G.x,gy:G.y,t:performance.now(),moved:false,lx:e.clientX,ly:e.clientY,lt:performance.now()};g.setPointerCapture(e.pointerId)});
+  g.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)>6){drag.moved=true;g.classList.add("drag")}
+    if(drag.moved){const now=performance.now(),dt=Math.max(1,now-drag.lt);G.vx=(e.clientX-drag.lx)/dt;G.vy=(e.clientY-drag.ly)/dt;drag.lx=e.clientX;drag.ly=e.clientY;drag.lt=now;G.x=drag.gx+dx;G.y=drag.gy+dy;clampGrid()}});
+  const up=e=>{if(!drag)return;const d=drag;drag=null;g.classList.remove("drag");
+    if(!d.moved){const t=document.elementFromPoint(e.clientX,e.clientY);const tile=t&&t.closest(".tile");if(tile){const c=allLive().find(x=>x.id===tile.dataset.g);if(c){if(playingLive()&&cur===c&&!au.paused)au.pause();else playLive(c)}renderGrid()}return}
+    if(performance.now()-d.lt>80)return;   // inerzia, che si smorza
+    const tick=()=>{G.x+=G.vx*16;G.y+=G.vy*16;G.vx*=.94;G.vy*=.94;clampGrid();if(Math.abs(G.vx)+Math.abs(G.vy)>.02)G.raf=requestAnimationFrame(tick)};G.raf=requestAnimationFrame(tick)};
+  g.addEventListener("pointerup",up);g.addEventListener("pointercancel",()=>{drag=null;g.classList.remove("drag")});
+  g.addEventListener("wheel",e=>{e.preventDefault();G.x-=e.deltaX;G.y-=e.deltaY;clampGrid()},{passive:false});
+  addEventListener("resize",()=>{if(view==="griglia")clampGrid()});
+})();
+
 /* avvio */
 cur=LIVE.find(c=>c.id===store.get("cur"))||null;
 if(cur)showLive(cur);
 selStation(src);
+setView(view);
 refreshNow();loadGroups().then(()=>{const id=store.get("cur");if(!cur&&id){cur=allLive().find(c=>c.id===id)||null;if(cur)showLive(cur)}});
 setInterval(refreshNow,60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshNow()});
