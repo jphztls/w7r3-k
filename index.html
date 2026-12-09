@@ -94,10 +94,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .list .row .s{flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;font-style:italic}
 .note{padding:calc((var(--row) - var(--lead))/2) var(--pad);line-height:var(--lead);font-style:italic;border-bottom:1px solid var(--ink)}
 /* selettore di vista, in basso a sinistra */
-#views{display:flex;gap:var(--space-4);min-width:0}
-@media (max-width:560px){#views button:not(.on){display:none}}   /* telefono: si vede solo la vista attuale, toccandola si passa alla successiva */
-#views button{display:flex;align-items:center;gap:var(--pad);text-transform:uppercase;height:var(--bar)}
-#views .dot{background:none}#views button.on .dot{background:var(--ink)}
+/* selettore di vista: un solo testo che cicla DISCO > GRIGLIA > SCHERMO INTERO */
+#viewb{text-transform:uppercase;height:var(--bar);white-space:nowrap}
 #topnp{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;display:none}
 body.v-griglia #topnp{display:block}
 /* vista GRIGLIA: tutti i canali live in quadrati, più grande dello schermo, si trascina */
@@ -108,8 +106,10 @@ body.v-griglia #embed.show,body.v-schermo #embed.show{position:fixed;left:var(--
 #grid{z-index:2}
 #left{grid-column:1;grid-row:1}#right{grid-column:2;grid-row:1}
 #gridin{position:absolute;left:0;top:0;display:grid;will-change:transform;--tile:clamp(150px,22vmax,300px);grid-auto-rows:var(--tile)}
-.tile{position:relative;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--ink) center/cover no-repeat;overflow:hidden;cursor:pointer}
-.tile.on{outline:2px solid var(--ink);outline-offset:-2px}
+.tile{position:relative;background:var(--ink) center/cover no-repeat;overflow:hidden;cursor:pointer}
+/* ciò che suona diventa un disco che gira */
+.tile.on{border-radius:50%;animation:spin 12s linear infinite;animation-play-state:paused}
+.tile.on.spin{animation-play-state:running}
 .tile{contain:strict}
 .tile .ov{position:absolute;inset:0;flex-direction:column;background:var(--surface);color:var(--ink);padding:calc((var(--row) - var(--lead))/2) var(--pad);line-height:var(--lead);display:none;overflow:hidden}
 .tile:hover .ov,.tile.noimg .ov{display:flex}
@@ -120,6 +120,7 @@ body.v-griglia #embed.show,body.v-schermo #embed.show{position:fixed;left:var(--
 #gview.drag .tile.noimg .ov{display:flex}
 /* ricerca nell'archivio */
 .srch{cursor:text}
+.srch>span:first-child{color:transparent;background:repeating-linear-gradient(to bottom,var(--ink) 0 1px,transparent 1px 2px);-webkit-background-clip:text;background-clip:text}   /* in secondo piano, a righe (come TYP-1) */
 .srch input{flex:1;min-width:0;height:100%;font:inherit;color:inherit;background:none;border:0;outline:0;padding:0;border-radius:0;-webkit-appearance:none;appearance:none}
 .srch input::-webkit-search-cancel-button{display:none}
 .srch .x{flex:none;cursor:pointer;display:none}
@@ -134,7 +135,7 @@ body.v-griglia #grid{display:flex}
 #gbar{flex:none;display:flex;height:calc(var(--row) + 1px);border-top:1px solid var(--ink);background:var(--surface)}
 #gbar>button{flex:none;padding:0 var(--pad);text-transform:uppercase;border-right:1px solid var(--ink)}
 #gbar>button.on,#gbar>button:active{background:var(--ink);color:var(--surface)}
-#gbar .srch{flex:1;border:0;height:100%}
+#gbar .srch{flex:0 1 40%;margin-left:auto;border:0;border-left:1px solid var(--ink);height:100%}
 #gbar .srch[hidden]{display:none}
 .gnote{position:absolute;left:var(--pad);top:calc((var(--row) - var(--lead))/2);line-height:var(--lead);font-style:italic;pointer-events:none}
 /* vista SCHERMO INTERO: solo disco e descrizione */
@@ -209,7 +210,7 @@ body.v-schermo.fs-nero #fs,body.v-schermo.fs-nero .top,body.v-schermo.fs-nero .b
     <section id="fs"><div class="fsp" id="fs-desc"></div><div class="fsp" id="fs-tk"></div><div class="fsp" id="fs-ti"><div id="fs-disc" aria-label="play o pausa"></div><div id="fs-t"><span></span><span class="favnow" id="fs-fav" hidden aria-label="aggiungi ai preferiti"><i></i></span></div><div id="fs-s"></div></div></section>
     <section id="grid"><div id="gview"><div id="gridin"></div></div><div id="gbar"><button data-gm="live">LIVE</button><button data-gm="arch">ARCHIVIO</button><button data-gm="fav">PREFERITI</button><div class="row srch" id="gsrch" hidden><span>CERCA</span><input type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="cerca nell'archivio"><span class="x" aria-label="cancella">×</span></div></div></section>
   </div>
-  <div class="bot"><span id="views"><button data-view="disco"><span class="dot"></span>DISCO</button><button data-view="griglia"><span class="dot"></span>GRIGLIA</button><button data-view="schermo"><span class="dot"></span>SCHERMO<span class="lg">&nbsp;INTERO</span></button></span><span>Jacopo Leccia 261209</span></div>
+  <div class="bot"><button id="viewb" aria-label="cambia vista">DISCO</button><span>Jacopo Leccia 261209</span></div>
 </div>
 <div id="toast"></div>
 <audio id="au" preload="none" playsinline></audio>
@@ -270,7 +271,7 @@ function setDesc(desc,tracks){
 }
 function setStatus(t,on){$("#status").textContent=t;topNP()}
 function topNP(){const st=$("#status").textContent,t=$("#np-t").textContent.trim();$("#topnp").textContent=st&&st!=="—"?t+" · "+st:""}
-function spin(on){$("#disc").classList.toggle("spin",!!on);$("#fs-disc").classList.toggle("spin",!!on)}
+function spin(on){$("#disc").classList.toggle("spin",!!on);$$("#gridin .tile.on").forEach(t=>t.classList.toggle("spin",!!on));$("#fs-disc").classList.toggle("spin",!!on)}
 const NOW={desc:"",tracks:"",img:"",toneOf:null};
 /* luminosità media della copertina (0 scura, 1 chiara), per scegliere testi bianchi o neri a schermo intero.
    Alcune radio non permettono di leggere i pixel delle loro immagini: allora la chiedo piccolissima a images.weserv.nl */
@@ -615,10 +616,11 @@ setInterval(()=>{$("#clock").textContent=hhmm(new Date())},1000);
 
 /* ---------- viste: DISCO (predefinita), GRIGLIA e SCHERMO INTERO ---------- */
 let view=store.get("view","disco");
+const VIEWS=["disco","griglia","schermo"],VNAME={disco:"DISCO",griglia:"GRIGLIA",schermo:"SCHERMO INTERO"};if(!VIEWS.includes(view))view="disco";
 function setView(v){view=v;store.set("view",v);document.body.classList.toggle("v-griglia",v==="griglia");document.body.classList.toggle("v-schermo",v==="schermo");
-  $$("[data-view]").forEach(b=>b.classList.toggle("on",b.dataset.view===v));if(v==="griglia"){renderGrid();centerGrid()}}
-const VIEWS=["disco","griglia","schermo"];
-$$("[data-view]").forEach(b=>b.onclick=()=>setView(b.dataset.view===view?VIEWS[(VIEWS.indexOf(view)+1)%VIEWS.length]:b.dataset.view));
+  $("#viewb").textContent=VNAME[v];if(v==="griglia"){renderGrid();centerGrid()}}
+
+$("#viewb").onclick=()=>setView(VIEWS[(VIEWS.indexOf(view)+1)%VIEWS.length]);
 $("#fs-disc").addEventListener("click",()=>$("#play").click());   // a schermo intero il disco della radio fa play/pausa
 $$(".favnow").forEach(f=>f.addEventListener("click",e=>{e.stopPropagation();toggleFavNow()}));
 const G={x:0,y:0,vx:0,vy:0,raf:0};
@@ -636,7 +638,7 @@ function renderGrid(){
   gi.innerHTML=E.map((e,i)=>{let img,on,h,t,d;
     if(e.c){const c=e.c,n=nowp[c.id]||{};img=tileImg(c);on=playingLive()&&cur===c;h=stOf(c.stn).name+" · "+c.name;t=n.t||c.st||"";d=n.desc||c.desc}
     else{const it=e.it;img=it.img||stOf(it.stn).logo;on=arch&&keyOf(arch)===keyOf(it);h=stOf(it.stn).name+(it.ds?" · "+it.ds:"");t=it.t;d=it.desc}
-    return`<div class="tile${on?" on":""}${img?"":" noimg"}" data-i="${i}"${img?` style="background-image:url('${esc(img)}')"`:""}><div class="ov"><div class="h">${esc(h)}</div><div class="s">${esc(t)}</div>${d?`<div class="d">${esc(strip(d))}</div>`:""}</div></div>`}).join("");
+    return`<div class="tile${on?" on"+($("#disc").classList.contains("spin")?" spin":""):""}${img?"":" noimg"}" data-i="${i}" style="${img?`background-image:url('${esc(img)}');`:""}${on?`animation-delay:-${((performance.now()/1000)%12).toFixed(2)}s`:""}"><div class="ov"><div class="h">${esc(h)}</div><div class="s">${esc(t)}</div>${d?`<div class="d">${esc(strip(d))}</div>`:""}</div></div>`}).join("");
   let note="";if(!E.length)note=gmode==="fav"?"Nessun preferito: salvali col cerchio nell'elenco.":gmode==="arch"?(S.loading||(!S.q&&(!mixA||!mixA.length))?"Carico…":"Nessun risultato."):"";
   let gn=$("#gnote");if(!gn){gn=document.createElement("div");gn.id="gnote";gn.className="gnote";$("#gview").appendChild(gn)}gn.textContent=note;
   clampGrid();
