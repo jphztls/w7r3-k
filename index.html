@@ -57,7 +57,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .disc{position:relative;width:min(100cqw - 2*var(--sp),100cqh - 2*var(--sp) - var(--npH));aspect-ratio:1;border-radius:50%;border:1px solid var(--ink);background:var(--ink) center/cover no-repeat;display:flex;align-items:center;justify-content:center;animation:spin 12s linear infinite;animation-play-state:paused;flex:none}
 .disc.spin{animation-play-state:running}
 .disc{cursor:pointer}
-#disc-logo{position:absolute;left:39%;top:39%;width:22%;height:22%;border-radius:50%;background:var(--ink) center/cover no-repeat;animation:spin 12s linear infinite reverse;animation-play-state:inherit;display:none}
+.discw{position:relative;flex:none;display:flex}
+#disc-logo{position:absolute;left:39%;top:39%;width:22%;height:22%;border-radius:50%;background:var(--ink) center/cover no-repeat;display:none;pointer-events:none}
 #disc-logo.on{display:block}
 #ctl .row{border-bottom:0}
 .disc span{color:var(--surface);text-transform:uppercase;text-align:center;padding:0 18%;line-height:var(--lead)}
@@ -197,7 +198,7 @@ body.v-schermo.fs-nero #fs,body.v-schermo.fs-nero .top,body.v-schermo.fs-nero .b
   <div class="main">
     <section class="pane" id="left" style="position:relative">
       <div class="stage">
-        <div class="disc" id="disc"><span id="disc-l">RAD-1</span><i id="disc-logo"></i></div>
+        <div class="discw"><div class="disc" id="disc"><span id="disc-l">RAD-1</span></div><i id="disc-logo"></i></div>
         <div class="np"><div class="npt"><div id="np-t">Scegli una radio</div><span class="favnow" id="np-fav" hidden aria-label="aggiungi ai preferiti"><i></i></span></div><div id="np-s">&nbsp;</div></div>
       </div>
       <div id="desc"></div>
