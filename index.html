@@ -120,7 +120,8 @@ body.v-griglia #embed.show,body.v-schermo #embed.show{position:fixed;left:var(--
 #gview.drag .tile.noimg .ov{display:flex}
 /* ricerca nell'archivio */
 .srch{cursor:text}
-.srch>span:first-child{color:transparent;background:repeating-linear-gradient(to bottom,var(--ink) 0 1px,transparent 1px 2px);-webkit-background-clip:text;background-clip:text}   /* in secondo piano, a righe (come TYP-1) */
+.srch input::placeholder{color:var(--ink);opacity:1;text-transform:uppercase}
+.srch input:focus::placeholder{color:transparent}   /* cliccando, CERCA lascia il posto al testo della ricerca */
 .srch input{flex:1;min-width:0;height:100%;font:inherit;color:inherit;background:none;border:0;outline:0;padding:0;border-radius:0;-webkit-appearance:none;appearance:none}
 .srch input::-webkit-search-cancel-button{display:none}
 .srch .x{flex:none;cursor:pointer;display:none}
@@ -135,7 +136,8 @@ body.v-griglia #grid{display:flex}
 #gbar{flex:none;display:flex;height:calc(var(--row) + 1px);border-top:1px solid var(--ink);background:var(--surface)}
 #gbar>button{flex:none;padding:0 var(--pad);text-transform:uppercase;border-right:1px solid var(--ink)}
 #gbar>button.on,#gbar>button:active{background:var(--ink);color:var(--surface)}
-#gbar .srch{flex:0 1 40%;margin-left:auto;border:0;border-left:1px solid var(--ink);height:100%}
+#gbar .srch{flex:1;border:0;height:100%}
+#gbar .srch input{text-align:right}
 #gbar .srch[hidden]{display:none}
 .gnote{position:absolute;left:var(--pad);top:calc((var(--row) - var(--lead))/2);line-height:var(--lead);font-style:italic;pointer-events:none}
 /* vista SCHERMO INTERO: solo disco e descrizione */
@@ -204,11 +206,11 @@ body.v-schermo.fs-nero #fs,body.v-schermo.fs-nero .top,body.v-schermo.fs-nero .b
     <section class="pane" id="right">
       <div class="btnrow stn" id="stn"></div>
       <div class="btnrow" id="moderow"><button data-mode="live" class="on">DIRETTA</button><button data-mode="arch">ARCHIVIO</button></div>
-      <div class="row srch" id="srow" hidden><span>CERCA</span><input type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="cerca nell'archivio, anche: nomeradio testo"><span class="x" aria-label="cancella">×</span></div>
+      <div class="row srch" id="srow" hidden><input type="search" placeholder="CERCA" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="cerca nell'archivio, anche: nomeradio testo"><span class="x" aria-label="cancella">×</span></div>
       <div class="list" id="list"></div>
     </section>
     <section id="fs"><div class="fsp" id="fs-desc"></div><div class="fsp" id="fs-tk"></div><div class="fsp" id="fs-ti"><div id="fs-disc" aria-label="play o pausa"></div><div id="fs-t"><span></span><span class="favnow" id="fs-fav" hidden aria-label="aggiungi ai preferiti"><i></i></span></div><div id="fs-s"></div></div></section>
-    <section id="grid"><div id="gview"><div id="gridin"></div></div><div id="gbar"><button data-gm="live">LIVE</button><button data-gm="arch">ARCHIVIO</button><button data-gm="fav">PREFERITI</button><div class="row srch" id="gsrch" hidden><span>CERCA</span><input type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="cerca nell'archivio"><span class="x" aria-label="cancella">×</span></div></div></section>
+    <section id="grid"><div id="gview"><div id="gridin"></div></div><div id="gbar"><button data-gm="live">LIVE</button><button data-gm="arch">ARCHIVIO</button><button data-gm="fav">PREFERITI</button><div class="row srch" id="gsrch" hidden><input type="search" placeholder="CERCA" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="cerca nell'archivio"><span class="x" aria-label="cancella">×</span></div></div></section>
   </div>
   <div class="bot"><button id="viewb" aria-label="cambia vista">DISCO</button><span>Jacopo Leccia 261209</span></div>
 </div>
