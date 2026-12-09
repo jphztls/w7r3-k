@@ -110,7 +110,7 @@ body.v-griglia .pane{display:none}
 .tile .cap div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tile .cap .s{font-style:italic}
 .tile.on .cap{background:var(--ink);color:var(--surface)}
-.tile .nm{position:absolute;inset:0 0 auto 0;padding:var(--pad);color:var(--surface);text-transform:uppercase;display:none}
+.tile .nm{position:absolute;inset:0 0 auto 0;padding:var(--pad);color:var(--surface);text-transform:uppercase;display:none;font-size:calc(var(--fs)*2);line-height:calc(var(--fs)*2.4);white-space:normal}
 .tile.noimg .nm{display:block}
 #toast{position:fixed;left:50%;bottom:calc(var(--bar) + 14px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:0 var(--pad);display:none;white-space:nowrap;z-index:9}
 @media (orientation:portrait) and (max-width:820px){
@@ -205,7 +205,7 @@ function setDesc(desc,tracks){
   $("#desc").innerHTML=h;$("#desc").scrollTop=0;
 }
 function setStatus(t,on){$("#status").textContent=t;topNP()}
-function topNP(){const t=$("#np-t").textContent.trim();$("#topnp").textContent=(t&&t!=="Scegli una radio"?"· "+t+" · ":"")+$("#status").textContent}
+function topNP(){const st=$("#status").textContent,t=$("#np-t").textContent.trim();$("#topnp").textContent=st&&st!=="—"?t+" · "+st:""}
 function spin(on){$("#disc").classList.toggle("spin",!!on)}
 function ctlMode(m){   // live | arch
   $("#inforow").style.display=m==="live"?"":"none";
@@ -454,7 +454,7 @@ function setView(v){view=v;store.set("view",v);document.body.classList.toggle("v
   $$("[data-view]").forEach(b=>b.classList.toggle("on",b.dataset.view===v));if(v==="griglia"){renderGrid();centerGrid()}}
 $$("[data-view]").forEach(b=>b.onclick=()=>setView(b.dataset.view));
 const G={x:0,y:0,vx:0,vy:0,raf:0};
-function tileImg(c){const n=nowp[c.id]||{};return n.img||c.img||(c.stn==="lyl"||c.stn==="raheem"||c.stn==="noods"?stOf(c.stn).logo:"")}
+function tileImg(c){const n=nowp[c.id]||{};return n.img||c.img||(LIVE.includes(c)?stOf(c.stn).logo:"")}   // canali senza immagine: quadrato nero con il nome
 function renderGrid(){
   const L=allLive(),cols=Math.max(2,Math.ceil(Math.sqrt(L.length))),gi=$("#gridin");
   gi.style.gridTemplateColumns=`repeat(${cols},var(--tile))`;
