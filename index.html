@@ -142,8 +142,7 @@ body.v-griglia #grid{display:flex}
    titolo in basso a sinistra con il disco della radio, descrizione in alto a destra, tracklist in basso a destra */
 #fs{display:none;position:fixed;inset:0;z-index:0;background:#000 center/cover no-repeat;--ink:#fff;--surface:#000;color:#fff;
   grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:var(--space-4) var(--space-5,48px);
-  padding:calc(var(--bar) + env(safe-area-inset-top) + var(--space-3)) calc(var(--sr) + var(--space-3)) calc(var(--bar) + env(safe-area-inset-bottom) + var(--space-3)) calc(var(--sl) + var(--space-3))}
-#fs::after{content:"";position:absolute;pointer-events:none;top:calc(var(--bar) + env(safe-area-inset-top));bottom:calc(var(--bar) + env(safe-area-inset-bottom));left:var(--sl);right:var(--sr);border:1px solid var(--ink)}   /* riquadro esterno, come nelle altre viste */
+  padding:calc(var(--bar) + env(safe-area-inset-top) + var(--space-3)) var(--sr) calc(var(--bar) + env(safe-area-inset-bottom) + var(--space-3)) var(--sl)}
 body.v-schermo #fs{display:grid}
 body.v-schermo .top,body.v-schermo .bot{position:relative;z-index:3;--ink:#fff;--surface:#000;color:#fff}
 body.v-schermo .main{border-color:transparent}
