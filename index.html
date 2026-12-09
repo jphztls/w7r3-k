@@ -140,12 +140,14 @@ body.v-griglia #grid{display:flex}
 /* vista SCHERMO INTERO: solo disco e descrizione */
 /* vista SCHERMO INTERO: la copertina è lo sfondo di tutta la pagina (anche dietro le barre), testi senza riquadri,
    titolo in basso a sinistra con il disco della radio, descrizione in alto a destra, tracklist in basso a destra */
-#fs{display:none;position:fixed;inset:0;z-index:0;background:#000 center/cover no-repeat;--ink:#fff;--surface:#000;color:#fff;text-shadow:0 0 12px rgba(0,0,0,.55);
+#fs{display:none;position:fixed;inset:0;z-index:0;background:#000 center/cover no-repeat;--ink:#fff;--surface:#000;color:#fff;
   grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:var(--space-4) var(--space-5,48px);
   padding:calc(var(--bar) + env(safe-area-inset-top) + var(--space-3)) var(--sr) calc(var(--bar) + env(safe-area-inset-bottom) + var(--space-3)) var(--sl)}
 body.v-schermo #fs{display:grid}
-body.v-schermo .top,body.v-schermo .bot{position:relative;z-index:3;--ink:#fff;--surface:#000;color:#fff;text-shadow:0 0 12px rgba(0,0,0,.55)}
+body.v-schermo .top,body.v-schermo .bot{position:relative;z-index:3;--ink:#fff;--surface:#000;color:#fff}
 body.v-schermo .main{border-color:transparent}
+/* copertina chiara: testi neri */
+body.v-schermo.fs-nero #fs,body.v-schermo.fs-nero .top,body.v-schermo.fs-nero .bot{--ink:#000;--surface:#fff;color:#000}
 .fsp{overflow-y:auto;overscroll-behavior:contain;white-space:pre-wrap;word-wrap:break-word;min-height:0;max-height:100%}
 .fsp:empty{display:none}
 #fs-desc{grid-column:2;grid-row:1;align-self:start;font-family:var(--font-mono);font-size:calc(var(--fs)*2);line-height:calc(var(--fs)*2.4)}
@@ -259,7 +261,7 @@ let mode="live", src=store.get("src","nts");
 const au=$("#au");
 const playingLive=()=>!!cur&&!arch;
 
-function setDisc(img,label){const d=$("#disc");d.style.backgroundImage=img?`url("${img}")`:"";d.classList.toggle("img",!!img);$("#disc-l").textContent=label||"";syncNow()}
+function setDisc(img,label){const d=$("#disc");d.style.backgroundImage=img?`url("${img}")`:"";d.classList.toggle("img",!!img);$("#disc-l").textContent=label||"";NOW.img=img||"";syncNow()}
 function setNP(t,s){$("#np-t").textContent=t||" ";$("#np-s").textContent=s||" ";topNP();syncNow()}
 function setDesc(desc,tracks){
   let h=desc?`<div class="dx">${esc(desc)}</div>`:"";
@@ -269,12 +271,21 @@ function setDesc(desc,tracks){
 function setStatus(t,on){$("#status").textContent=t;topNP()}
 function topNP(){const st=$("#status").textContent,t=$("#np-t").textContent.trim();$("#topnp").textContent=st&&st!=="—"?t+" · "+st:""}
 function spin(on){$("#disc").classList.toggle("spin",!!on);$("#fs-disc").classList.toggle("spin",!!on)}
-const NOW={desc:"",tracks:""};let syncQ=0;
+const NOW={desc:"",tracks:"",img:"",toneOf:null};
+/* luminosità media della copertina (0 scura, 1 chiara), per scegliere testi bianchi o neri a schermo intero.
+   Alcune radio non permettono di leggere i pixel delle loro immagini: allora la chiedo piccolissima a images.weserv.nl */
+const toneC=new Map();
+function tone(u){if(!u)return Promise.resolve(0);if(toneC.has(u))return toneC.get(u);
+  const read=src=>new Promise((res,rej)=>{const i=new Image();i.crossOrigin="anonymous";i.onload=()=>{try{const c=document.createElement("canvas");c.width=c.height=16;const x=c.getContext("2d");x.drawImage(i,0,0,16,16);
+    const d=x.getImageData(0,0,16,16).data;let t=0;for(let k=0;k<d.length;k+=4)t+=.299*d[k]+.587*d[k+1]+.114*d[k+2];res(t/(d.length/4)/255)}catch(e){rej(e)}};i.onerror=rej;i.src=src});
+  const p=read(u).catch(()=>/^(data|blob):/.test(u)?0:read("https://images.weserv.nl/?w=24&h=24&fit=cover&url="+encodeURIComponent(u))).catch(()=>0);
+  toneC.set(u,p);return p}let syncQ=0;
 function syncNow(){if(syncQ)return;syncQ=requestAnimationFrame(()=>{syncQ=0;
   const playing=arch||cur,on=arch?isFavSh(arch):cur?isFavCh(cur.id):false;
   $$(".favnow").forEach(f=>{f.hidden=!playing;f.classList.toggle("on",on)});
   const sid=arch?archSrc:cur&&cur.stn,st=sid?stOf(sid):null;
   $("#fs").style.backgroundImage=$("#disc").style.backgroundImage;
+  const im=NOW.img;if(im!==NOW.toneOf){NOW.toneOf=im;tone(im).then(l=>{if(NOW.img===im)document.body.classList.toggle("fs-nero",l>.6)})}
   $("#fs-disc").style.backgroundImage=st?`url("${st.logo}")`:"";
   $("#fs-t span").textContent=$("#np-t").textContent;$("#fs-s").textContent=$("#np-s").textContent;
   $("#fs-desc").textContent=NOW.desc;
