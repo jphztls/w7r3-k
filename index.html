@@ -56,6 +56,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (pointer:coarse){.stage{--sp:var(--space-2);--npH:calc(var(--fs)*1.6 + var(--lead) + var(--space-2))}.np{margin-top:var(--space-2)!important}}
 .disc{position:relative;width:min(100cqw - 2*var(--sp),100cqh - 2*var(--sp) - var(--npH));aspect-ratio:1;border-radius:50%;border:1px solid var(--ink);background:var(--ink) center/cover no-repeat;display:flex;align-items:center;justify-content:center;animation:spin 12s linear infinite;animation-play-state:paused;flex:none}
 .disc.spin{animation-play-state:running}
+.disc{cursor:pointer}
+#disc-logo{position:absolute;left:39%;top:39%;width:22%;height:22%;border-radius:50%;background:var(--ink) center/cover no-repeat;animation:spin 12s linear infinite reverse;animation-play-state:inherit;display:none}
+#disc-logo.on{display:block}
+#ctl .row{border-bottom:0}
 .disc span{color:var(--surface);text-transform:uppercase;text-align:center;padding:0 18%;line-height:var(--lead)}
 .disc.img span{display:none}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -106,10 +110,12 @@ body.v-griglia #embed.show,body.v-schermo #embed.show{position:fixed;left:var(--
 #grid{z-index:2}
 #left{grid-column:1;grid-row:1}#right{grid-column:2;grid-row:1}
 #gridin{position:absolute;left:0;top:0;display:grid;will-change:transform;--tile:clamp(150px,22vmax,300px);grid-auto-rows:var(--tile)}
-.tile{position:relative;background:var(--ink) center/cover no-repeat;overflow:hidden;cursor:pointer}
+.tile{position:relative;background:var(--ink) var(--img,none) center/cover no-repeat;overflow:hidden;cursor:pointer}
 /* ciò che suona diventa un disco che gira */
-.tile.on{border-radius:50%;animation:spin 12s linear infinite;animation-play-state:paused}
-.tile.on.spin{animation-play-state:running}
+.tile.on{background:none}
+.tile.on::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ink) var(--img,none) center/cover no-repeat;animation:spin 12s linear infinite;animation-delay:var(--d,0s);animation-play-state:paused}
+.tile.on.spin::before{animation-play-state:running}
+.tile .ov{z-index:1}
 .tile{contain:strict}
 .tile .ov{position:absolute;inset:0;flex-direction:column;background:var(--surface);color:var(--ink);padding:calc((var(--row) - var(--lead))/2) var(--pad);line-height:var(--lead);display:none;overflow:hidden}
 .tile:hover .ov,.tile.noimg .ov{display:flex}
@@ -191,7 +197,7 @@ body.v-schermo.fs-nero #fs,body.v-schermo.fs-nero .top,body.v-schermo.fs-nero .b
   <div class="main">
     <section class="pane" id="left" style="position:relative">
       <div class="stage">
-        <div class="disc" id="disc"><span id="disc-l">RAD-1</span></div>
+        <div class="disc" id="disc"><span id="disc-l">RAD-1</span><i id="disc-logo"></i></div>
         <div class="np"><div class="npt"><div id="np-t">Scegli una radio</div><span class="favnow" id="np-fav" hidden aria-label="aggiungi ai preferiti"><i></i></span></div><div id="np-s">&nbsp;</div></div>
       </div>
       <div id="desc"></div>
@@ -199,8 +205,8 @@ body.v-schermo.fs-nero #fs,body.v-schermo.fs-nero .top,body.v-schermo.fs-nero .b
       <div id="ctl">
         <div class="row top-bd" id="inforow"><span class="t" id="status">—</span><span class="r" id="clock"></span></div>
         <div class="row top-bd" id="seekrow" style="display:none"><span id="tcur" style="width:6ch">0:00</span><div class="fader" id="seek"><i></i></div><span id="tdur" style="width:6ch;text-align:right">0:00</span></div>
-        <div class="row" id="volrow"><span>VOLUME</span><div class="fader" id="vol"><i></i></div><span class="r" id="volv" style="width:3ch;text-align:right">80</span></div>
-        <div class="btnrow" style="border-bottom:0"><button id="prev" aria-label="precedente">⏮</button><button id="play" aria-label="play">▶</button><button id="next" aria-label="successiva">⏭</button></div>
+        <div class="row top-bd" id="volrow"><span>VOLUME</span><div class="fader" id="vol"><i></i></div><span class="r" id="volv" style="width:3ch;text-align:right">80</span></div>
+        <div class="btnrow" style="display:none"><button id="prev" aria-label="precedente">⏮</button><button id="play" aria-label="play">▶</button><button id="next" aria-label="successiva">⏭</button></div>
       </div>
     </section>
     <section class="pane" id="right">
@@ -290,6 +296,7 @@ function syncNow(){if(syncQ)return;syncQ=requestAnimationFrame(()=>{syncQ=0;
   $("#fs").style.backgroundImage=$("#disc").style.backgroundImage;
   const im=NOW.img;if(im!==NOW.toneOf){NOW.toneOf=im;tone(im).then(l=>{if(NOW.img===im)document.body.classList.toggle("fs-nero",l>.6)})}
   $("#fs-disc").style.backgroundImage=st?`url("${st.logo}")`:"";
+  const dl=$("#disc-logo");dl.style.backgroundImage=st?`url("${st.logo}")`:"";dl.classList.toggle("on",!!st&&$("#disc").classList.contains("img"));
   $("#fs-t span").textContent=$("#np-t").textContent;$("#fs-s").textContent=$("#np-s").textContent;
   $("#fs-desc").textContent=NOW.desc;
   $("#fs-tk").innerHTML=NOW.tracks?`<span class="h">TRACKLIST</span>${esc(NOW.tracks)}`:"";})}
@@ -625,7 +632,8 @@ function setView(v){view=v;store.set("view",v);document.body.classList.toggle("v
   $("#viewb").textContent=VNAME[v];if(S.q)runSearch(S.q);if(v==="griglia"){renderGrid();centerGrid()}}
 
 $("#viewb").onclick=()=>setView(VIEWS[(VIEWS.indexOf(view)+1)%VIEWS.length]);
-$("#fs-disc").addEventListener("click",()=>$("#play").click());   // a schermo intero il disco della radio fa play/pausa
+$("#fs-disc").addEventListener("click",()=>$("#play").click());
+$("#disc").addEventListener("click",()=>$("#play").click());   // il disco fa play/pausa (niente pulsanti)   // a schermo intero il disco della radio fa play/pausa
 $$(".favnow").forEach(f=>f.addEventListener("click",e=>{e.stopPropagation();toggleFavNow()}));
 const G={x:0,y:0,vx:0,vy:0,raf:0};
 function tileImg(c){const n=nowp[c.id]||{};return n.img||c.img||(LIVE.includes(c)?stOf(c.stn).logo:"")}   // canali senza immagine: quadrato nero con il nome
@@ -642,7 +650,7 @@ function renderGrid(){
   gi.innerHTML=E.map((e,i)=>{let img,on,h,t,d;
     if(e.c){const c=e.c,n=nowp[c.id]||{};img=tileImg(c);on=playingLive()&&cur===c;h=stOf(c.stn).name+" · "+c.name;t=n.t||c.st||"";d=n.desc||c.desc}
     else{const it=e.it;img=it.img||stOf(it.stn).logo;on=arch&&keyOf(arch)===keyOf(it);h=stOf(it.stn).name+(it.ds?" · "+it.ds:"");t=it.t;d=it.desc}
-    return`<div class="tile${on?" on"+($("#disc").classList.contains("spin")?" spin":""):""}${img?"":" noimg"}" data-i="${i}" style="${img?`background-image:url('${esc(img)}');`:""}${on?`animation-delay:-${((performance.now()/1000)%12).toFixed(2)}s`:""}"><div class="ov"><div class="h">${esc(h)}</div><div class="s">${esc(t)}</div>${d?`<div class="d">${esc(strip(d))}</div>`:""}</div></div>`}).join("");
+    return`<div class="tile${on?" on"+($("#disc").classList.contains("spin")?" spin":""):""}${img?"":" noimg"}" data-i="${i}" style="${img?`--img:url('${esc(img)}');`:""}${on?`--d:-${((performance.now()/1000)%12).toFixed(2)}s`:""}"><div class="ov"><div class="h">${esc(h)}</div><div class="s">${esc(t)}</div>${d?`<div class="d">${esc(strip(d))}</div>`:""}</div></div>`}).join("");
   let note="";if(!E.length)note=gmode==="fav"?"Nessun preferito: salvali col cerchio nell'elenco.":gmode==="arch"?(S.loading||(!S.q&&(!mixA||!mixA.length))?"Carico…":"Nessun risultato."):"";
   let gn=$("#gnote");if(!gn){gn=document.createElement("div");gn.id="gnote";gn.className="gnote";$("#gview").appendChild(gn)}gn.textContent=note;
   clampGrid();
