@@ -62,7 +62,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .np div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #np-t{font-size:calc(var(--fs)*1.25);line-height:calc(var(--fs)*1.6)}
 /* descrizione completa di ciò che si ascolta, in mono */
-#desc{flex:0 1 auto;max-height:34%;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-top:1px solid var(--ink);padding:calc((var(--row) - var(--lead))/2) var(--pad);font-family:var(--font-mono);line-height:var(--lead);white-space:pre-wrap;word-wrap:break-word}
+#desc{flex:0 1 auto;max-height:24%;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-top:1px solid var(--ink);padding:calc((var(--row) - var(--lead))/2) var(--pad);font-family:var(--font-mono);line-height:var(--lead);white-space:pre-wrap;word-wrap:break-word}
 #desc:empty{display:none}
 #desc .h{font-family:var(--font-sans);text-transform:uppercase;display:block;margin-top:var(--pad)}
 @media (orientation:landscape) and (max-height:500px){#desc{max-height:28%}}
@@ -73,8 +73,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .list{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .list .row{cursor:pointer}
 .list .row.on{background:var(--ink);color:var(--surface)}
-.list .sec{margin-top:var(--space-3);border-top:1px solid var(--ink);cursor:default}
-.list .sec:first-child{margin-top:0;border-top:0}
+.list .sec{margin-top:var(--space-3);cursor:default}
+.list .sec:first-child{margin-top:0}
 .list .sch{cursor:default}
 .list .row .d{flex:none;width:7ch}
 .list .row .h5{flex:none;width:5ch}
@@ -242,7 +242,7 @@ const airtime=s=>new Date(s.replace(" ","T"));    // orari di Airtime: ora di Be
 async function refreshNow(){
   await Promise.allSettled([
     getJSON("https://www.nts.live/api/v2/live").then(j=>{for(const r of j.results){const id="nts"+r.channel_name,L=[];
-      for(const k of ["now","next",...Array.from({length:16},(_,i)=>"next"+(i+2))]){const b=r[k];if(b)L.push({s:new Date(b.start_timestamp),e:new Date(b.end_timestamp),t:b.broadcast_title})}
+      for(const k of ["now","next",...Array.from({length:16},(_,i)=>"next"+(i+2))]){const b=r[k];if(b)L.push({s:new Date(b.start_timestamp),e:new Date(b.end_timestamp),t:strip(b.broadcast_title)})}
       sched[id]=L;const n=r.now||{},det=(n.embeds&&n.embeds.details)||{},m=det.media||{};
       nowp[id]={t:det.name||n.broadcast_title,img:m.picture_medium_large||m.background_medium_large,desc:strip(det.description_html)||det.description||""}}}),
     getJSON("https://radioraheem.airtime.pro/api/live-info-v2").then(async j=>{const s=j.shows&&j.shows.current;const name=s?strip(s.name):"";
