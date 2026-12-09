@@ -68,7 +68,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .np div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #np-t{font-size:calc(var(--fs)*1.25);line-height:calc(var(--fs)*1.6)}
 /* descrizione completa di ciò che si ascolta, in mono */
-#desc{flex:none;overflow:hidden;border-top:1px solid var(--ink);padding:calc((var(--row) - var(--lead))/2) 0;white-space:nowrap;font-family:var(--font-mono);font-size:calc(var(--fs)*2);line-height:calc(var(--fs)*2.4);height:calc(var(--fs)*2.4 + var(--row) - var(--lead))}
+#desc{flex:none;overflow:hidden;cursor:pointer;padding:calc((var(--row) - var(--lead))/2) 0;white-space:nowrap;font-family:var(--font-mono);font-size:calc(var(--fs)*2);line-height:calc(var(--fs)*2.4);height:calc(var(--fs)*2.4 + var(--row) - var(--lead))}
+#dfull{display:none;flex:none;width:calc(100cqw - 2*var(--sp));height:min(100cqw - 2*var(--sp),100cqh - 2*var(--sp) - var(--npH));margin-top:var(--sp);overflow-y:auto;overscroll-behavior:contain;cursor:pointer;white-space:pre-wrap;word-wrap:break-word;display:none;flex-direction:column}
+#dfull .dx{font-family:var(--font-mono);font-size:calc(var(--fs)*2);line-height:calc(var(--fs)*2.4)}
+#dfull .tk{margin-top:auto;padding-top:var(--space-3);line-height:var(--lead)}
+#dfull .h{text-transform:uppercase;display:block}
+#left.full #dfull{display:flex}
+#left.full .discw{display:none}
 #desc .mq{display:inline-block;padding:0 var(--pad);will-change:transform}
 #desc .mq.run{animation:mq var(--dur,20s) linear infinite}
 @keyframes mq{from{transform:translateX(var(--w0))}to{transform:translateX(-100%)}}
@@ -216,11 +222,11 @@ body.v-sintonia #embed{visibility:visible}
   <div class="top"><span>RAD-1</span><span id="topnp"></span><button id="theme" aria-label="tema chiaro o scuro"><span class="dot"></span></button></div>
   <div class="main">
     <section class="pane" id="left" style="position:relative">
+      <div id="desc" aria-label="descrizione completa"></div>
       <div class="stage">
-        <div class="discw"><div class="disc" id="disc"><span id="disc-l">RAD-1</span></div><i id="disc-logo"></i></div>
+        <div id="dfull" aria-label="torna al disco"></div><div class="discw"><div class="disc" id="disc"><span id="disc-l">RAD-1</span></div><i id="disc-logo"></i></div>
         <div class="np"><div class="npt"><div id="np-t">Scegli una radio</div><span class="favnow" id="np-fav" hidden aria-label="aggiungi ai preferiti"><i></i></span></div><div id="np-s">&nbsp;</div></div>
       </div>
-      <div id="desc"></div>
       <div id="embed"></div>
       <div id="ctl">
         <div class="row top-bd" id="inforow"><span class="t" id="status">—</span><span class="r" id="clock"></span></div>
@@ -296,12 +302,16 @@ function setNP(t,s){$("#np-t").textContent=t||" ";$("#np-s").textContent=s||" 
 function setDesc(desc,tracks){
   const one=t=>String(t||"").replace(/\s*\n+\s*/g," · ").trim();
   const txt=[one(desc),tracks?"TRACKLIST: "+one(tracks):""].filter(Boolean).join("   —   ");
-  $("#desc").innerHTML=`<span class="mq">${esc(txt)||"&nbsp;"}</span>`;NOW.desc=desc||"";NOW.tracks=tracks||"";mqFit();syncNow();
+  $("#desc").innerHTML=`<span class="mq">${esc(txt)||"&nbsp;"}</span>`;
+  $("#dfull").innerHTML=(desc?`<div class="dx">${esc(desc)}</div>`:"")+(tracks?`<div class="tk"><span class="h">TRACKLIST</span>${esc(tracks)}</div>`:"");$("#dfull").scrollTop=0;NOW.desc=desc||"";NOW.tracks=tracks||"";mqFit();syncNow();
 }
 function mqFit(){const d=$("#desc"),m=$("#desc .mq");if(!m)return;m.classList.remove("run");const W=d.clientWidth,w=m.scrollWidth;
   if(!W||w<=W)return;   // ci sta: resta ferma
   m.style.setProperty("--w0",W+"px");m.style.setProperty("--dur",((W+w)/60).toFixed(1)+"s");void m.offsetWidth;m.classList.add("run")}   // 60 px al secondo
 addEventListener("resize",()=>mqFit());
+/* tocco sulla riga (o sul testo completo): descrizione completa al posto del disco, e ritorno */
+const fullToggle=()=>{if(!$("#dfull").innerHTML&&!$("#left").classList.contains("full"))return;$("#left").classList.toggle("full")};
+$("#desc").addEventListener("click",fullToggle);$("#dfull").addEventListener("click",fullToggle);
 function setStatus(t,on){$("#status").textContent=t;topNP()}
 function topNP(){const st=$("#status").textContent,t=$("#np-t").textContent.trim();$("#topnp").textContent=st&&st!=="—"?t+" · "+st:""}
 function spin(on){$("#disc").classList.toggle("spin",!!on);$$("#gridin .tile.on").forEach(t=>t.classList.toggle("spin",!!on));$("#fs-disc").classList.toggle("spin",!!on)}
