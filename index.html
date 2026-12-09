@@ -54,10 +54,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* disco: gira piano, un giro ogni 12 secondi */
 .stage{flex:1 1 60%;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;container-type:size;padding:var(--sp);--sp:var(--space-3);--npH:calc(var(--fs)*1.6 + var(--lead) + var(--space-3))}
 @media (pointer:coarse){.stage{--sp:var(--space-2);--npH:calc(var(--fs)*1.6 + var(--lead) + var(--space-2))}.np{margin-top:var(--space-2)!important}}
-.disc{position:relative;width:min(100cqw - 2*var(--sp),100cqh - 2*var(--sp) - var(--npH));aspect-ratio:1;border-radius:50%;border:1px solid var(--ink);background:var(--ink) center/cover no-repeat;display:flex;align-items:center;justify-content:center;animation:spin 12s linear infinite;animation-play-state:paused;flex:none}
+.disc{position:relative;width:100%;height:100%;border-radius:50%;border:1px solid var(--ink);background:var(--ink) center/cover no-repeat;display:flex;align-items:center;justify-content:center;animation:spin 12s linear infinite;animation-play-state:paused;flex:none}
 .disc.spin{animation-play-state:running}
 .disc{cursor:pointer}
-.discw{position:relative;flex:none;display:flex}
+.discw{position:relative;flex:none;width:min(100cqw - 2*var(--sp),100cqh - 2*var(--sp) - var(--npH));height:min(100cqw - 2*var(--sp),100cqh - 2*var(--sp) - var(--npH))}
 #disc-logo{position:absolute;left:39%;top:39%;width:22%;height:22%;border-radius:50%;background:var(--ink) center/cover no-repeat;display:none;pointer-events:none}
 #disc-logo.on{display:block}
 #ctl .row{border-bottom:0}
@@ -335,7 +335,7 @@ function showLive(ch){
   if($("#desc").dataset.k!==ch.id+d+(n.tracks||"")){setDesc(d,n.tracks||"");$("#desc").dataset.k=ch.id+d+(n.tracks||"")}
   mediaMeta(n.t||ch.name,ch.name,img);
 }
-function playLive(ch){
+function playLive(ch){if(TU.on){tuPause(false);return}
   arch=null;archSrc=null;queue=null;ctlMode("live");
   cur=ch;store.set("cur",ch.id);
   if(ch.stn!==src&&mode==="live")selStation(ch.stn,true);
@@ -356,7 +356,7 @@ au.addEventListener("ended",()=>{if(arch)step(1)});
 au.addEventListener("timeupdate",()=>{if(arch&&!wg)onProgress(au.currentTime,au.duration)});
 function stopAudio(){au.pause();au.removeAttribute("src");au.load();$("#play").textContent="▶"}
 
-function togglePlay(){
+function togglePlay(){if(TU.on){tuPause(!TU.paused);return}
   if(arch){if(wg)wg.toggle();else au.paused?au.play():au.pause();return}
   if(!cur){playLive(LIVE[0]);return}
   if(au.paused||!au.getAttribute("src"))playLive(cur);   // riprende dalla diretta, non da dove si era fermato
@@ -380,7 +380,7 @@ function mediaMeta(title,artist,img){
   try{navigator.mediaSession.metadata=new MediaMetadata({title:title||"RAD-1",artist:artist||"",album:"RAD-1",artwork:[{src:img||new URL("icon-512.png",location.href).href,sizes:"512x512"}]})}catch(e){}
 }
 if("mediaSession"in navigator){const ms=navigator.mediaSession;
-  try{ms.setActionHandler("play",()=>{if(arch)togglePlay();else if(cur)playLive(cur)});ms.setActionHandler("pause",()=>{if(wg)wg.toggle();else au.pause()});ms.setActionHandler("nexttrack",()=>step(1));ms.setActionHandler("previoustrack",()=>step(-1))}catch(e){}}
+  try{ms.setActionHandler("play",()=>{if(TU.on)tuPause(false);else if(arch)togglePlay();else if(cur)playLive(cur)});ms.setActionHandler("pause",()=>{if(TU.on)tuPause(true);else if(wg)wg.toggle();else au.pause()});ms.setActionHandler("nexttrack",()=>step(1));ms.setActionHandler("previoustrack",()=>step(-1))}catch(e){}}
 
 /* ---------- in onda e palinsesti ---------- */
 const lylQ=(q,v)=>getJSON("https://strapi.lyl.live/graphql",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query:q,variables:v||{}})}).then(j=>j.data);
@@ -750,6 +750,7 @@ function tuStart(){
   au.pause();killWidget();spin(false);TU.on=true;TU.paused=false;tuCtx();tuPool();
   TU.list=allLive();const i=cur?TU.list.indexOf(cur):0;TU.x=i<0?0:i;tuRender();
 }
+function tuPause(p){TU.paused=p;tuCtx();for(const sl of TU.slots.values()){if(p)sl.el.pause();else sl.el.play().catch(()=>{})}tuDraw()}
 function tuStop(){TU.on=false;cancelAnimationFrame(TU.raf);const{c,l}=tuNear(),play=!TU.paused&&l>.5;
   for(const id of [...TU.slots.keys()])tuDrop(id);if(TU.ng)TU.ng.gain.value=0;
   if(play&&c)playLive(c);   // si continua ad ascoltare la stazione sintonizzata
@@ -763,7 +764,7 @@ function tuStop(){TU.on=false;cancelAnimationFrame(TU.raf);const{c,l}=tuNear(),p
   d.addEventListener("pointerup",up);d.addEventListener("pointercancel",up);
   let wT=0;$("#tune").addEventListener("wheel",e=>{e.preventDefault();cancelAnimationFrame(TU.raf);TU.x=Math.max(-.5,Math.min(TU.list.length-.5,TU.x+(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)/TU.U/2));tuDraw();clearTimeout(wT);wT=setTimeout(tuSnap,350)},{passive:false});
   addEventListener("keydown",e=>{if(view!=="sintonia"||e.target.closest("input"))return;if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();const s=e.key==="ArrowLeft"?-1:1;tuGo(Math.max(0,Math.min(TU.list.length-1,e.shiftKey?Math.round(TU.x)+s:TU.x+s*.05)))}});
-  $("#tu-read").addEventListener("click",()=>{TU.paused=!TU.paused;tuCtx();for(const sl of TU.slots.values()){if(TU.paused)sl.el.pause();else sl.el.play().catch(()=>{})}tuDraw()});
+  $("#tu-read").addEventListener("click",()=>tuPause(!TU.paused));
   addEventListener("resize",()=>{if(view==="sintonia")tuRender()});
 })();
 
