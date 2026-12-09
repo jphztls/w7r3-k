@@ -107,13 +107,14 @@ body.v-griglia .pane{display:none}
 #gridin{position:absolute;left:0;top:0;display:grid;will-change:transform;--tile:clamp(150px,22vmax,300px);grid-auto-rows:var(--tile)}
 .tile{position:relative;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--ink) center/cover no-repeat;overflow:hidden;cursor:pointer}
 .tile.on{outline:2px solid var(--ink);outline-offset:-2px}
-.tile .ov{position:absolute;inset:0;background:var(--surface);color:var(--ink);padding:calc((var(--row) - var(--lead))/2) var(--pad);line-height:var(--lead);display:none;overflow:hidden}
-.tile:hover .ov,.tile.noimg .ov{display:block}
+.tile{contain:strict}
+.tile .ov{position:absolute;inset:0;flex-direction:column;background:var(--surface);color:var(--ink);padding:calc((var(--row) - var(--lead))/2) var(--pad);line-height:var(--lead);display:none;overflow:hidden}
+.tile:hover .ov,.tile.noimg .ov{display:flex}
 .tile .ov .h{text-transform:uppercase}
 .tile .ov .s{font-style:italic}
-.tile .ov .d{font-family:var(--font-mono);margin-top:var(--row)}
+.tile .ov .d{margin-top:auto;padding-top:var(--row);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:9}
 #grid.drag .tile:hover .ov{display:none}
-#grid.drag .tile.noimg .ov{display:block}
+#grid.drag .tile.noimg .ov{display:flex}
 #toast{position:fixed;left:50%;bottom:calc(var(--bar) + 14px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:0 var(--pad);display:none;white-space:nowrap;z-index:9}
 @media (orientation:portrait) and (max-width:820px){
   .main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.15fr) minmax(0,1fr)}
@@ -305,10 +306,11 @@ async function refreshNow(){
   if(view==="griglia")renderGrid();
 }
 /* copertina ricostruita come sul sito di LYL: fondo colorato, generi in alto, titolo grande in basso */
+const ATM_COL={w33tm3b7swbid9qi18qxcbx6:["#bfdfe7","#1d1d1b"],fres324wva88bfuf1026sjwp:["#ffffff","#1d1d1b"],mx8c4j3x4hf5vxeupwrofn98:["#ffffff","#1d1d1b"],aqd8ocrpc1ys0b8je616nq4a:["#cfc4e6","#1d1d1b"]};   // colori presi dal sito (l'API non li dà)
 const ATM_SERIF=["w33tm3b7swbid9qi18qxcbx6","fres324wva88bfuf1026sjwp","uiyhapxboyacztn26rk54njy","f4e21iqyk82hk7fadxm09agw","aqd8ocrpc1ys0b8je616nq4a"];
 function atmCover(id,title,genres,bg,fg){
   const S=600,P=36,cv=document.createElement("canvas");cv.width=cv.height=S;const x=cv.getContext("2d");
-  x.fillStyle=bg||"#ffffff";x.fillRect(0,0,S,S);x.fillStyle=fg||"#1d1d1b";x.textAlign="center";
+  const col=ATM_COL[id]||[];x.fillStyle=bg||col[0]||"#ffffff";x.fillRect(0,0,S,S);x.fillStyle=fg||col[1]||"#1d1d1b";x.textAlign="center";
   const wrap=(t,font,max)=>{x.font=font;const out=[];let l="";for(const w of t.split(/\s+/)){const n=l?l+" "+w:w;if(l&&x.measureText(n).width>max){out.push(l);l=w}else l=n}if(l)out.push(l);return out};
   // generi in alto, piccoli
   let gy=P+22;for(const l of wrap(genres.toUpperCase(),'22px "Nimbus Sans"',S-2*P).slice(0,4)){x.fillText(l,S/2,gy);gy+=28}
@@ -322,10 +324,10 @@ async function loadGroups(){
   await Promise.allSettled([
     getJSON("https://www.nts.live/api/v2/mixtapes").then(j=>{MIX.length=0;for(const m of j.results)MIX.push({id:"mx-"+m.mixtape_alias,stn:"nts",name:m.title,st:"Infinite Mixtape",url:m.audio_stream_endpoint,desc:m.description||"",img:m.media&&(m.media.picture_medium_large||m.media.picture_medium)})}),
     Promise.all([getJSON("https://strapi.lyl.live/api/lyl/subradio/streams"),
-      lylQ("{featuredAtmospheres(featuredOnly:false,limit:50){documentId title description genresText backgroundColor textColor poster{url}}}").catch(()=>({}))
+      lylQ("{featuredAtmospheres(featuredOnly:false,limit:50){documentId title description genresText backgroundColor textColor poster{url formats}}}").catch(()=>({}))
     ]).then(async([j,q])=>{const meta={};for(const a of (q&&q.featuredAtmospheres)||[])meta[a.documentId]=a;
       try{await Promise.all([document.fonts.load('80px "Nimbus Sans"'),document.fonts.load('80px "Xanh Mono"')])}catch(e){}
-      ATM.length=0;if(j.enabled)for(const c of j.channels){const m=meta[c.documentId]||{},pu=m.poster&&m.poster.url;
+      ATM.length=0;if(j.enabled)for(const c of j.channels){const m=meta[c.documentId]||{},pf=m.poster&&m.poster.formats||{},pu=m.poster&&((pf.medium||pf.small||{}).url||m.poster.url);
         ATM.push({id:"atm-"+c.documentId,stn:"lyl",name:c.title,st:"Atmospheres",url:c.streamUrl,desc:m.description||"",
           img:pu?(pu.startsWith("/")?"https://strapi.lyl.live"+pu:pu):atmCover(c.documentId,m.title||c.title,m.genresText||"",m.backgroundColor,m.textColor)})}
       if(playingLive()&&ATM.includes(cur))showLive(cur)})
