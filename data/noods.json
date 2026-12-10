@@ -1,6 +1,17 @@
 {
 "shows": [
 {
+"id": "shows/dix-a-douze-zato-frank-silva-9th-december-26",
+"t": "Dix à douze.. Zato & Frank Silva",
+"d": "2026-12-09",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/dix-a-douze-zato-frank-silva-9th-december-26/251c5a51ba-1796905221/dix-a-douze-squaress-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/dix-a-douze-zato-frank-silva",
+"mc": "",
+"desc": "Dix à douze..",
+"tracks": "",
+"artist": "Dix à douze.., Zato, Frank Silva"
+},
+{
 "id": "shows/darker-than-wax-w-dexter-colt-yetpet-9th-december-26",
 "t": "Darker Than Wax w/ Dexter Colt & Yetpet",
 "d": "2026-12-09",
@@ -465,18 +476,6 @@
 ],
 "schedule": [
 {
-"t": "Tape Escape (R)",
-"s": "2026-12-10T09:00:00.000Z",
-"e": "2026-12-10T10:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T14:01:48Z-512x512.jpeg"
-},
-{
-"t": "Mo Ayoub (R)",
-"s": "2026-12-10T10:00:00.000Z",
-"e": "2026-12-10T12:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-02-13T16:33:04Z-512x512.jpeg"
-},
-{
 "t": "A Song Is Not An Island (R)",
 "s": "2026-12-10T12:00:00.000Z",
 "e": "2026-12-10T13:00:00.000Z",
@@ -507,7 +506,7 @@
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T13:37:57Z-512x512.jpeg"
 },
 {
-"t": "Frank Silva's Phantasmagoria",
+"t": "2++ w/ Karnage (R)",
 "s": "2026-12-10T19:00:00.000Z",
 "e": "2026-12-10T20:00:00.000Z",
 "img": ""
@@ -543,7 +542,13 @@
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-30T16:19:02Z-512x512.jpeg"
 },
 {
-"t": "Trust Waves w/ State O",
+"t": "Tribute to Angelo Badalamenti w/ Break Mode",
+"s": "2026-12-11T08:00:00.000Z",
+"e": "2026-12-11T09:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T17:17:57Z-512x512.jpeg"
+},
+{
+"t": "Trust Waves w/ Statecoral",
 "s": "2026-12-11T09:00:00.000Z",
 "e": "2026-12-11T10:00:00.000Z",
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-09-10T12:48:01Z-512x512.jpg"
@@ -627,7 +632,7 @@
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T17:17:57Z-512x512.jpeg"
 },
 {
-"t": "Basic Instinct",
+"t": "Basic Instinct w/ Bal Tribe",
 "s": "2026-12-12T00:00:00.000Z",
 "e": "2026-12-12T01:00:00.000Z",
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T17:36:24Z-512x512.jpeg"
@@ -687,7 +692,7 @@
 "img": ""
 },
 {
-"t": "2++ w/ Karnage (R)",
+"t": "Frank Silva's Phantasmagoria",
 "s": "2026-12-12T18:00:00.000Z",
 "e": "2026-12-12T19:00:00.000Z",
 "img": ""
@@ -801,19 +806,13 @@
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T16:20:29Z-512x512.jpeg"
 },
 {
-"t": "LaubeTraxx w/ Aiden (R)",
-"s": "2026-12-14T00:00:00.000Z",
-"e": "2026-12-14T01:00:00.000Z",
-"img": ""
-},
-{
 "t": "After Season Radio",
 "s": "2026-12-14T08:00:00.000Z",
 "e": "2026-12-14T09:00:00.000Z",
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-10T17:27:28Z-512x512.jpeg"
 },
 {
-"t": "Fields w/ Massi NPL",
+"t": "Fields w/ Massi NPL & Gela Alta",
 "s": "2026-12-14T09:00:00.000Z",
 "e": "2026-12-14T10:00:00.000Z",
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-11-11T15:14:37Z-512x512.jpg"
@@ -855,7 +854,7 @@
 "img": ""
 },
 {
-"t": "Disco Hotline",
+"t": "Disco Hotline 08 x Jeanne",
 "s": "2026-12-14T17:00:00.000Z",
 "e": "2026-12-14T18:00:00.000Z",
 "img": ""
