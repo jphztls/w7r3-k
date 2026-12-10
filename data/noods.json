@@ -476,18 +476,6 @@
 ],
 "schedule": [
 {
-"t": "A Song Is Not An Island (R)",
-"s": "2026-12-10T12:00:00.000Z",
-"e": "2026-12-10T13:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-27T13:50:23Z-512x512.jpeg"
-},
-{
-"t": "Grandma Love (R)",
-"s": "2026-12-10T13:00:00.000Z",
-"e": "2026-12-10T14:00:00.000Z",
-"img": ""
-},
-{
 "t": "Quiet Music",
 "s": "2026-12-10T14:00:00.000Z",
 "e": "2026-12-10T15:00:00.000Z",
@@ -650,7 +638,7 @@
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T15:54:38Z-512x512.jpeg"
 },
 {
-"t": "Patchwork",
+"t": "Patchwork w/ Debussty (Brum Spesh)",
 "s": "2026-12-12T11:00:00.000Z",
 "e": "2026-12-12T12:00:00.000Z",
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-11T17:40:33Z-512x512.jpeg"
@@ -728,16 +716,22 @@
 "img": ""
 },
 {
-"t": "Dream Sequence",
+"t": "Silk Forever w/ DJ twinkle (R)",
 "s": "2026-12-13T08:00:00.000Z",
 "e": "2026-12-13T09:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-16T15:29:11Z-512x512.jpeg"
+"img": ""
 },
 {
-"t": "Silk Forever w/ DJ twinkle (R)",
+"t": "Stride Wide (R)",
 "s": "2026-12-13T09:00:00.000Z",
 "e": "2026-12-13T10:00:00.000Z",
-"img": ""
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-03-12T16:46:51Z-512x512.jpeg"
+},
+{
+"t": "Time & Place w/ Tiss (R)",
+"s": "2026-12-13T10:00:00.000Z",
+"e": "2026-12-13T11:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-16T13:44:14Z-512x512.jpeg"
 },
 {
 "t": "Rough Draft Music Inc. w/ Ed Eldridge",
