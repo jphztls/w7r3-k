@@ -1,6 +1,6 @@
 {
-  "name": "RAD-1", "short_name": "RAD-1",
-  "description": "Webradio: NTS, Radio Raheem, LYL Radio, Noods Radio, in diretta e in archivio.",
+  "name": "WBR-1", "short_name": "WBR-1",
+  "description": "Webradio: NTS, Radio Raheem, LYL Radio, Noods Radio, live e show.",
   "lang": "it", "start_url": "./", "scope": "./",
   "display": "standalone", "orientation": "any",
   "background_color": "#ffffff", "theme_color": "#ffffff",

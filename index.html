@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>RAD-1</title>
+<title>WBR-1</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="RAD-1">
+<meta name="apple-mobile-web-app-title" content="WBR-1">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#ffffff">
 <style>
@@ -29,7 +29,6 @@ html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;backgr
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .app{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:calc(var(--bar) + env(safe-area-inset-top)) minmax(0,1fr) calc(var(--bar) + env(safe-area-inset-bottom))}
 .top,.bot{display:flex;align-items:center;justify-content:space-between;padding:0 var(--sr) 0 var(--sl);white-space:nowrap;gap:var(--space-4)}
-.sig{display:inline-flex;align-items:center;gap:.6em}.sig .logo{height:1em;width:auto;display:block}
 .top{padding-top:env(safe-area-inset-top)}.bot{padding-bottom:env(safe-area-inset-bottom)}
 .dot{display:inline-block;width:var(--dot);height:var(--dot);border:1px solid var(--ink);border-radius:50%;vertical-align:-1px}
 .dot.on{background:var(--ink)}
@@ -124,10 +123,10 @@ body.v-griglia #embed.show,body.v-schermo #embed.show{position:fixed;left:var(--
 #grid{z-index:2}
 #left{grid-column:1;grid-row:1}#right{grid-column:2;grid-row:1}
 #gridin{position:absolute;left:0;top:0;display:grid;will-change:transform;--tile:clamp(150px,22vmax,300px);grid-auto-rows:var(--tile)}
-.tile{position:relative;background:var(--ink) var(--img,none) center/cover no-repeat;overflow:hidden;cursor:pointer}
+.tile{position:relative;background:var(--surface) var(--img,none) center/cover no-repeat;overflow:hidden;cursor:pointer}
 /* ciò che suona diventa un disco che gira */
 .tile.on{background:none}
-.tile.on::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ink) var(--img,none) center/cover no-repeat;animation:spin 12s linear infinite;animation-delay:var(--d,0s);animation-play-state:paused}
+.tile.on::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--surface) var(--img,none) center/cover no-repeat;animation:spin 12s linear infinite;animation-delay:var(--d,0s);animation-play-state:paused}
 .tile.on.spin::before{animation-play-state:running}
 .tile .ov{z-index:1}
 .tile{contain:strict}
@@ -148,7 +147,7 @@ body.v-griglia #embed.show,body.v-schermo #embed.show{position:fixed;left:var(--
 .srch.has .x{display:block}
 #srow{cursor:text}
 .srch[hidden]{display:none!important}
-/* barra in basso nella griglia: LIVE / ARCHIVIO / PREFERITI + ricerca */
+/* barra in basso nella griglia: LIVE / SHOW / FAVS + ricerca */
 #grid{flex-direction:column}
 body.v-griglia #grid{display:flex}
 #gview{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;cursor:grab}
@@ -224,13 +223,13 @@ body.v-sintonia #embed{visibility:visible}
 </head>
 <body>
 <div class="app">
-  <div class="top"><span>RAD-1</span><span id="topnp"></span><button id="theme" aria-label="tema chiaro o scuro"><span class="dot"></span></button></div>
+  <div class="top"><span>WBR-1</span><span id="topnp"></span><button id="theme" aria-label="tema chiaro o scuro"><span class="dot"></span></button></div>
   <div class="main">
     <section class="pane" id="left" style="position:relative">
       <div id="desc" aria-label="descrizione completa"></div>
       <div class="stage">
-        <div id="dfull" aria-label="torna al disco"></div><div class="discw"><div class="disc" id="disc"><span id="disc-l">RAD-1</span></div><i id="disc-logo"></i></div>
-        <div class="np"><div class="npt"><div id="np-t">Scegli una radio</div><span class="favnow" id="np-fav" hidden aria-label="aggiungi ai preferiti"><i></i></span></div><div id="np-s">&nbsp;</div></div>
+        <div id="dfull" aria-label="torna al disco"></div><div class="discw"><div class="disc" id="disc"><span id="disc-l">WBR-1</span></div><i id="disc-logo"></i></div>
+        <div class="np"><div class="npt"><div id="np-t">Scegli una radio</div><span class="favnow" id="np-fav" hidden aria-label="aggiungi ai FAVS"><i></i></span></div><div id="np-s">&nbsp;</div></div>
       </div>
       <div id="embed"></div>
       <div id="ctl">
@@ -242,15 +241,15 @@ body.v-sintonia #embed{visibility:visible}
     </section>
     <section class="pane" id="right">
       <div class="btnrow stn" id="stn"></div>
-      <div class="btnrow" id="moderow"><button data-mode="live" class="on">DIRETTA</button><button data-mode="arch">ARCHIVIO</button></div>
-      <div class="row srch" id="srow" hidden><input type="search" placeholder="CERCA" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="cerca nell'archivio, anche: nomeradio testo"><span class="x" aria-label="cancella">×</span></div>
+      <div class="btnrow" id="moderow"><button data-mode="live" class="on">LIVE</button><button data-mode="arch">SHOW</button></div>
+      <div class="row srch" id="srow" hidden><input type="search" placeholder="CERCA" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="cerca negli show, anche: nomeradio testo"><span class="x" aria-label="cancella">×</span></div>
       <div class="list" id="list"></div>
     </section>
-    <section id="fs"><div class="fsp" id="fs-desc"></div><div class="fsp" id="fs-tk"></div><div class="fsp" id="fs-ti"><div id="fs-disc" aria-label="play o pausa"></div><div id="fs-t"><span></span><span class="favnow" id="fs-fav" hidden aria-label="aggiungi ai preferiti"><i></i></span></div><div id="fs-s"></div></div></section>
+    <section id="fs"><div class="fsp" id="fs-desc"></div><div class="fsp" id="fs-tk"></div><div class="fsp" id="fs-ti"><div id="fs-disc" aria-label="play o pausa"></div><div id="fs-t"><span></span><span class="favnow" id="fs-fav" hidden aria-label="aggiungi ai FAVS"><i></i></span></div><div id="fs-s"></div></div></section>
     <section id="tune"><div id="tu-read" aria-label="pausa o ripresa"><div id="tu-st">SINTONIA</div><div id="tu-t">&nbsp;</div><div id="tu-s">&nbsp;</div></div><div id="tu-dial"><div id="tu-scale"></div><div id="tu-needle"></div></div></section>
-    <section id="grid"><div id="gview"><div id="gridin"></div></div><div id="gbar"><button data-gm="live">LIVE</button><button data-gm="arch">ARCHIVIO</button><button data-gm="fav">PREFERITI</button><div class="row srch" id="gsrch" hidden><input type="search" placeholder="CERCA" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="cerca nell'archivio"><span class="x" aria-label="cancella">×</span></div></div></section>
+    <section id="grid"><div id="gview"><div id="gridin"></div></div><div id="gbar"><button data-gm="live">LIVE</button><button data-gm="arch">SHOW</button><button data-gm="fav">FAVS</button><div class="row srch" id="gsrch" hidden><input type="search" placeholder="CERCA" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="cerca negli show"><span class="x" aria-label="cancella">×</span></div></div></section>
   </div>
-  <div class="bot"><button id="viewb" aria-label="cambia vista">DISCO</button><span class="sig">Jacopo Leccia 261210<svg class="logo" viewBox="0 0 1858 1241" aria-label="logo"><path fill="currentColor" fill-rule="evenodd" d="M10 620a918 612 0 1 0 1836 0a918 612 0 1 0 -1836 0ZM130 619.5a798 541.1 0 1 0 1596 0a798 541.1 0 1 0 -1596 0ZM218 619a710 486 0 1 0 1420 0a710 486 0 1 0 -1420 0ZM337.0 619a590.5 417.1 0 1 0 1181.0 0a590.5 417.1 0 1 0 -1181.0 0ZM427.0 619.5a500.5 361.5 0 1 0 1001.0 0a500.5 361.5 0 1 0 -1001.0 0ZM546 619a382 293.4 0 1 0 764 0a382 293.4 0 1 0 -764 0ZM635.0 619a292.5 237 0 1 0 585.0 0a292.5 237 0 1 0 -585.0 0ZM755 619a173 173.0 0 1 0 346 0a173 173.0 0 1 0 -346 0Z"/></svg></span></div>
+  <div class="bot"><button id="viewb" aria-label="cambia vista">PLAYER</button><span>Jacopo Leccia 261210</span></div>
 </div>
 <div id="toast"></div>
 <audio id="au" preload="none" playsinline></audio>
@@ -365,7 +364,7 @@ function playLive(ch){if(TU.on){tuPause(false);return}
   au.play().catch(()=>setStatus("PREMI ▶",false));
   renderList();if(view==="griglia")renderGrid();if(view==="sintonia")tuRead();
 }
-function onPlay(){setStatus(arch?"ARCHIVIO · "+stOf(archSrc).full.toUpperCase():"IN DIRETTA",true);spin(true);$("#play").textContent="❚❚";if("mediaSession"in navigator)navigator.mediaSession.playbackState="playing"}
+function onPlay(){setStatus(arch?"SHOW · "+stOf(archSrc).full.toUpperCase():"LIVE",true);spin(true);$("#play").textContent="❚❚";if("mediaSession"in navigator)navigator.mediaSession.playbackState="playing"}
 function onPause(){setStatus("IN PAUSA",false);spin(false);$("#play").textContent="▶";if("mediaSession"in navigator)navigator.mediaSession.playbackState="paused"}
 function onProgress(pos,dur){$("#tcur").textContent=fmtT(pos);$("#tdur").textContent=fmtT(dur);if(dur)$("#seek i").style.left=(Math.min(1,pos/dur)*100)+"%"}
 au.addEventListener("playing",onPlay);
@@ -397,7 +396,7 @@ fader($("#seek"),v=>{if(!arch)return;if(wg)wg.seek(v);else if(au.duration)au.cur
 
 function mediaMeta(title,artist,img){
   if(!("mediaSession"in navigator))return;
-  try{navigator.mediaSession.metadata=new MediaMetadata({title:title||"RAD-1",artist:artist||"",album:"RAD-1",artwork:[{src:img||new URL("icon-512.png",location.href).href,sizes:"512x512"}]})}catch(e){}
+  try{navigator.mediaSession.metadata=new MediaMetadata({title:title||"WBR-1",artist:artist||"",album:"WBR-1",artwork:[{src:img||new URL("icon-512.png",location.href).href,sizes:"512x512"}]})}catch(e){}
 }
 if("mediaSession"in navigator){const ms=navigator.mediaSession;
   try{ms.setActionHandler("play",()=>{if(TU.on)tuPause(false);else if(arch)togglePlay();else if(cur)playLive(cur)});ms.setActionHandler("pause",()=>{if(TU.on)tuPause(true);else if(wg)wg.toggle();else au.pause()});ms.setActionHandler("nexttrack",()=>step(1));ms.setActionHandler("previoustrack",()=>step(-1))}catch(e){}}
@@ -542,7 +541,7 @@ $$(".srch").forEach(box=>{const inp=box.querySelector("input");
 });
 let loading=false;
 async function loadMore(){const A=ARCH[src];if(!A)return;if(!A.more||loading)return;loading=true;renderList();
-  try{await A.load()}catch(e){A.err=true;toast("Archivio non raggiungibile")}
+  try{await A.load()}catch(e){A.err=true;toast("Show non raggiungibili")}
   loading=false;renderList()}
 
 /* SoundCloud e Mixcloud non danno l'audio diretto: il loro lettore resta nascosto e lo comandano
@@ -623,7 +622,7 @@ function renderList(){
   if(src==="fav"){
     const ch=favCh.map(id=>allLive().find(c=>c.id===id)).filter(Boolean);
     let h=`<div class="row sec hd"><span class="t">CANALI</span></div>`+(ch.length?ch.map(c=>liveRow(c,true)).join(""):`<div class="note">Tocca il cerchio accanto a un canale per salvarlo qui.</div>`);
-    h+=`<div class="row sec hd"><span class="t">SHOW</span></div>`+(favSh.length?favSh.map((it,i)=>archRow(it,`data-fav="${i}"`,true)).join(""):`<div class="note">Tocca il cerchio accanto a uno show dell'archivio per salvarlo qui.</div>`);
+    h+=`<div class="row sec hd"><span class="t">SHOW</span></div>`+(favSh.length?favSh.map((it,i)=>archRow(it,`data-fav="${i}"`,true)).join(""):`<div class="note">Tocca il cerchio accanto a uno show per salvarlo qui.</div>`);
     L.innerHTML=h;return;
   }
   if(mode==="live"){
@@ -658,7 +657,7 @@ $("#list").addEventListener("click",e=>{
   else if(r.dataset.more)loadMore();
 });
 $$("[data-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;$$("[data-mode]").forEach(x=>x.classList.toggle("on",x===b));$("#list").scrollTop=0;renderList()});
-$("#stn").innerHTML=STATIONS.map(x=>`<button data-src="${x.id}" aria-label="${esc(x.full)}" title="${esc(x.full)}"><img src="${esc(x.logo)}" alt="" referrerpolicy="no-referrer"></button>`).join("")+`<button data-src="fav" class="favb">PREFERITI</button>`;
+$("#stn").innerHTML=STATIONS.map(x=>`<button data-src="${x.id}" aria-label="${esc(x.full)}" title="${esc(x.full)}"><img src="${esc(x.logo)}" alt="" referrerpolicy="no-referrer"></button>`).join("")+`<button data-src="fav" class="favb">FAVS</button>`;
 function selStation(id,quiet){const was=src;src=id==="fav"?"fav":stOf(id).id;store.set("src",src);$$("[data-src]").forEach(x=>x.classList.toggle("on",x.dataset.src===src));$("#list").scrollTop=0;
   if(S.q&&was!==src&&src!=="fav"){runSearch(S.q);return}if(!quiet)renderList()}
 $$("[data-src]").forEach(b=>b.onclick=()=>selStation(b.dataset.src));
@@ -668,7 +667,7 @@ setInterval(()=>{$("#clock").textContent=hhmm(new Date())},1000);
 /* ---------- viste: DISCO (predefinita), GRIGLIA e SCHERMO INTERO ---------- */
 let view=store.get("view","disco");
 const VIEWS=["disco","griglia","schermo"],   // "sintonia" tolta per ora (Jacopo 10/12): codice tenuto, basta rimetterla qui
-VNAME={disco:"DISCO",griglia:"GRIGLIA",schermo:"SCHERMO INTERO",sintonia:"SINTONIA"};if(!VIEWS.includes(view)||view==="sintonia")view="disco";   // la sintonia ha bisogno di un tocco per partire
+VNAME={disco:"PLAYER",griglia:"GRID",schermo:"FULLSCREEN",sintonia:"SINTONIA"};if(!VIEWS.includes(view)||view==="sintonia")view="disco";   // la sintonia ha bisogno di un tocco per partire
 function setView(v){const was=view;view=v;store.set("view",v);document.body.classList.toggle("v-griglia",v==="griglia");document.body.classList.toggle("v-schermo",v==="schermo");document.body.classList.toggle("v-sintonia",v==="sintonia");
   if(was==="sintonia"&&v!=="sintonia")tuStop();if(v==="sintonia"&&was!=="sintonia")tuStart();
   $("#viewb").textContent=VNAME[v];if(S.q)runSearch(S.q);if(v==="griglia"){renderGrid();centerGrid()}}
@@ -693,7 +692,7 @@ function renderGrid(){
     if(e.c){const c=e.c,n=nowp[c.id]||{};img=tileImg(c);on=playingLive()&&cur===c;h=stOf(c.stn).name+" · "+c.name;t=n.t||c.st||"";d=n.desc||c.desc}
     else{const it=e.it;img=it.img||stOf(it.stn).logo;on=arch&&keyOf(arch)===keyOf(it);h=stOf(it.stn).name+(it.ds?" · "+it.ds:"");t=it.t;d=it.desc}
     return`<div class="tile${on?" on"+($("#disc").classList.contains("spin")?" spin":""):""}${img?"":" noimg"}" data-i="${i}" style="${img?`--img:url('${esc(img)}');`:""}${on?`--d:-${((performance.now()/1000)%12).toFixed(2)}s`:""}"><div class="ov"><div class="h">${esc(h)}</div><div class="s">${esc(t)}</div>${d?`<div class="d">${esc(strip(d))}</div>`:""}</div></div>`}).join("");
-  let note="";if(!E.length)note=gmode==="fav"?"Nessun preferito: salvali col cerchio nell'elenco.":gmode==="arch"?(S.loading||(!S.q&&(!mixA||!mixA.length))?"Carico…":"Nessun risultato."):"";
+  let note="";if(!E.length)note=gmode==="fav"?"Nessun FAV: salvali col cerchio nell'elenco.":gmode==="arch"?(S.loading||(!S.q&&(!mixA||!mixA.length))?"Carico…":"Nessun risultato."):"";
   let gn=$("#gnote");if(!gn){gn=document.createElement("div");gn.id="gnote";gn.className="gnote";$("#gview").appendChild(gn)}gn.textContent=note;
   clampGrid();
 }
