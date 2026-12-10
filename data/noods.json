@@ -1,6 +1,17 @@
 {
 "shows": [
 {
+"id": "shows/hellfire-video-club-9th-december-26",
+"t": "Hellfire Video Club: 9th December '26",
+"d": "2026-12-09",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/hellfire-video-club-9th-december-26/f0d5dc78aa-1796855277/09-hellfire-video-club-image-bb-1-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/hellfire-video-club-9th",
+"mc": "",
+"desc": "",
+"tracks": "James Taylor        Knocking Around The Zoo\n\nEdy Star    -   A Bem Da Verdade\n\nSerge Gainsbourg    -   En Melody\n\nBrigitte Fontaine   -   Blanche Niege\n\nKim Fowley  -   1981 Black Christmas\n\nMorricone Youth -   Driving Decoys\n\nScreaming Lord Such -   She's Falling In Love With The Monster Man\n\nThe Troggs  -   Strange Movies\n\nThe 4 Instants  -   Bogattini\n\nProfesor: Ivan Trilha   -   Magia\n\nCan -   Silent Night\n\nL.Voag  -   Kitchen\n\nPA & The System     -   Minor Jude\n\nishan al-munzer     -   Mountain Girl\n\nRick Wakeman    -   Montezuma's Revenge\n\nMiroslav Vitous -   New York City\n\nVanity 6    -   Drive Me Wild\n\nBill Nelson -   Hope For The Heartbeat\n\nSuzy Andrews    -   Goldener Reiter\n\nLand Of Giants  -   Cannibal Dolls\n\nPlastics    -   Copy\n\nDebbie Harry    -   Military Rap\n\nBasil Kirchin   -   Silicon Chip\n\nJulius Green    -   Tropical Paradise\n\nInternational Music System  -   Vanity Rap\n\nBBC Radiophonic Workshop    -   K-9 & Co.\n\nAd Visser & Daniel Sahuleka -   Giddyap A Gogo\n\nArtefact    -   Soviet Comet\n\nCliché  -   Sexy Girl\n\nChris Evans, David Hanselman    -   Earth Magic\n\nAxess   -   When The Lips Fly High\n\n48 Chairs   -   You Were Never There\n\nElixia  -   Soho Nights\n\nIdir    -   Asif Abaas\n\nJeles Napok -   A piac kozepén",
+"artist": ""
+},
+{
 "id": "shows/back-to-the-future-w-murphy-mcfly-9th-december-26",
 "t": "Back To The Future w/ Murphy McFly",
 "d": "2026-12-09",
@@ -431,30 +442,6 @@
 }
 ],
 "schedule": [
-{
-"t": "Hellfire Video Club",
-"s": "2026-12-09T19:00:00.000Z",
-"e": "2026-12-09T21:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T15:14:48Z-512x512.jpeg"
-},
-{
-"t": "Infinite Spirit Music",
-"s": "2026-12-09T21:00:00.000Z",
-"e": "2026-12-09T22:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T14:31:55Z-512x512.jpeg"
-},
-{
-"t": "Avon Terror Corps",
-"s": "2026-12-09T22:00:00.000Z",
-"e": "2026-12-09T23:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-27T14:10:52Z-512x512.jpeg"
-},
-{
-"t": "Brokenchord (R)",
-"s": "2026-12-09T23:00:00.000Z",
-"e": "2026-12-10T00:00:00.000Z",
-"img": ""
-},
 {
 "t": "Tape Escape (R)",
 "s": "2026-12-10T09:00:00.000Z",
