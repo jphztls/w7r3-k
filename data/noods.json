@@ -1,6 +1,28 @@
 {
 "shows": [
 {
+"id": "shows/darker-than-wax-w-dexter-colt-yetpet-9th-december-26",
+"t": "Darker Than Wax w/ Dexter Colt & Yetpet",
+"d": "2026-12-09",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/darker-than-wax-w-dexter-colt-yetpet-9th-december-26/3011a659d2-1796768689/09-darker-than-wax-w-dexter-colt-yetpet-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/darker-than-wax-w-dexter-8",
+"mc": "",
+"desc": "",
+"tracks": "David Axelrod   -   The Warning II\n\nWeldon Irvine   -   What Are You Doing For The Rest Of Your Life\n\nRalph Towner    -   Yesterday And Long Ago\n\nPeter Michael Hamel -   Song Of The Dolphins\n\nMark Barrot -   Island Life\n\nOval    -   Do While (Mouse On Mars Remix)\n\nGaxi & Zen  -   Synchro Vibes\n\nNorken  -   Fragile\n\nJan Jelinek -   Tendency\n\nJake Slazenger  -   168B\n\nRyota Opp   -   Bop\n\nMazlika -   sense-datum\n\nYOUTH   -   Blasse Schimmer\n\n$.99 Dreams     -   wagering information\n\nSAUCEMAN    -   cables 2\n\nJonathan Castro -   Maza\n\nIndopepsychics  -   OR403\n\nCarrageenan -   Hush Hush\n\nCinna Peyghamy  -   Truth Is Possible\n\nSZLO    -   Napoli\n\nSi Begg -   Revolution No.1 Hornapella\n\nApichat Pakwan  -   Angkanang (Dub Version)\n\nThe Bug / YL Hoo    -   It Is What It Is (Losing Dub)\n\nWordcolour  -   Ripley Dub (Shoal Remix)\n\nNboj Tespo  -   Amniotic Float\n\nHK/GK   -   Timeout\n\nDamos Room  -   Gullet (Dirty Protest)\n\nFROID DUB   -   On The Nose",
+"artist": "Darker Than Wax, Dexter Colt"
+},
+{
+"id": "shows/infinite-spirit-music-9th-december-26",
+"t": "Infinite Spirit Music",
+"d": "2026-12-09",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/infinite-spirit-music-9th-december-26/6dd469c802-1796592856/cover-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/infinite-spirit-music-9th-december-26",
+"mc": "",
+"desc": "",
+"tracks": "",
+"artist": ""
+},
+{
 "id": "shows/hellfire-video-club-9th-december-26",
 "t": "Hellfire Video Club: 9th December '26",
 "d": "2026-12-09",
@@ -680,6 +702,12 @@
 "t": "Ama Ghetto w/ Ghetto Zdaure",
 "s": "2026-12-12T20:00:00.000Z",
 "e": "2026-12-12T21:00:00.000Z",
+"img": ""
+},
+{
+"t": "Medis & Gus (R)",
+"s": "2026-12-12T21:00:00.000Z",
+"e": "2026-12-12T22:00:00.000Z",
 "img": ""
 },
 {
