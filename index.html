@@ -29,6 +29,7 @@ html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;backgr
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .app{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:calc(var(--bar) + env(safe-area-inset-top)) minmax(0,1fr) calc(var(--bar) + env(safe-area-inset-bottom))}
 .top,.bot{display:flex;align-items:center;justify-content:space-between;padding:0 var(--sr) 0 var(--sl);white-space:nowrap;gap:var(--space-4)}
+.sig{display:inline-flex;align-items:center;gap:.6em}.sig .logo{height:1em;width:auto;display:block}
 .top{padding-top:env(safe-area-inset-top)}.bot{padding-bottom:env(safe-area-inset-bottom)}
 .dot{display:inline-block;width:var(--dot);height:var(--dot);border:1px solid var(--ink);border-radius:50%;vertical-align:-1px}
 .dot.on{background:var(--ink)}
@@ -249,7 +250,7 @@ body.v-sintonia #embed{visibility:visible}
     <section id="tune"><div id="tu-read" aria-label="pausa o ripresa"><div id="tu-st">SINTONIA</div><div id="tu-t">&nbsp;</div><div id="tu-s">&nbsp;</div></div><div id="tu-dial"><div id="tu-scale"></div><div id="tu-needle"></div></div></section>
     <section id="grid"><div id="gview"><div id="gridin"></div></div><div id="gbar"><button data-gm="live">LIVE</button><button data-gm="arch">ARCHIVIO</button><button data-gm="fav">PREFERITI</button><div class="row srch" id="gsrch" hidden><input type="search" placeholder="CERCA" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="cerca nell'archivio"><span class="x" aria-label="cancella">×</span></div></div></section>
   </div>
-  <div class="bot"><button id="viewb" aria-label="cambia vista">DISCO</button><span>Jacopo Leccia 261209</span></div>
+  <div class="bot"><button id="viewb" aria-label="cambia vista">DISCO</button><span class="sig">Jacopo Leccia 261210<svg class="logo" viewBox="0 0 1858 1241" aria-label="logo"><path fill="currentColor" fill-rule="evenodd" d="M10 620a918 612 0 1 0 1836 0a918 612 0 1 0 -1836 0ZM150 619.5a778 527.5 0 1 0 1556 0a778 527.5 0 1 0 -1556 0ZM218 619a710 486 0 1 0 1420 0a710 486 0 1 0 -1420 0ZM357.0 619a570.5 403 0 1 0 1141.0 0a570.5 403 0 1 0 -1141.0 0ZM427.0 619.5a500.5 361.5 0 1 0 1001.0 0a500.5 361.5 0 1 0 -1001.0 0ZM566 619a362 278 0 1 0 724 0a362 278 0 1 0 -724 0ZM635.0 619a292.5 237 0 1 0 585.0 0a292.5 237 0 1 0 -585.0 0ZM775 619a153 153 0 1 0 306 0a153 153 0 1 0 -306 0Z"/></svg></span></div>
 </div>
 <div id="toast"></div>
 <audio id="au" preload="none" playsinline></audio>
