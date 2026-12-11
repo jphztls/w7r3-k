@@ -476,24 +476,6 @@
 ],
 "schedule": [
 {
-"t": "Morning Glory w/ Mattie",
-"s": "2026-12-11T10:00:00.000Z",
-"e": "2026-12-11T12:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-27T14:43:44Z-512x512.jpeg"
-},
-{
-"t": "Cosmic Relief",
-"s": "2026-12-11T12:00:00.000Z",
-"e": "2026-12-11T13:00:00.000Z",
-"img": ""
-},
-{
-"t": "1 degree of separation",
-"s": "2026-12-11T13:00:00.000Z",
-"e": "2026-12-11T14:00:00.000Z",
-"img": ""
-},
-{
 "t": "A Christmas Special w/ alice for ever",
 "s": "2026-12-11T14:00:00.000Z",
 "e": "2026-12-11T15:00:00.000Z",
@@ -602,7 +584,7 @@
 "img": ""
 },
 {
-"t": "Rizla (R)",
+"t": "Frank Silva's Phantasmagoria",
 "s": "2026-12-12T16:00:00.000Z",
 "e": "2026-12-12T17:00:00.000Z",
 "img": ""
@@ -614,7 +596,7 @@
 "img": ""
 },
 {
-"t": "Frank Silva's Phantasmagoria",
+"t": "Holly Lester",
 "s": "2026-12-12T18:00:00.000Z",
 "e": "2026-12-12T19:00:00.000Z",
 "img": ""
