@@ -1,6 +1,39 @@
 {
 "shows": [
 {
+"id": "shows/jumble-sale-radio-12th-december-26",
+"t": "Jumble Sale Radio",
+"d": "2026-12-12",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/jumble-sale-radio-12th-december-26/0785fbbef6-1797089911/12-jumble-sale-radio-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/jumble-sale-radio-12th",
+"mc": "",
+"desc": "",
+"tracks": "PAL -   One Starry Night\n\nHard Call Xmas  -   My Christmas Bells\n\nLee Scott, Black Josh   -   REX\n\nThe Womack Sisters  -   Monster\n\nAmy Rose Mills  -   A Little Treat\n\nIbrahim Alfa Jnr.   -   Inwards Reverse\n\nKibo    -   ShubzOnline\n\nCyst    -   Needle\n\nBody Stuff  -   Ancient Rhythms\n\nGuttersnipe -   Minding While the Maelstrom Churns\n\nKINACT  -   La Marche Inévitable\n\nL'Rain  -   elmyra\n\nScratchclart    -   2 People\n\nThe Fall    -   Xmas With Simon",
+"artist": ""
+},
+{
+"id": "shows/everlasting-magic-12th-december-26",
+"t": "EVERLASTING MAGIC",
+"d": "2026-12-12",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/everlasting-magic-12th-december-26/e6737b838e-1797088021/image32-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/everlasting-magic-12th-1",
+"mc": "",
+"desc": "",
+"tracks": "Addison Groove  -   Laguna\n\nErnest Ranglin  -   In the Rain\n\nGorillaz    -   Désolé ft. Fatoumata Diawara\n\n??  -   Rasta Have the Handle\n\nHugh Mandell    -   Jacqueline\n\nSampha  -   Reverse Faults\n\nKhadija Al Hanafi   -   Move Like Me\n\nBoards of Canada    -   Constants are Changing\n\nBobby Raps & Corbin -   frozen tundra\n\nFrank Ocean -   Swim Good\n\nVegyn & Lauren Auder    -   Halo Flip\n\nLittle Simz -   Far Away\n\nOutkast -   She Lives in My Lap\n\nThe Lijadu Sisters  -   Come on Home\n\nLe Loup -   True Love (Sam Clarence mix)\n\nBeyonce -   Signs\n\nCurren$y & Freddie Gibbs    -   New Thangs\n\nModel 500   -   I Wanna Be There (Wax Doctor mix)",
+"artist": "EVERLASTING MAGIC"
+},
+{
+"id": "shows/polysaccharides-12th-december-26",
+"t": "Polysaccharides",
+"d": "2026-12-12",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/polysaccharides-12th-december-26/0176c081b2-1797086135/cda3a534-3688-40e1-8824-d9efeed0ae2a-715x400-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/polysaccharides-12th-december",
+"mc": "",
+"desc": "",
+"tracks": "Sam Gendel and Sam Wilkes   -   RAP WORLD\n\nKali Malone -   The Unification of the Inner and Outer Life\n\nPicture -   Frost-time\n\nMichael Jaffee  -   Gloucester Wassail\n\nJohn Surman -   Winter Energy\n\nThe Pentangle   -   The Cherry Tree Carol\n\nNala Sinephro   -   Space 8\n\nJohn Coltrane   -   A Love Supreme IV Psalm\n\nLonnie Liston Smith -   Astral Travelling\n\nOlli Aarni  -   Koko Maailma\n\nLaraaji -   Feeling Lovely",
+"artist": ""
+},
+{
 "id": "shows/patchwork-w-debussty-brum-spesh-12th-december-26",
 "t": "Patchwork w/ Debussty - Brum spesh",
 "d": "2026-12-12",
@@ -53,6 +86,28 @@
 "mc": "",
 "desc": "",
 "tracks": "",
+"artist": ""
+},
+{
+"id": "shows/melodic-odds-11th-december-26",
+"t": "Melodic Odds",
+"d": "2026-12-11",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/melodic-odds-11th-december-26/654fa8722f-1797088878/melodicoddsdec26-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/melodic-odds-11th-december-26",
+"mc": "",
+"desc": "",
+"tracks": "",
+"artist": ""
+},
+{
+"id": "shows/plantera-11th-december-26",
+"t": "Plantera",
+"d": "2026-12-11",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/plantera-11th-december-26/85d715346f-1797083128/11-plantera-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/plantera-11th-december-26",
+"mc": "",
+"desc": "",
+"tracks": "Takashi Wada    -   Bingo Game\n\nGabrielle Roth & The Mirrors    -   Eliana\n\nSummit  -   Blue Fire Celebration (Summit Remix)\n\nThe Brooklyn Funk Essentials    -   Dilly Dally\n\nFreak Power -   A3\n\nDelta T -   Injected Soul\n\nTempleroy   -   Dubometer (Rockers Remix)\n\nAstralasia  -   Storm in a Bong Bowl\n\nThe Rootsman    -   Dub of The Spirits (with Celtarabia)\n\nAkasha  -   Spanish Fly (Lo-Fly Mix)\n\nChildren of Dub -   Dreadhead",
 "artist": ""
 },
 {
@@ -706,24 +761,6 @@
 }
 ],
 "schedule": [
-{
-"t": "Patchwork w/ Debussty (Brum Spesh)",
-"s": "2026-12-12T11:00:00.000Z",
-"e": "2026-12-12T12:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-11T17:40:33Z-512x512.jpeg"
-},
-{
-"t": "Polysaccharides",
-"s": "2026-12-12T12:00:00.000Z",
-"e": "2026-12-12T13:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T15:42:36Z-512x512.jpeg"
-},
-{
-"t": "EVERLASTING MAGIC",
-"s": "2026-12-12T13:00:00.000Z",
-"e": "2026-12-12T14:00:00.000Z",
-"img": ""
-},
 {
 "t": "Jumble Sale Radio",
 "s": "2026-12-12T14:00:00.000Z",
