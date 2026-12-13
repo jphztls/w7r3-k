@@ -1,6 +1,28 @@
 {
 "shows": [
 {
+"id": "shows/strange-places-13th-december-26",
+"t": "Strange Places",
+"d": "2026-12-13",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/strange-places-13th-december-26/8ee3c7b409-1797196340/13-strange-places-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/strange-places-13th-december",
+"mc": "",
+"desc": "",
+"tracks": "UGNĖ UMA - IN LIEU OF SLEEP\n\nNailah Hunter - Madrigals (Black Taffy Remix)\n\nO Yuki Conjugate & Philipp Otterbach - Vital Fluid\n\nR-010 & Venerandi - La Notte\n\nLove-Songs - Gumo 4\n\nJuana Molina - Sin dones\n\nLoop Diary - Field Trip\n\nAl Wootton - Movement 2\n\nBoy Harsher - Ice Pick (Walk Away)\n\nSettima Tacca - Shoo-Shoo\n\nAsa Tone - Voicemap 1\n\nIgaxx - Atmosphere\n\nK Wata - I Gotta\n\nWill Ho Ho Hofbauer - Glepp the Halls",
+"artist": "Strange Places"
+},
+{
+"id": "shows/radio-limbo-13th-december-26",
+"t": "Radio Limbo",
+"d": "2026-12-13",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/radio-limbo-13th-december-26/99711d5cb5-1797193161/13-radio-limbo-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/radio-limbo-13th-december-26",
+"mc": "",
+"desc": "",
+"tracks": "Jesse Hackett   -   Rain Soaked Choker\n\nK Wata  -   Noir Dub\n\nDis Fig -   Ginko's Way\n\nClark   -   December Entity\n\nO Yuki Conjugate & Phillip Otterbach    -   The Quiet Factory\n\nInkasso -   Neck Spasm\n\nJ.TRIPP -   Desire Path\n\nInternazionale  -   Dams and sand Castles\n\nDanny Brown -   From The Ground (Instrumental)\n\nThe Bug / Dis Fig   -   Vanishing (Numb Mix)\n\nJoseph McGann   -   A Stranger feat. Poison Arrow\n\nRomance -   The Bleak Midwinter\n\nLorem   -   Console Corners\n\nHIJINX  -   Dribble\n\nBulie Jordeaux  -   Ar Spontailh\n\nRomance -   All I Want For Christmas Is You",
+"artist": "Radio Limbo"
+},
+{
 "id": "shows/surface-noise-13th-december-26",
 "t": "Surface Noise",
 "d": "2026-12-13",
@@ -871,24 +893,6 @@
 }
 ],
 "schedule": [
-{
-"t": "Stiff Pigeon",
-"s": "2026-12-13T16:00:00.000Z",
-"e": "2026-12-13T18:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T17:30:20Z-512x512.jpeg"
-},
-{
-"t": "Surface Noise",
-"s": "2026-12-13T18:00:00.000Z",
-"e": "2026-12-13T19:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T17:31:31Z-512x512.jpeg"
-},
-{
-"t": "Radio Limbo",
-"s": "2026-12-13T19:00:00.000Z",
-"e": "2026-12-13T20:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-11T17:26:01Z-512x512.jpeg"
-},
 {
 "t": "Strange Places",
 "s": "2026-12-13T20:00:00.000Z",
