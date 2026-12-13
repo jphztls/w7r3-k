@@ -222,6 +222,8 @@ body.v-sintonia #embed{visibility:visible}
 /* PROVA (Jacopo 13/12): niente linee né divisori. I bordi restano trasparenti, così le misure non cambiano.
    Per tornare indietro basta togliere questo blocco. */
 .pane,.pane+.pane,.row,.btnrow,.btnrow>button+button,.top-bd,.note,#grid,#gbar,#gbar>button,#embed.show,#tune,#tu-dial{border-color:transparent!important}
+/* barra di avanzamento e volume: le linee restano (Jacopo 13/12) */
+#ctl #seekrow,#ctl #volrow{border-color:var(--ink)!important}#ctl #volrow{border-bottom:1px solid var(--ink)}
 </style>
 </head>
 <body>
