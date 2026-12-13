@@ -1,6 +1,39 @@
 {
 "shows": [
 {
+"id": "shows/rough-draft-music-inc-w-ed-eldridge-12th-december-26",
+"t": "Rough Draft Music Inc. w/ Ed Eldridge",
+"d": "2026-12-12",
+"img": null,
+"sc": "https://soundcloud.com/noodsradio/rough-draft-music-inc-w-ed-eldridge-12th-december-26",
+"mc": "https://www.mixcloud.com/NoodsRadio/rough-draft-music-inc-w-ed-eldridge-12th-december-26/",
+"desc": "One Take vinyl mix. Ambient to Soul to disco to street soul.",
+"tracks": "Gigi Masin - Talk To The Sea\n\nMichal Turtle - Maid of the Mist\n\nJohn Coltrane - Naima (2020 Remaster)\n\nSergio Mendes - If I Ever Lose This Heaven\n\nGabriels - Professional (Original)\n\nMFSB - Mysteries of the World\n\nRoy Porter Sound Machine - Panama (Instrumental)\n\nGeoffrey Bastow - The Rough With The Smooth\n\nThe Whatnauts - Help Is On the Way\n\nIce Cube - Bop Gun (One Nation)\n\nGerard Franklin - A Special Place for Us\n\nAndras & Oscar Key Sung - Take Our Time (Instrumental)\n\nBeverly Glenn-Copeland - Ever New",
+"artist": "Ed Eldridge"
+},
+{
+"id": "shows/under-construction-w-hubsch-12th-december-26",
+"t": "UNDER CONSTRUCTION w/ hübsch",
+"d": "2026-12-12",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/under-construction-w-hubsch-12th-december-26/f8721bf883-1796593872/cover-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/under-construction-w-hubsch-12th-december-26",
+"mc": "",
+"desc": "Too much music, not enough room to play it all.\n\nThis calls for a remodel. As creativity continues to grow, it's time to make more room for it.\n\nUNDER CONSTRUCTION -\n\nA free format mix compilation where music taste which is always undergoing construction can be shared with listeners. Different styles, genres and tempo are encouraged - No red tape, and more than enough room to play around.\n\nSomething new is always good.",
+"tracks": "Jim Neversink - Bitterbessie Dagbreek\n\nYour Planet Is Next - Sexy Dreams\n\nJohn Tejada & Justin Maxwell - I've Got Acid (On My Brain)\n\nJimi Tenor - Sugardaddy\n\nMandy - Put Put Put (Remaster)\n\nDrama Society - Crying Hero (feat. Turner)\n\nTurner & Drama Society - Crying Hero (Tiga Remix)",
+"artist": ""
+},
+{
+"id": "shows/ama-ghetto-w-ghetto-zdaure-12th-december-26",
+"t": "Ama Ghetto w/ Ghetto Zdaure",
+"d": "2026-12-12",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/ama-ghetto-w-ghetto-zdaure-12th-december-26/b8b0ef7e66-1796745856/cover-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/ama-ghetto-w-ghetto-zdaure-12th-december-26",
+"mc": "https://www.mixcloud.com/NoodsRadio/ama-ghetto-w-ghetto-zdaure-12th-december-26/",
+"desc": "Ghetto Zdaure is a DJ collective from Bologna (Italy). We move through places and turn music into a shared, slightly feral experience.\n\nThis mix for Noods is a detour through amapiano, afro house and low-end pressure, with rhythms that refuse to sit still.",
+"tracks": "Vigro Deep - Soundcheck\n\nTribal Kush - Bad Amapiano (feat. Blaiz Fayah, Dave Nunes)\n\nThakzin, Atmos Blaq & Mpho.Wav - Imali Yephepha (feat. SUFFOCATE SA, Citizen Deep, Divine Keys, Baby S.O.N & Tete)\n\nAlejandro Castelli - Peru\n\nSheik - Oxram\n\nJay Music - Midnight Session\n\nDaniel Matheus - Tati\n\nVanco - Ma Tnsani (Yalla Habibi) [feat. AYA]\n\nRancido, AfroTura & Bun Xapa - Kibe (feat. Idd Aziz)\n\nIIO - Rapture\n\nDj Helviofox - Diablo",
+"artist": "Ghetto Zdaure"
+},
+{
 "id": "shows/jumble-sale-radio-12th-december-26",
 "t": "Jumble Sale Radio",
 "d": "2026-12-12",
@@ -87,6 +120,17 @@
 "desc": "",
 "tracks": "",
 "artist": ""
+},
+{
+"id": "shows/a-christmas-special-w-alice-for-ever-11th-december-26",
+"t": "A Christmas Special w/ alice for ever",
+"d": "2026-12-11",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/a-christmas-special-w-alice-for-ever-11th-december-26/1c0c09f7e7-1797177266/temp-image-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/a-christmas-special-w-alice",
+"mc": "",
+"desc": "",
+"tracks": "",
+"artist": "alice for ever"
 },
 {
 "id": "shows/melodic-odds-11th-december-26",
@@ -761,18 +805,6 @@
 }
 ],
 "schedule": [
-{
-"t": "Rough Draft Music Inc. w/ Ed Eldridge",
-"s": "2026-12-13T11:00:00.000Z",
-"e": "2026-12-13T12:00:00.000Z",
-"img": ""
-},
-{
-"t": "Adre",
-"s": "2026-12-13T12:00:00.000Z",
-"e": "2026-12-13T14:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T17:27:49Z-512x512.jpeg"
-},
 {
 "t": "The Rest Is Noise w/ Haime (R)",
 "s": "2026-12-13T14:00:00.000Z",
