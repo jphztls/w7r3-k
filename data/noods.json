@@ -916,24 +916,6 @@
 ],
 "schedule": [
 {
-"t": "World's Most Beautiful Music w/ snk (R)",
-"s": "2026-12-14T14:00:00.000Z",
-"e": "2026-12-14T15:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-07-10T14:13:38Z-512x512.jpg"
-},
-{
-"t": "Qualm w/ Raymond",
-"s": "2026-12-14T15:00:00.000Z",
-"e": "2026-12-14T16:00:00.000Z",
-"img": ""
-},
-{
-"t": "Art Pop Monthly",
-"s": "2026-12-14T16:00:00.000Z",
-"e": "2026-12-14T17:00:00.000Z",
-"img": ""
-},
-{
 "t": "Disco Hotline 08 x Jeanne",
 "s": "2026-12-14T17:00:00.000Z",
 "e": "2026-12-14T18:00:00.000Z",
@@ -958,7 +940,7 @@
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-27T13:30:25Z-512x512.jpeg"
 },
 {
-"t": "Power Station w/ Kris Baha",
+"t": "Power Station: Kris Baha invites Anna Kost",
 "s": "2026-12-14T21:00:00.000Z",
 "e": "2026-12-14T22:00:00.000Z",
 "img": ""
@@ -967,6 +949,12 @@
 "t": "Watermelon Gal",
 "s": "2026-12-14T22:00:00.000Z",
 "e": "2026-12-14T23:00:00.000Z",
+"img": ""
+},
+{
+"t": "silent sirens w/ rayane (R)",
+"s": "2026-12-14T23:00:00.000Z",
+"e": "2026-12-15T00:00:00.000Z",
 "img": ""
 },
 {
