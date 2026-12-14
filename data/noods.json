@@ -894,30 +894,6 @@
 ],
 "schedule": [
 {
-"t": "Strange Places",
-"s": "2026-12-13T20:00:00.000Z",
-"e": "2026-12-13T21:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-10T18:07:01Z-512x512.jpeg"
-},
-{
-"t": "Act Normal",
-"s": "2026-12-13T21:00:00.000Z",
-"e": "2026-12-13T22:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T17:44:10Z-512x512.jpeg"
-},
-{
-"t": " Outer Space",
-"s": "2026-12-13T22:00:00.000Z",
-"e": "2026-12-13T23:00:00.000Z",
-"img": ""
-},
-{
-"t": "Intersection w/ Kohei Kamoto & Mamoru Watanabe",
-"s": "2026-12-13T23:00:00.000Z",
-"e": "2026-12-14T00:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T16:20:29Z-512x512.jpeg"
-},
-{
 "t": "After Season Radio",
 "s": "2026-12-14T08:00:00.000Z",
 "e": "2026-12-14T09:00:00.000Z",
@@ -1534,6 +1510,318 @@
 "s": "2026-12-20T23:00:00.000Z",
 "e": "2026-12-21T00:00:00.000Z",
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-30T16:16:44Z-512x512.jpeg"
+},
+{
+"t": "Sounds Of The Park",
+"s": "2026-12-21T07:00:00.000Z",
+"e": "2026-12-21T08:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T15:19:35Z-512x512.jpeg"
+},
+{
+"t": "Cutting Rugs",
+"s": "2026-12-21T09:00:00.000Z",
+"e": "2026-12-21T10:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-11-19T10:45:54Z-512x512.jpg"
+},
+{
+"t": "Land Speed Record Department",
+"s": "2026-12-21T14:00:00.000Z",
+"e": "2026-12-21T15:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T14:57:15Z-512x512.jpeg"
+},
+{
+"t": "Perfect History",
+"s": "2026-12-21T15:00:00.000Z",
+"e": "2026-12-21T16:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2026-02-17T15:29:22Z-1024x1024.jpg"
+},
+{
+"t": "La Ruta Del Jaguar",
+"s": "2026-12-21T20:00:00.000Z",
+"e": "2026-12-21T21:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-16T15:34:01Z-512x512.jpeg"
+},
+{
+"t": "Nocturnal Technology w/ Mars8",
+"s": "2026-12-21T21:00:00.000Z",
+"e": "2026-12-21T22:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T14:22:08Z-512x512.jpeg"
+},
+{
+"t": "Near Country",
+"s": "2026-12-22T07:00:00.000Z",
+"e": "2026-12-22T08:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-11T17:05:00Z-512x512.jpeg"
+},
+{
+"t": "Catching up",
+"s": "2026-12-22T09:00:00.000Z",
+"e": "2026-12-22T10:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-12T15:22:01Z-512x512.jpeg"
+},
+{
+"t": "Even Cowgirls Get The Blues",
+"s": "2026-12-22T09:00:00.000Z",
+"e": "2026-12-22T10:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-31T12:29:36Z-512x512.jpeg"
+},
+{
+"t": "Mo Ayoub",
+"s": "2026-12-22T10:00:00.000Z",
+"e": "2026-12-22T12:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-02-13T16:33:04Z-512x512.jpeg"
+},
+{
+"t": "Don’t Get Mad, Get Even w/ Manuol Bone",
+"s": "2026-12-22T12:00:00.000Z",
+"e": "2026-12-22T13:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-10T18:04:57Z-512x512.jpeg"
+},
+{
+"t": "S.I.T.W.S.M.",
+"s": "2026-12-22T13:00:00.000Z",
+"e": "2026-12-22T14:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-27T13:46:33Z-512x512.jpeg"
+},
+{
+"t": "Whats The T w/ MLE",
+"s": "2026-12-22T14:00:00.000Z",
+"e": "2026-12-22T15:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-16T09:53:22Z-512x512.jpeg"
+},
+{
+"t": "Pyramid Scheme w/ Aled Simons",
+"s": "2026-12-22T15:00:00.000Z",
+"e": "2026-12-22T16:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-16T11:43:58Z-512x512.jpeg"
+},
+{
+"t": "Cube Radio Hour: Noises From The Microplex",
+"s": "2026-12-22T18:00:00.000Z",
+"e": "2026-12-22T19:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T14:05:32Z-512x512.jpeg"
+},
+{
+"t": "Magic Carpet Ride w/ Chez De Milo",
+"s": "2026-12-22T19:00:00.000Z",
+"e": "2026-12-22T20:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-27T14:06:21Z-512x512.jpeg"
+},
+{
+"t": "Golesworthy",
+"s": "2026-12-22T20:00:00.000Z",
+"e": "2026-12-22T21:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-27T14:08:31Z-512x512.jpeg"
+},
+{
+"t": "Propagate w/ Moli",
+"s": "2026-12-22T21:00:00.000Z",
+"e": "2026-12-22T22:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-06-30T15:37:51Z-512x512.jpg"
+},
+{
+"t": "Raash Records",
+"s": "2026-12-23T02:00:00.000Z",
+"e": "2026-12-23T03:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-31T12:25:43Z-512x512.jpeg"
+},
+{
+"t": "Café Noche",
+"s": "2026-12-23T12:00:00.000Z",
+"e": "2026-12-23T13:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-31T12:32:46Z-512x512.jpeg"
+},
+{
+"t": "Courtesy of Choice w/ Sacha Mambo",
+"s": "2026-12-23T13:00:00.000Z",
+"e": "2026-12-23T14:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-09-25T14:47:00Z-512x512.jpg"
+},
+{
+"t": "Love Is On My Side w/ Rami Abi Rafi",
+"s": "2026-12-23T14:00:00.000Z",
+"e": "2026-12-23T15:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-31T12:34:40Z-512x512.jpeg"
+},
+{
+"t": "Join The Future",
+"s": "2026-12-23T15:00:00.000Z",
+"e": "2026-12-23T16:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-31T12:36:24Z-512x512.jpeg"
+},
+{
+"t": "PTS",
+"s": "2026-12-23T18:00:00.000Z",
+"e": "2026-12-23T19:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-11T17:36:18Z-512x512.jpeg"
+},
+{
+"t": "Hellfire Video Club",
+"s": "2026-12-23T19:00:00.000Z",
+"e": "2026-12-23T21:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T15:14:48Z-512x512.jpeg"
+},
+{
+"t": "Scattered Wits w/ Cruise",
+"s": "2026-12-23T21:00:00.000Z",
+"e": "2026-12-23T23:00:00.000Z",
+"img": ""
+},
+{
+"t": "Bodañ",
+"s": "2026-12-23T23:00:00.000Z",
+"e": "2026-12-24T00:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-03-25T15:24:18Z-512x512.jpeg"
+},
+{
+"t": "Sombra Blanca",
+"s": "2026-12-24T12:00:00.000Z",
+"e": "2026-12-24T13:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-31T12:41:17Z-512x512.jpeg"
+},
+{
+"t": "Bristol Northern Soul Club",
+"s": "2026-12-24T15:00:00.000Z",
+"e": "2026-12-24T16:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T14:03:16Z-512x512.jpeg"
+},
+{
+"t": "Superficial Candid",
+"s": "2026-12-24T18:00:00.000Z",
+"e": "2026-12-24T20:00:00.000Z",
+"img": ""
+},
+{
+"t": "J-Pang",
+"s": "2026-12-25T00:00:00.000Z",
+"e": "2026-12-25T02:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-11T17:51:03Z-512x512.jpeg"
+},
+{
+"t": "Morning Glory w/ Monika Taneska",
+"s": "2026-12-25T10:00:00.000Z",
+"e": "2026-12-25T12:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-27T14:43:44Z-512x512.jpeg"
+},
+{
+"t": "The Breakfast Bazaar",
+"s": "2026-12-25T12:00:00.000Z",
+"e": "2026-12-25T13:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T15:04:27Z-512x512.jpeg"
+},
+{
+"t": "Proverb",
+"s": "2026-12-25T15:00:00.000Z",
+"e": "2026-12-25T16:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-16T11:48:46Z-512x512.jpeg"
+},
+{
+"t": "Henry Greenleaf",
+"s": "2026-12-25T22:00:00.000Z",
+"e": "2026-12-26T00:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T15:52:13Z-512x512.jpeg"
+},
+{
+"t": "Stride Wide",
+"s": "2026-12-26T07:00:00.000Z",
+"e": "2026-12-26T08:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-03-12T16:46:51Z-512x512.jpeg"
+},
+{
+"t": "Misumi Beach Selections",
+"s": "2026-12-26T09:00:00.000Z",
+"e": "2026-12-26T10:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-30T17:12:23Z-512x512.jpeg"
+},
+{
+"t": "Time & Place",
+"s": "2026-12-26T10:00:00.000Z",
+"e": "2026-12-26T11:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-16T13:44:14Z-512x512.jpeg"
+},
+{
+"t": "Date Night",
+"s": "2026-12-26T13:00:00.000Z",
+"e": "2026-12-26T14:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-31T14:31:38Z-512x512.jpeg"
+},
+{
+"t": "Queen Of Hearts w/ Kofo",
+"s": "2026-12-26T14:00:00.000Z",
+"e": "2026-12-26T15:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-12T13:40:09Z-512x512.jpeg"
+},
+{
+"t": "Bigger Boat w/ Olly Sundown & Tim Spencer",
+"s": "2026-12-26T16:00:00.000Z",
+"e": "2026-12-26T17:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-11-10T16:39:03Z-512x512.jpg"
+},
+{
+"t": " Rocket Science Media presents LMB",
+"s": "2026-12-26T19:00:00.000Z",
+"e": "2026-12-26T20:00:00.000Z",
+"img": ""
+},
+{
+"t": "Stamppot",
+"s": "2026-12-26T23:00:00.000Z",
+"e": "2026-12-27T00:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-09-10T13:12:28Z-512x512.jpg"
+},
+{
+"t": "Éire Waves",
+"s": "2026-12-27T08:00:00.000Z",
+"e": "2026-12-27T09:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-06-10T15:11:04Z-512x512.jpeg"
+},
+{
+"t": "Joy & Decay",
+"s": "2026-12-27T09:00:00.000Z",
+"e": "2026-12-27T10:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-12T12:04:59Z-512x512.jpeg"
+},
+{
+"t": "Seed & Scythe w/ Daniella Vinci",
+"s": "2026-12-27T10:00:00.000Z",
+"e": "2026-12-27T11:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T14:00:11Z-512x512.jpeg"
+},
+{
+"t": "The National Trust",
+"s": "2026-12-27T13:00:00.000Z",
+"e": "2026-12-27T14:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-31T11:31:05Z-512x512.jpeg"
+},
+{
+"t": "bakejent",
+"s": "2026-12-27T14:00:00.000Z",
+"e": "2026-12-27T15:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2026-07-05T15:12:41Z-512x512.jpg"
+},
+{
+"t": "Sarfaroshi",
+"s": "2026-12-27T15:00:00.000Z",
+"e": "2026-12-27T16:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T14:47:08Z-512x512.jpeg"
+},
+{
+"t": "Queens Of The Neighbourhood",
+"s": "2026-12-27T16:00:00.000Z",
+"e": "2026-12-27T17:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-31T12:06:41Z-512x512.jpeg"
+},
+{
+"t": "Life As Collage",
+"s": "2026-12-27T21:00:00.000Z",
+"e": "2026-12-27T22:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-11-19T10:39:18Z-512x512.jpg"
+},
+{
+"t": "OOH-Sounds",
+"s": "2026-12-27T22:00:00.000Z",
+"e": "2026-12-27T23:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-31T12:12:43Z-512x512.jpeg"
 }
 ]
 }
