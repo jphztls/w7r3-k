@@ -916,25 +916,13 @@
 ],
 "schedule": [
 {
-"t": "Windy City Heat",
-"s": "2026-12-14T12:00:00.000Z",
-"e": "2026-12-14T13:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-27T13:32:38Z-512x512.jpeg"
-},
-{
-"t": "A Song Is Not An Island (R)",
-"s": "2026-12-14T13:00:00.000Z",
-"e": "2026-12-14T14:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-27T13:50:23Z-512x512.jpeg"
-},
-{
 "t": "World's Most Beautiful Music w/ snk (R)",
 "s": "2026-12-14T14:00:00.000Z",
 "e": "2026-12-14T15:00:00.000Z",
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-07-10T14:13:38Z-512x512.jpg"
 },
 {
-"t": "Qualm",
+"t": "Qualm w/ Raymond",
 "s": "2026-12-14T15:00:00.000Z",
 "e": "2026-12-14T16:00:00.000Z",
 "img": ""
