@@ -1,6 +1,39 @@
 {
 "shows": [
 {
+"id": "shows/klebfest-w-johnny-chorley-15th-december-26",
+"t": "Klebfest w/ Johnny Chorley",
+"d": "2026-12-15",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/klebfest-w-johnny-chorley-15th-december-26/317720210b-1797369046/image0-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/klebfest-w-johnny-chorley-15th",
+"mc": "",
+"desc": "",
+"tracks": "Hrímr   -   Eocene\n\nRalf Hildenbeutel   -   The Journey\n\nB(if)tek    -   Nylon Gods\n\nKAB -   Welcome\n\nDecoder -   We Keep Lying To Ourselves\n\nM.I.A   -   Digital Rock\n\nRichard Davis   -   Meaning (Swayzak's 9 1/2 week dub)\n\nNoon(at -   Under The Moon\n\nAndy Caldwell   -   Warrior (David Alvarado Remix)\n\nStab9   -   Beastro\n\nWoven & Chris Fortier   -   Solder Me (Chris Fortier Dubbed Edit)\n\nKatatonic Silentio  -   Is Through (Eden Version)\n\nReKaB   -   Rise Up",
+"artist": "Klebfest w/ Johnny Chorley"
+},
+{
+"id": "shows/belacqua-15th-december-26",
+"t": "Belacqua",
+"d": "2026-12-15",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/belacqua-15th-december-26/89fb605ce9-1797366137/15-belaqcqua-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/belacqua-15th-december-26",
+"mc": "",
+"desc": "",
+"tracks": "",
+"artist": "Belacqua"
+},
+{
+"id": "shows/shebeen-w-generals-hi-fi-15th-december-26",
+"t": "Shebeen w/ Generals Hi-Fi",
+"d": "2026-12-15",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/shebeen-w-generals-hi-fi-15th-december-26/a64d67c6ce-1797364261/15-shebeen-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/shebeen-w-generals-hi-fi-1",
+"mc": "",
+"desc": "",
+"tracks": "Matic Horns & Dean Frase    -   Liberation (Instrumental)\n\nPeter Tosh  -   You Can't Fool Me Again\n\nJackie Paris    -   Everyday is a Holiday\n\nJennifer Lara   -   Consider Me\n\nFrankie Jones   -   Time Is The Master\n\nPablove Black & The 12 Tribes Band  -   Bury The Devil\n\nThe In Crowd    -   Mango Walk\n\nJhonny Clarke   -   Ride On Girl\n\nMighty Diamonds -   The Roots Is There (Raw Cut)\n\nRonnie Davis    -   Sun Is Shining\n\nLeroy Smart -   So Much Things (1979 Dubplate Mix)\n\nEarl 16 -   The Flight For Freedom\n\nPeter Hunnigale -   Jah Reggae Music\n\nRobbie Ark  -   Forward On To Zion\n\nHorns of Guiding Star Orchestra -   Bonanza Charge\n\nJoe Yorke   -   Danger In My Eyes\n\nMartin Melody   -   Jump Up (Remix)",
+"artist": "Shebeen w/ Generals Hi-Fi"
+},
+{
 "id": "shows/wasted-space-15th-december-26",
 "t": "Wasted Space",
 "d": "2026-12-15",
@@ -1036,24 +1069,6 @@
 }
 ],
 "schedule": [
-{
-"t": "Shebeen w/ Generals Hi Fi",
-"s": "2026-12-15T17:00:00.000Z",
-"e": "2026-12-15T18:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-30T16:52:07Z-512x512.jpeg"
-},
-{
-"t": "Lost Tapes w/ Meggy Mac",
-"s": "2026-12-15T18:00:00.000Z",
-"e": "2026-12-15T19:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-16T09:50:40Z-512x512.jpeg"
-},
-{
-"t": "Belacqua",
-"s": "2026-12-15T19:00:00.000Z",
-"e": "2026-12-15T20:00:00.000Z",
-"img": ""
-},
 {
 "t": "Klebfest w/ Jonny Chorley",
 "s": "2026-12-15T20:00:00.000Z",
