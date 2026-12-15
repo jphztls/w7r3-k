@@ -1,6 +1,28 @@
 {
 "shows": [
 {
+"id": "shows/wasted-space-15th-december-26",
+"t": "Wasted Space",
+"d": "2026-12-15",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/wasted-space-15th-december-26/d15669934a-1797363357/15-wasted-space-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/wasted-space-15th-december-26",
+"mc": "",
+"desc": "",
+"tracks": "",
+"artist": "Wasted Space"
+},
+{
+"id": "shows/through-the-years-european-space-age-music-w-bakejent-15th-december-26",
+"t": "Through the Years: European Space-Age Music w/ bakejent",
+"d": "2026-12-15",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/through-the-years-european-space-age-music-w-bakejent-15th-december-26/94e722314d-1797333886/cover-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/through-the-years-european-space-age-music-w-bakejent-15th-december-26",
+"mc": "https://www.mixcloud.com/NoodsRadio/through-the-years-european-space-age-music-w-bakejent-15th-december-26/",
+"desc": "Firstly, apologies for the lack of speaking on this one, I recently had to have some dental surgery so was unable to do my planned talking! I have scattered excerpts of interviews throughout the show to make up for this.\n\nThis was fun to plan and put together, I love the lounge/jazz/electronic sound of space-age music.\n\nThis starts off with some early electronic music, moving into more of a lounge/library music sound and then finishing up with some kosmische.\n\nHopefully you enjoy listening!",
+"tracks": "Joe Meek & The Blue Men - I Hear a New World\n\nTom Dissevelt & Kid Baltan - Song of the Second Moon\n\nThe Tornados - Telstar\n\nDelia Derbyshire - The Afterlife, Pt. 2\n\nDelia Derbyshire - The Lure of the Space Goddess\n\nDominique Guiot - La Danse Des Méduses\n\nSandro Brugnolini  - Grace\n\nTristram Cary - The Curious History of Money (Effects, Pt. 11)\n\nPerrey & Kingsley - Moog Indigo\n\nVangelis Papathanassiou - L'ours Musicien\n\nThe Spotnicks - The Rocket Man\n\nDavid Bowie - Space Oddity (Love You Til Tuesday Version)\n\nJason Eddie - Watcha Gonna Do\n\nEloy - The Dance In Doubt And Fear\n\nCan - Shikako Maru Ten\n\nHawkwind - Master of the Universe",
+"artist": ""
+},
+{
 "id": "shows/brain-leak-w-d9-15th-december-26",
 "t": "Brain Leak w/ D9",
 "d": "2026-12-15",
@@ -1015,24 +1037,6 @@
 ],
 "schedule": [
 {
-"t": "Magic Ritmo w/ REES (R)",
-"s": "2026-12-15T14:00:00.000Z",
-"e": "2026-12-15T15:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-12T12:07:21Z-512x512.jpeg"
-},
-{
-"t": "Wasted Space",
-"s": "2026-12-15T15:00:00.000Z",
-"e": "2026-12-15T16:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-30T16:51:05Z-512x512.jpeg"
-},
-{
-"t": "Through the Years: European Space-Age Music w/ bakejent",
-"s": "2026-12-15T16:00:00.000Z",
-"e": "2026-12-15T17:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2026-07-05T15:12:41Z-512x512.jpg"
-},
-{
 "t": "Shebeen w/ Generals Hi Fi",
 "s": "2026-12-15T17:00:00.000Z",
 "e": "2026-12-15T18:00:00.000Z",
@@ -1321,10 +1325,10 @@
 "img": ""
 },
 {
-"t": "The Records Archive w/ Domenico Crisci",
+"t": "Sunil Sharpe (R)",
 "s": "2026-12-18T22:00:00.000Z",
 "e": "2026-12-18T23:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-02-19T11:47:07Z-512x512.jpeg"
+"img": ""
 },
 {
 "t": "Yebsie",
