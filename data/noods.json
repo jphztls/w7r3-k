@@ -1,6 +1,17 @@
 {
 "shows": [
 {
+"id": "shows/brain-leak-w-d9-15th-december-26",
+"t": "Brain Leak w/ D9",
+"d": "2026-12-15",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/brain-leak-w-d9-15th-december-26/4ca04f11e4-1797332755/cover-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/brain-leak-w-d9-15th-december-26",
+"mc": "https://www.mixcloud.com/NoodsRadio/brain-leak-w-d9-15th-december-26/",
+"desc": "",
+"tracks": "Joachim Nordwall - Healing Music 8\n\nKirlian - Groove 1\n\nNorth Manc Beds - Selnec Acid\n\nAlois Huber - Onotut",
+"artist": ""
+},
+{
 "id": "shows/watermelon-gal-14th-december-26",
 "t": "Watermelon Gal",
 "d": "2026-12-14",
@@ -166,17 +177,6 @@
 "artist": "Plaça Tripi"
 },
 {
-"id": "shows/tutamen-12th-december-26",
-"t": "Tutamen",
-"d": "2026-12-12",
-"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/tutamen-12th-december-26/0cedec1e0a-1797180346/tutamen-1408x-300x300.webp",
-"sc": "https://soundcloud.com/noodsradio/tutamen-12th-december-26-1",
-"mc": "",
-"desc": "",
-"tracks": "Oh Oh Art   -   It's Just A Movie Soundtrack\n\nPenguin Cafe Orchestra  -   Music For Found Harmonium\n\nAngus Maclise   -   Tapes 1\n\nAnatolian Weapons   -   Three Suns I\n\nAlma Construct  -   Aerd\n\nThe Eddie Condon Band   -   Rose Room\n\nCanonball Adderley  -   Autumn Leaves\n\nCharlie Parker  -   Chi Chi\n\nElla Fitzgerald & Louis Armstrong   -   Tenderly\n\nJohn Coltrane   -   I'm Old Fashioned\n\nDuke Ellington, Charles Mingus & Max Roach  -   Very Special\n\nSierra Farrell  -   Why Haven't You Loved Me",
-"artist": "Tutamen"
-},
-{
 "id": "shows/ama-ghetto-w-ghetto-zdaure-12th-december-26",
 "t": "Ama Ghetto w/ Ghetto Zdaure",
 "d": "2026-12-12",
@@ -186,6 +186,17 @@
 "desc": "Ghetto Zdaure is a DJ collective from Bologna (Italy). We move through places and turn music into a shared, slightly feral experience.\n\nThis mix for Noods is a detour through amapiano, afro house and low-end pressure, with rhythms that refuse to sit still.",
 "tracks": "Vigro Deep - Soundcheck\n\nTribal Kush - Bad Amapiano (feat. Blaiz Fayah, Dave Nunes)\n\nThakzin, Atmos Blaq & Mpho.Wav - Imali Yephepha (feat. SUFFOCATE SA, Citizen Deep, Divine Keys, Baby S.O.N & Tete)\n\nAlejandro Castelli - Peru\n\nSheik - Oxram\n\nJay Music - Midnight Session\n\nDaniel Matheus - Tati\n\nVanco - Ma Tnsani (Yalla Habibi) [feat. AYA]\n\nRancido, AfroTura & Bun Xapa - Kibe (feat. Idd Aziz)\n\nIIO - Rapture\n\nDj Helviofox - Diablo",
 "artist": "Ghetto Zdaure"
+},
+{
+"id": "shows/tutamen-12th-december-26",
+"t": "Tutamen",
+"d": "2026-12-12",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/tutamen-12th-december-26/0cedec1e0a-1797180346/tutamen-1408x-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/tutamen-12th-december-26-1",
+"mc": "",
+"desc": "",
+"tracks": "Oh Oh Art   -   It's Just A Movie Soundtrack\n\nPenguin Cafe Orchestra  -   Music For Found Harmonium\n\nAngus Maclise   -   Tapes 1\n\nAnatolian Weapons   -   Three Suns I\n\nAlma Construct  -   Aerd\n\nThe Eddie Condon Band   -   Rose Room\n\nCanonball Adderley  -   Autumn Leaves\n\nCharlie Parker  -   Chi Chi\n\nElla Fitzgerald & Louis Armstrong   -   Tenderly\n\nJohn Coltrane   -   I'm Old Fashioned\n\nDuke Ellington, Charles Mingus & Max Roach  -   Very Special\n\nSierra Farrell  -   Why Haven't You Loved Me",
+"artist": "Tutamen"
 },
 {
 "id": "shows/holly-lester-12th-december-26",
@@ -1004,24 +1015,6 @@
 ],
 "schedule": [
 {
-"t": "58 w/ Lulu (R)",
-"s": "2026-12-15T11:00:00.000Z",
-"e": "2026-12-15T12:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T17:48:09Z-512x512.jpeg"
-},
-{
-"t": "Poor Impulse Control w/ Night School Records (R)",
-"s": "2026-12-15T12:00:00.000Z",
-"e": "2026-12-15T13:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-02-13T16:05:58Z-512x512.jpeg"
-},
-{
-"t": "Brain Leak w/ D9",
-"s": "2026-12-15T13:00:00.000Z",
-"e": "2026-12-15T14:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-30T16:48:57Z-512x512.jpeg"
-},
-{
 "t": "Magic Ritmo w/ REES (R)",
 "s": "2026-12-15T14:00:00.000Z",
 "e": "2026-12-15T15:00:00.000Z",
@@ -1076,7 +1069,7 @@
 "img": ""
 },
 {
-"t": "Basic Needs w/ Valesuchi",
+"t": "Basic Needs w/ Valesuchi - \"No More Trouble\"",
 "s": "2026-12-15T23:00:00.000Z",
 "e": "2026-12-16T00:00:00.000Z",
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-02-13T16:34:44Z-512x512.jpeg"
@@ -1248,6 +1241,18 @@
 "s": "2026-12-18T00:00:00.000Z",
 "e": "2026-12-18T01:00:00.000Z",
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-16T13:32:11Z-512x512.jpeg"
+},
+{
+"t": "High Spirits (R)",
+"s": "2026-12-18T08:00:00.000Z",
+"e": "2026-12-18T09:00:00.000Z",
+"img": ""
+},
+{
+"t": "Leisureware (R)",
+"s": "2026-12-18T09:00:00.000Z",
+"e": "2026-12-18T10:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T14:08:31Z-512x512.jpeg"
 },
 {
 "t": "Morning Glory w/ Monika Taneska",
@@ -1496,10 +1501,10 @@
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-12T12:03:31Z-512x512.jpeg"
 },
 {
-"t": "Harmonic Elastic w/ Pebbletex (R)",
+"t": "Our Truth Lives On w/ Serender",
 "s": "2026-12-20T19:00:00.000Z",
 "e": "2026-12-20T20:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-30T16:28:17Z-512x512.jpeg"
+"img": ""
 },
 {
 "t": "resonance w/ adam",
@@ -1530,6 +1535,12 @@
 "s": "2026-12-21T07:00:00.000Z",
 "e": "2026-12-21T08:00:00.000Z",
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T15:19:35Z-512x512.jpeg"
+},
+{
+"t": "Belonging",
+"s": "2026-12-21T08:00:00.000Z",
+"e": "2026-12-21T09:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T14:50:37Z-512x512.jpeg"
 },
 {
 "t": "Cutting Rugs",
