@@ -1,6 +1,28 @@
 {
 "shows": [
 {
+"id": "shows/approximate-measures-w-teak-16th-december-26",
+"t": "Approximate Measures w/ Teak",
+"d": "2026-12-16",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/approximate-measures-w-teak-16th-december-26/6e28a13378-1797456170/18-approximate-measures-w-teak-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/approximate-measures-w-teak-16th-december-26",
+"mc": "",
+"desc": "",
+"tracks": "Wallace -   Masada\n\nDoves   -   Compulsion (Andrew Weatherall Mix)\n\nBetween Stations    -   B1 Edit\n\nAnatolian Weapons   -   Unreleased\n\nCut Copy    -   Son God (Andrew Weatherall Mix)\n\nZero 7  -   On My Own (Dub Version)\n\n100th Monkey    -   Raindance (Original Mix)\n\nFrancisco & Cosmo   -   Too Much Love\n\nVan Belle   -   Dreams (Final Dance)\n\nBoy Harsher - Motion\n\nCowboy Rhythm Box - Shake",
+"artist": ""
+},
+{
+"id": "shows/residual-signal-w-ash-16th-december-26",
+"t": "Residual Signal w/ Äsh",
+"d": "2026-12-16",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/residual-signal-w-ash-16th-december-26/3ce70048fd-1797334690/cover-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/residual-signal-w-ash-16th-december-26",
+"mc": "",
+"desc": "a journey through blue and orange",
+"tracks": "Fruit - 7 Xo Planets\n\nHowie Lee - 干涸流 the Drained Stream\n\nSusumu Yokota - King Dragonfly (2025 Remaster)\n\nNo Moon - Highland Spring\n\nSleeping Pandora - Swirl\n\nDjrum - Watermark\n\nAntigone - Ostinato II\n\nReload - Peschi\n\nGrant - Mainstream Belief\n\nMDA Analog - Rainful Memories\n\nMDA Analog - Rainful Memories\n\nKhotin - Water Soaked in Forever\n\nThe Detroit Escalator Co. - Gathering Light\n\nUnknown - New Track",
+"artist": "Äsh"
+},
+{
 "id": "shows/slow-roasted-w-dj-peanut-16th-december-26",
 "t": "slow roasted w/ dj peanut",
 "d": "2026-12-16",
@@ -1136,18 +1158,6 @@
 ],
 "schedule": [
 {
-"t": "Linear Movements w/ Illogical Operator",
-"s": "2026-12-16T16:00:00.000Z",
-"e": "2026-12-16T17:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-30T16:54:58Z-512x512.jpeg"
-},
-{
-"t": "Approximate Measures w/ Teak",
-"s": "2026-12-16T17:00:00.000Z",
-"e": "2026-12-16T18:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-31T12:40:09Z-512x512.jpeg"
-},
-{
 "t": "Talking Drum",
 "s": "2026-12-16T18:00:00.000Z",
 "e": "2026-12-16T20:00:00.000Z",
@@ -1166,7 +1176,7 @@
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-16T11:47:37Z-512x512.jpeg"
 },
 {
-"t": "inklingroom",
+"t": "inklingroom w/ vampire dj",
 "s": "2026-12-16T22:00:00.000Z",
 "e": "2026-12-16T23:00:00.000Z",
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-11T17:18:37Z-512x512.jpeg"
