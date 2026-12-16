@@ -1,6 +1,28 @@
 {
 "shows": [
 {
+"id": "shows/slow-roasted-w-dj-peanut-16th-december-26",
+"t": "slow roasted w/ dj peanut",
+"d": "2026-12-16",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/slow-roasted-w-dj-peanut-16th-december-26/0c32bac028-1797334589/cover-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/slow-roasted-w-dj-peanut-16th-december-26",
+"mc": "https://www.mixcloud.com/NoodsRadio/slow-roasted-w-dj-peanut-16th-december-26/",
+"desc": "moody winter morning",
+"tracks": "Peter Gabriel - Open\n\nDoris Dana - más bajo\n\nRosa Beach Mason & Sean Conrad - Lure\n\nVanessa Bedoret - Ballad\n\nSusu Laroche - Heaven\n\nHLM38 - Une Suze Avec Anna\n\nGheneral Thî et les fourmis - Despération\n\nDali de Saint Paul & Maxwell Sterling - 5",
+"artist": ""
+},
+{
+"id": "shows/soft-ballads-w-idyll-twice-16th-december-26",
+"t": "Soft Ballads w/ idyll twice",
+"d": "2026-12-16",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/soft-ballads-w-idyll-twice-16th-december-26/241289d49d-1797334307/cover-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/soft-ballads-w-idyll-twice-16th-december-26",
+"mc": "https://www.mixcloud.com/NoodsRadio/soft-ballads-w-idyll-twice-16th-december-26/",
+"desc": "",
+"tracks": "Ataquemos - Manjarate\n\nSibylle Baier - Girl\n\nStan Getz, João Gilberto & Antônio Carlos Jobim - Para Machuchar Meu Coracao\n\nNaima Bock - Takes One\n\nEddy Arnold - It's a Sin\n\nJames Elkington & Nathan Salsburg - Well, Well, Cornelius\n\nElliott Smith - Between the Bars\n\nFabrizio De Andrè - Via del Campo\n\nFelicity J Lord - Nilo\n\nMoondog - High On a Rocky Ledge\n\nLabi Siffre - Cannock Chase\n\nBenny Benji - burnout (old + unreleased)\n\nMolly Drake - Do You Ever Remember\n\nThoom - Shaytan\n\nSmog - To Be of Use\n\n@ - Earthly Love\n\nElanor Moss - The Way That It Feels\n\nFerkat Al Ard - Matar Al Sabah\n\nSquirrel Flower - Big Beast\n\nLivio Mosca - La voie du haïku\n\nTony Toga - A morte di filicone",
+"artist": ""
+},
+{
 "id": "shows/lifesavers-w-s4m23-16th-december-26",
 "t": "Lifesavers w/ S4M23",
 "d": "2026-12-16",
@@ -1114,18 +1136,6 @@
 ],
 "schedule": [
 {
-"t": "Soft Ballads w/ idyll twice",
-"s": "2026-12-16T11:00:00.000Z",
-"e": "2026-12-16T12:00:00.000Z",
-"img": ""
-},
-{
-"t": "cumbia nova",
-"s": "2026-12-16T12:00:00.000Z",
-"e": "2026-12-16T13:00:00.000Z",
-"img": ""
-},
-{
 "t": "slow roasted w/ dj peanut",
 "s": "2026-12-16T13:00:00.000Z",
 "e": "2026-12-16T14:00:00.000Z",
@@ -1234,10 +1244,10 @@
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T14:15:02Z-512x512.jpeg"
 },
 {
-"t": "Radio Strange Brew",
+"t": "Freak Heat Waves (R)",
 "s": "2026-12-17T19:00:00.000Z",
 "e": "2026-12-17T20:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-11T18:03:53Z-512x512.jpeg"
+"img": ""
 },
 {
 "t": "Sound Reasoning",
@@ -1396,10 +1406,10 @@
 "img": ""
 },
 {
-"t": "Freak Heat Waves (R)",
+"t": "Through the Years: European Space-Age Music w/ bakejent (R)",
 "s": "2026-12-19T14:00:00.000Z",
 "e": "2026-12-19T15:00:00.000Z",
-"img": ""
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2026-07-05T15:12:41Z-512x512.jpg"
 },
 {
 "t": "From The Glas House",
