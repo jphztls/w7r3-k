@@ -1,6 +1,28 @@
 {
 "shows": [
 {
+"id": "shows/tml-18th-december-26",
+"t": "TML",
+"d": "2026-12-18",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/tml-18th-december-26/91c1496e7e-1797336704/cover-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/tml-18th-december-26",
+"mc": "https://www.mixcloud.com/NoodsRadio/tml-18th-december-26/",
+"desc": "",
+"tracks": "All Trades - Densic\n\nPhran - Un Poquito\n\nIntrospekt - Mandingueira\n\nMantra - Musclehead\n\nLaksa - LEO\n\nEmily Jeanne - Liquid Crystal\n\nLow End Activist - Amphibious Centurions (Logos Remix)\n\nCarrier - Still So\n\nForest Drive West - Creeper\n\nJurango - Psi\n\nDarren Price - Lose No Time\n\n4 Horsemen Of The Apocalypse - Drowning In Her\n\nEmily Jeanne - Blue Dawn\n\nDJ Gonz - Further Trip",
+"artist": ""
+},
+{
+"id": "shows/seafaring-soul-w-daysailer-17th-december-26",
+"t": "Seafaring Soul w/ Daysailer",
+"d": "2026-12-17",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/seafaring-soul-w-daysailer-17th-december-26/5cd8ccd987-1797449016/17seafaringsoulw-daysailerdecember-3-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/seafaring-soul-w-daysailer-1",
+"mc": "",
+"desc": "",
+"tracks": "Delroy Wilson - Never Never\n\nTraumprinz - Changes\n\nJames Booth - Be Slow\n\nHysterical Love Project - Thinking Woman's Lament\n\nLord of the Isles - Liobasta\n\ndj lostboi - Open World\n\nPanda Bear - Crosswords\n\nGregory Isaacs - Slum\n\nRamadanman - Don't Change For Me\n\nNicolas Jaar - Sin Conexión\n\nSuper_Collider - Under My Nose\n\nKoop - Waltz for Koop (DJ Patlife Remix)\n\nBark Psychosis - Absent Friend",
+"artist": "Daysailer"
+},
+{
 "id": "shows/approximate-measures-w-teak-16th-december-26",
 "t": "Approximate Measures w/ Teak",
 "d": "2026-12-16",
@@ -1158,34 +1180,10 @@
 ],
 "schedule": [
 {
-"t": "Day Dreamer",
-"s": "2026-12-18T13:00:00.000Z",
-"e": "2026-12-18T14:00:00.000Z",
-"img": ""
-},
-{
-"t": "Musique Plastique",
-"s": "2026-12-18T14:00:00.000Z",
-"e": "2026-12-18T15:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T17:09:43Z-512x512.jpeg"
-},
-{
-"t": "Hotline to Your Subconscious Mind (R)",
-"s": "2026-12-18T15:00:00.000Z",
-"e": "2026-12-18T16:00:00.000Z",
-"img": ""
-},
-{
-"t": "Foggy Liquids w/ Lily Haz (R)",
-"s": "2026-12-18T16:00:00.000Z",
-"e": "2026-12-18T17:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-10T13:27:33Z-512x512.jpeg"
-},
-{
-"t": "Peppermint Candy w/ Alec Pace (R)",
+"t": "Jazz Salad w/ Discosmic",
 "s": "2026-12-18T17:00:00.000Z",
 "e": "2026-12-18T18:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-09-25T15:00:10Z-1024x1024.jpg"
+"img": ""
 },
 {
 "t": "Circling w/ Harrison Knee (R)",
@@ -1200,7 +1198,7 @@
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T16:59:16Z-512x512.jpeg"
 },
 {
-"t": " DJ Sloush",
+"t": "Once a pond, now tides w/ Sloush",
 "s": "2026-12-18T20:00:00.000Z",
 "e": "2026-12-18T21:00:00.000Z",
 "img": ""
@@ -1308,7 +1306,7 @@
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T17:07:03Z-512x512.jpeg"
 },
 {
-"t": "Showing Out",
+"t": "Showing Out w/ Dan Traynor",
 "s": "2026-12-19T21:00:00.000Z",
 "e": "2026-12-19T22:00:00.000Z",
 "img": ""
@@ -1338,7 +1336,7 @@
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-12T12:04:59Z-512x512.jpeg"
 },
 {
-"t": "Sinecure",
+"t": "High Spirits (R)",
 "s": "2026-12-20T09:00:00.000Z",
 "e": "2026-12-20T10:00:00.000Z",
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-30T16:14:06Z-512x512.jpeg"
