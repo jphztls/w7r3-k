@@ -1158,24 +1158,6 @@
 ],
 "schedule": [
 {
-"t": "Freak Heat Waves (R)",
-"s": "2026-12-17T19:00:00.000Z",
-"e": "2026-12-17T20:00:00.000Z",
-"img": ""
-},
-{
-"t": "Sound Reasoning",
-"s": "2026-12-17T20:00:00.000Z",
-"e": "2026-12-17T21:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-30T17:09:01Z-512x512.jpeg"
-},
-{
-"t": "Pressure Dome",
-"s": "2026-12-17T21:00:00.000Z",
-"e": "2026-12-17T23:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T13:41:24Z-512x512.jpeg"
-},
-{
 "t": "Seafaring Soul w/ Daysailer",
 "s": "2026-12-17T23:00:00.000Z",
 "e": "2026-12-18T00:00:00.000Z",
