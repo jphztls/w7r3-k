@@ -1,6 +1,17 @@
 {
 "shows": [
 {
+"id": "shows/dj-chichi-19th-december-26",
+"t": "DJ Chichi",
+"d": "2026-12-19",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/dj-chichi-19th-december-26/b87d95c194-1797707891/19-dj-chichi-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/dj-chichi-19th-december-26",
+"mc": "",
+"desc": "",
+"tracks": "Public Image Ltd    -   This Is Not A Love Song (KFD Edits)\n\nKeith LeBlanc   -   Gaps in Space\n\nNuri    -   Japa\n\nHibziak -   Look Up\n\nBukez Finezt    -   Boom, I Was In Love\n\nGisaza  -   Drifter Drip\n\nWOST    -   Set Me Free\n\nYesca   -   Nae Love\n\nJoe Milli   -   Mantra\n\nGirl Tool   -   Trueno\n\nPasat   -   Disaffected Q\n\nPolygonia   -   Intrinsic Values\n\nShai FM -   A Snake Of All Points (Alloy Mix)\n\nLinda Lo    -   Mourning Xun",
+"artist": "DJ Chichi"
+},
+{
 "id": "shows/through-the-years-bristol-1980s-2000s-w-eyesa-19th-december-26",
 "t": "Through the Years: Bristol 1980s–2000s w/ Eyesa",
 "d": "2026-12-19",
@@ -1378,24 +1389,6 @@
 ],
 "schedule": [
 {
-"t": "Testament w/ Dom Porter (R)",
-"s": "2026-12-19T16:00:00.000Z",
-"e": "2026-12-19T17:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-06-10T13:54:50Z-512x512.jpeg"
-},
-{
-"t": "Cherry Chola & Chico Sonido (El Cuarto Rosa Special) (R)",
-"s": "2026-12-19T17:00:00.000Z",
-"e": "2026-12-19T18:00:00.000Z",
-"img": ""
-},
-{
-"t": "DJ Chichi",
-"s": "2026-12-19T18:00:00.000Z",
-"e": "2026-12-19T19:00:00.000Z",
-"img": ""
-},
-{
 "t": "Meia Na Canela w/ Gus",
 "s": "2026-12-19T19:00:00.000Z",
 "e": "2026-12-19T20:00:00.000Z",
@@ -1477,7 +1470,7 @@
 "t": "Holidays on Mars (ice-cream is like a kiss just colder)",
 "s": "2026-12-20T15:00:00.000Z",
 "e": "2026-12-20T16:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-10T18:27:04Z-512x512.jpeg"
+"img": ""
 },
 {
 "t": "Radio Laziz w/ Dar Disku (R)",
@@ -1534,10 +1527,16 @@
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T14:50:37Z-512x512.jpeg"
 },
 {
-"t": "Cutting Rugs",
+"t": "weather report w/ ewa (R)",
 "s": "2026-12-21T09:00:00.000Z",
 "e": "2026-12-21T10:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-11-19T10:45:54Z-512x512.jpg"
+"img": ""
+},
+{
+"t": "A Hotline to Your Subconscious Mind w/ Blacklight Chameleon",
+"s": "2026-12-21T13:00:00.000Z",
+"e": "2026-12-21T14:00:00.000Z",
+"img": ""
 },
 {
 "t": "Land Speed Record Department",
