@@ -1389,31 +1389,13 @@
 ],
 "schedule": [
 {
-"t": "Joy & Decay (R)",
-"s": "2026-12-20T08:00:00.000Z",
-"e": "2026-12-20T09:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-12T12:04:59Z-512x512.jpeg"
-},
-{
-"t": "High Spirits (R)",
-"s": "2026-12-20T09:00:00.000Z",
-"e": "2026-12-20T10:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-30T16:14:06Z-512x512.jpeg"
-},
-{
-"t": "Tribute to Angelo Badalamenti w/ Break Mode (R)",
-"s": "2026-12-20T10:00:00.000Z",
-"e": "2026-12-20T11:00:00.000Z",
-"img": ""
-},
-{
 "t": "Sweets Play w/ Carol Selecta",
 "s": "2026-12-20T11:00:00.000Z",
 "e": "2026-12-20T12:00:00.000Z",
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T15:38:28Z-512x512.jpeg"
 },
 {
-"t": "Sound Cycles w/ Drew & Lorcán",
+"t": "Radio World (R)",
 "s": "2026-12-20T12:00:00.000Z",
 "e": "2026-12-20T13:00:00.000Z",
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-12T15:28:44Z-512x512.jpeg"
@@ -1494,6 +1476,12 @@
 "t": "weather report w/ ewa (R)",
 "s": "2026-12-21T09:00:00.000Z",
 "e": "2026-12-21T10:00:00.000Z",
+"img": ""
+},
+{
+"t": "Early Doors (R)",
+"s": "2026-12-21T10:00:00.000Z",
+"e": "2026-12-21T12:00:00.000Z",
 "img": ""
 },
 {
