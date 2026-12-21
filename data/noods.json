@@ -1389,48 +1389,6 @@
 ],
 "schedule": [
 {
-"t": "Radio Laziz w/ Dar Disku (R)",
-"s": "2026-12-20T16:00:00.000Z",
-"e": "2026-12-20T17:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T14:34:43Z-512x512.jpeg"
-},
-{
-"t": "A Better Break",
-"s": "2026-12-20T17:00:00.000Z",
-"e": "2026-12-20T19:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-12T12:03:31Z-512x512.jpeg"
-},
-{
-"t": "Our Truth Lives On w/ Serender",
-"s": "2026-12-20T19:00:00.000Z",
-"e": "2026-12-20T20:00:00.000Z",
-"img": ""
-},
-{
-"t": "resonance w/ adam",
-"s": "2026-12-20T20:00:00.000Z",
-"e": "2026-12-20T21:00:00.000Z",
-"img": ""
-},
-{
-"t": " III DIM w/ Eleftheria",
-"s": "2026-12-20T21:00:00.000Z",
-"e": "2026-12-20T22:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-31T12:14:56Z-512x512.jpeg"
-},
-{
-"t": "Trax Mori w/ Personal Information",
-"s": "2026-12-20T22:00:00.000Z",
-"e": "2026-12-20T23:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-07-10T14:21:01Z-512x512.jpg"
-},
-{
-"t": "Muzak Concrète",
-"s": "2026-12-20T23:00:00.000Z",
-"e": "2026-12-21T00:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-30T16:16:44Z-512x512.jpeg"
-},
-{
 "t": "Sounds Of The Park Christmas w/ Polymers",
 "s": "2026-12-21T07:00:00.000Z",
 "e": "2026-12-21T08:00:00.000Z",
@@ -1759,6 +1717,180 @@
 "s": "2026-12-27T22:00:00.000Z",
 "e": "2026-12-27T23:00:00.000Z",
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-31T12:12:43Z-512x512.jpeg"
+},
+{
+"t": "Endpapers",
+"s": "2026-12-28T08:00:00.000Z",
+"e": "2026-12-28T09:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-16T14:30:01Z-512x512.jpeg"
+},
+{
+"t": "Tape Escape",
+"s": "2026-12-28T09:00:00.000Z",
+"e": "2026-12-28T10:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T14:01:48Z-512x512.jpeg"
+},
+{
+"t": "A Song Is Not An Island",
+"s": "2026-12-28T10:00:00.000Z",
+"e": "2026-12-28T11:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-27T13:50:23Z-512x512.jpeg"
+},
+{
+"t": "The Casual Service",
+"s": "2026-12-28T11:00:00.000Z",
+"e": "2026-12-28T12:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-12T11:35:16Z-512x512.jpeg"
+},
+{
+"t": "Tell Me Im Dreaming",
+"s": "2026-12-28T12:00:00.000Z",
+"e": "2026-12-28T13:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-27T13:52:38Z-512x512.jpeg"
+},
+{
+"t": "Closed Chapters",
+"s": "2026-12-28T14:00:00.000Z",
+"e": "2026-12-28T15:00:00.000Z",
+"img": ""
+},
+{
+"t": "NO KLAN Things",
+"s": "2026-12-28T15:00:00.000Z",
+"e": "2026-12-28T16:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T14:19:39Z-512x512.jpeg"
+},
+{
+"t": "Riot w/ ATL",
+"s": "2026-12-28T18:00:00.000Z",
+"e": "2026-12-28T19:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T17:07:03Z-512x512.jpeg"
+},
+{
+"t": " Club Mediterraneo w/ Andrea Montalto",
+"s": "2026-12-30T17:00:00.000Z",
+"e": "2026-12-30T19:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-30T16:56:53Z-512x512.jpeg"
+},
+{
+"t": "Syrens w/ Jamie Paton",
+"s": "2026-12-30T19:00:00.000Z",
+"e": "2026-12-30T20:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-27T14:09:24Z-512x512.jpeg"
+},
+{
+"t": "Between Stations",
+"s": "2026-12-30T20:00:00.000Z",
+"e": "2026-12-30T21:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T15:44:43Z-512x512.jpeg"
+},
+{
+"t": ">scale w/ Suze",
+"s": "2026-12-31T23:00:00.000Z",
+"e": "2027-01-01T00:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-16T13:40:38Z-512x512.jpeg"
+},
+{
+"t": "Morning Glory w/ Monika Taneska",
+"s": "2027-01-01T10:00:00.000Z",
+"e": "2027-01-01T12:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-27T14:43:44Z-512x512.jpeg"
+},
+{
+"t": "MORRO",
+"s": "2027-01-01T12:00:00.000Z",
+"e": "2027-01-01T13:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T17:01:18Z-512x512.jpeg"
+},
+{
+"t": "NO KLAN thingz",
+"s": "2027-01-01T13:00:00.000Z",
+"e": "2027-01-01T14:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T14:19:39Z-512x512.jpeg"
+},
+{
+"t": "Jaf Ge Nos",
+"s": "2027-01-01T14:00:00.000Z",
+"e": "2027-01-01T15:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-12T12:18:13Z-512x512.jpeg"
+},
+{
+"t": "Earth Worms w/ Monksy",
+"s": "2027-01-01T15:00:00.000Z",
+"e": "2027-01-01T16:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-30T15:07:17Z-512x512.jpeg"
+},
+{
+"t": "Ambush",
+"s": "2027-01-01T16:00:00.000Z",
+"e": "2027-01-01T17:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T17:09:43Z-512x512.jpeg"
+},
+{
+"t": "Peppermint Candy w/ Tetsumasa",
+"s": "2027-01-01T21:00:00.000Z",
+"e": "2027-01-01T22:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-09-25T15:00:10Z-1024x1024.jpg"
+},
+{
+"t": "Synodig w/ Maelita",
+"s": "2027-01-01T22:00:00.000Z",
+"e": "2027-01-01T23:00:00.000Z",
+"img": ""
+},
+{
+"t": "Room 121 w/ Chelsea Ann",
+"s": "2027-01-02T08:00:00.000Z",
+"e": "2027-01-02T09:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-07-15T12:57:05Z-512x512.jpg"
+},
+{
+"t": "Beautify Junkyards - From Lisbon With Love",
+"s": "2027-01-02T10:00:00.000Z",
+"e": "2027-01-02T11:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-16T15:07:46Z-512x512.jpeg"
+},
+{
+"t": "Tasty Bits w/ Slippery Crisps",
+"s": "2027-01-02T11:00:00.000Z",
+"e": "2027-01-02T12:00:00.000Z",
+"img": ""
+},
+{
+"t": "Piano Heat",
+"s": "2027-01-02T15:00:00.000Z",
+"e": "2027-01-02T17:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-12T16:40:34Z-512x512.jpeg"
+},
+{
+"t": "Noise Of The Nile",
+"s": "2027-01-03T10:00:00.000Z",
+"e": "2027-01-03T12:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-11T17:32:15Z-512x512.jpeg"
+},
+{
+"t": "FOYER w/ Rhys Baker",
+"s": "2027-01-03T12:00:00.000Z",
+"e": "2027-01-03T13:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-07-30T10:11:40Z-512x512.jpg"
+},
+{
+"t": "JimmyTheTwin's West Town Jams",
+"s": "2027-01-03T13:00:00.000Z",
+"e": "2027-01-03T14:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-27T13:47:44Z-512x512.jpeg"
+},
+{
+"t": "Slow Heat",
+"s": "2027-01-03T14:00:00.000Z",
+"e": "2027-01-03T15:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-16T14:56:38Z-512x512.jpeg"
+},
+{
+"t": "R.E.D",
+"s": "2027-01-03T16:00:00.000Z",
+"e": "2027-01-03T18:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T15:23:40Z-512x512.jpeg"
 }
 ]
 }
