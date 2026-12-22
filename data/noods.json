@@ -1,6 +1,17 @@
 {
 "shows": [
 {
+"id": "shows/mo-ayoubs-end-of-year-rollout-2026-22nd-december-26",
+"t": "Mo Ayoub's End Of Year Rollout 2026",
+"d": "2026-12-22",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/mo-ayoubs-end-of-year-rollout-2026-22nd-december-26/41c4f03935-1797853818/cover-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/mo-ayoubs-end-of-year-rollout-2026-22nd-december-26",
+"mc": "https://www.mixcloud.com/NoodsRadio/mo-ayoubs-end-of-year-rollout-2026-22nd-december-26/",
+"desc": "No Wr*pped, no algo, just straight up favourite sounds from 2026 ft. Momoko Gill, Erykah Badu & The Alchemist, ZENA +++",
+"tracks": "Chuck Strangers & The Alchemist - Torn in Two\n\nAlpha Wann - PLAN B\n\nEsperanza Spalding & Leo Genovese - I Know You Know\n\nDJ Harrison - It’s All Love (feat. Yazmin Lacey)\n\nLau Ro - Um A Mais\n\nMomoko Gill - When Palestine Is Free\n\nDuval Timothy & CJ Mirra - Journey to Lagos\n\nBeverly Glenn-Copeland - Prince Caspian's Dream (At Hotel2Tango)\n\nKelela - retaliation lullaby\n\nQendresa - Rain in July\n\nDon Toliver - DONCHELLA\n\nMint Condition - U Send Me Swingin'\n\nErykah Badu & The Alchemist - They Ain't You (feat. Thundercat)\n\nCrystal Murray - Part Two\n\nEla Minus & Nick León - lose my cool\n\nCiarán - Chevy\n\nOscar Jerome - Everything In Between\n\nZENA - KAZANCHIS\n\nGENA - Lead It Up\n\nJordan Rakei - Monsters\n\nNavy Blue - Crux Ansata\n\nKanavu - Chellam\n\nGanavya & Jahnavi Harrison - The Bee\n\nTara Lily - Corcovado\n\nPharoah Sanders & Bill Laswell - Gamaka\n\nKokoroko - Time & Time (feat. Demae) [IG Culture Remix]",
+"artist": ""
+},
+{
 "id": "shows/even-cowgirls-get-the-blues-22nd-december-26",
 "t": "Even Cowgirls Get The Blues",
 "d": "2026-12-22",
@@ -10,6 +21,17 @@
 "desc": "",
 "tracks": "Tim Buckley - Song To the Siren (Take 7)\n\nJethro Tull - Ring Out Solstice Bells\n\nKate Rusby - Cold Winter\n\nTrá Pháidín - An Béal Bocht\n\nAnne Briggs - Willie O Winsbury (feat. Johnny Moynihan)\n\nThe Watersons - The Holly Bears a Berry\n\nThe Seeger Sisters - Bright Morning Stars Are Rising\n\nI'm With Her - Ancient Light\n\nDamien Dempsey - The Auld Triangle\n\nEleanor McEvoy - South Anne Street\n\nBuck Meek - Joe By The Book\n\nPoor Creature - Bury Me Not\n\nA Winter Union - The Trees of Old England\n\nRadie Peat - Hares on The Mountain\n\nPhoebe Bridgers - Haunted\n\nBrìghde Chaimbeul - In The Bleak Midwinter\n\nEmmylou Harris - Light of the Stable",
 "artist": ""
+},
+{
+"id": "shows/foggy-liquids-w-idob-21st-december-26",
+"t": "Foggy liquids w/ IDOB",
+"d": "2026-12-21",
+"img": "https://panel.noodsradio.com/media/pages/shows/2026/12/foggy-liquids-w-idob-21st-december-26/af3121cff9-1797935186/foggy-liquids-w-idob-picture-300x300.webp",
+"sc": "https://soundcloud.com/noodsradio/foggy-liquids-w-idob-21st",
+"mc": "",
+"desc": "",
+"tracks": "",
+"artist": "IDOB"
 },
 {
 "id": "shows/crosspolar-21st-december-26",
@@ -1631,54 +1653,6 @@
 ],
 "schedule": [
 {
-"t": "Even Cowgirls Get The Blues",
-"s": "2026-12-22T08:00:00.000Z",
-"e": "2026-12-22T09:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-31T12:29:36Z-512x512.jpeg"
-},
-{
-"t": "Catching Up w/ Michael Gibbon (R)",
-"s": "2026-12-22T09:00:00.000Z",
-"e": "2026-12-22T10:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-12T15:22:01Z-512x512.jpeg"
-},
-{
-"t": "Mo Ayoubs End Of Year Rollout 2026",
-"s": "2026-12-22T10:00:00.000Z",
-"e": "2026-12-22T12:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-02-13T16:33:04Z-512x512.jpeg"
-},
-{
-"t": "Don’t Get Mad, Get Even w/ Manuol Bone (R)",
-"s": "2026-12-22T12:00:00.000Z",
-"e": "2026-12-22T13:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-10T18:04:57Z-512x512.jpeg"
-},
-{
-"t": "S.I.T.W.S.M.",
-"s": "2026-12-22T13:00:00.000Z",
-"e": "2026-12-22T14:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-27T13:46:33Z-512x512.jpeg"
-},
-{
-"t": "Whats The T w/ MLE (R)",
-"s": "2026-12-22T14:00:00.000Z",
-"e": "2026-12-22T15:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-16T09:53:22Z-512x512.jpeg"
-},
-{
-"t": "Pyramid Scheme w/ Aled Simons (R)",
-"s": "2026-12-22T15:00:00.000Z",
-"e": "2026-12-22T16:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-16T11:43:58Z-512x512.jpeg"
-},
-{
-"t": "Skin Two w/ Silver",
-"s": "2026-12-22T16:00:00.000Z",
-"e": "2026-12-22T17:00:00.000Z",
-"img": ""
-},
-{
 "t": "Through The Years: 58 Years of CAN w/ Spice Route (R)",
 "s": "2026-12-22T17:00:00.000Z",
 "e": "2026-12-22T18:00:00.000Z",
@@ -1757,10 +1731,10 @@
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-31T12:36:24Z-512x512.jpeg"
 },
 {
-"t": "An Hour For: Arthur Russell w/ Michael Gibbon (R)",
+"t": "Day Dreamer w/ Yangdead",
 "s": "2026-12-23T16:00:00.000Z",
 "e": "2026-12-23T17:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-12T15:22:01Z-512x512.jpeg"
+"img": ""
 },
 {
 "t": "Balouu (R)",
@@ -1775,10 +1749,10 @@
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-06-30T15:49:45Z-512x512.jpg"
 },
 {
-"t": "Sixth Garden Show w/ Aluca (R)",
+"t": "An Hour For: Arthur Russell w/ Michael Gibbon (R)",
 "s": "2026-12-23T19:00:00.000Z",
 "e": "2026-12-23T20:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-02-19T11:44:33Z-512x512.jpeg"
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-12T15:22:01Z-512x512.jpeg"
 },
 {
 "t": "slow roasted w/ dj peanut (R)",
@@ -1826,7 +1800,7 @@
 "t": "Soft Ballads w/ idyll twice (R)",
 "s": "2026-12-24T13:00:00.000Z",
 "e": "2026-12-24T14:00:00.000Z",
-"img": ""
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/noods-radio/65f1c246-78b2-433f-8aa6-a0b288b004a2/2026-12-22T12:14:35.090Z-512x512.jpg"
 },
 {
 "t": "Through the Years: European Space-Age Music w/ bakejent (R)",
@@ -1931,7 +1905,7 @@
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T14:01:48Z-512x512.jpeg"
 },
 {
-"t": "Misumi Beach Selections (R)",
+"t": "Misumi Beach Selections w/ Matthias Fiedler",
 "s": "2026-12-26T09:00:00.000Z",
 "e": "2026-12-26T10:00:00.000Z",
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-30T17:12:23Z-512x512.jpeg"
@@ -2099,25 +2073,19 @@
 "img": ""
 },
 {
-"t": "Endpapers",
-"s": "2026-12-28T08:00:00.000Z",
-"e": "2026-12-28T09:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-16T14:30:01Z-512x512.jpeg"
-},
-{
 "t": "Tape Escape w/ Jamie Nu",
 "s": "2026-12-28T09:00:00.000Z",
 "e": "2026-12-28T10:00:00.000Z",
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T14:01:48Z-512x512.jpeg"
 },
 {
-"t": "A Song Is Not An Island",
+"t": "A Song Is Not An Island (R)",
 "s": "2026-12-28T10:00:00.000Z",
 "e": "2026-12-28T11:00:00.000Z",
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-27T13:50:23Z-512x512.jpeg"
 },
 {
-"t": "The Casual Service",
+"t": "The Casual Service // Make a Record (R)",
 "s": "2026-12-28T11:00:00.000Z",
 "e": "2026-12-28T12:00:00.000Z",
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-12T11:35:16Z-512x512.jpeg"
@@ -2129,22 +2097,106 @@
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-27T13:52:38Z-512x512.jpeg"
 },
 {
-"t": "Closed Chapters",
-"s": "2026-12-28T14:00:00.000Z",
-"e": "2026-12-28T15:00:00.000Z",
+"t": "Fox Mulder meets Beth Gibbons w/ Brussi (R)",
+"s": "2026-12-28T13:00:00.000Z",
+"e": "2026-12-28T14:00:00.000Z",
 "img": ""
 },
 {
-"t": "NO KLAN Things",
+"t": "Closed Chapters",
+"s": "2026-12-28T14:00:00.000Z",
+"e": "2026-12-28T15:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-30T15:37:54Z-512x512.jpeg"
+},
+{
+"t": "NO KLAN Thingz w/ Marka San (R)",
 "s": "2026-12-28T15:00:00.000Z",
 "e": "2026-12-28T16:00:00.000Z",
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T14:19:39Z-512x512.jpeg"
 },
 {
-"t": "Riot w/ ATL",
+"t": "Riot w/ ATL (R)",
+"s": "2026-12-28T16:00:00.000Z",
+"e": "2026-12-28T17:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T17:07:03Z-512x512.jpeg"
+},
+{
+"t": "Saskia (R)",
+"s": "2026-12-28T17:00:00.000Z",
+"e": "2026-12-28T18:00:00.000Z",
+"img": ""
+},
+{
+"t": "Stumbling Over Stones (R)",
 "s": "2026-12-28T18:00:00.000Z",
 "e": "2026-12-28T19:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T17:07:03Z-512x512.jpeg"
+"img": ""
+},
+{
+"t": "Infinate Spirit Music (R)",
+"s": "2026-12-28T19:00:00.000Z",
+"e": "2026-12-28T20:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T14:31:55Z-512x512.jpeg"
+},
+{
+"t": " crying is softer than you think w/ Diane Moe",
+"s": "2026-12-28T20:00:00.000Z",
+"e": "2026-12-28T21:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-27T16:16:46Z-512x512.jpeg"
+},
+{
+"t": "Frank Silva's Phantasmagoria (R)",
+"s": "2026-12-28T21:00:00.000Z",
+"e": "2026-12-28T22:00:00.000Z",
+"img": ""
+},
+{
+"t": "Uncanny w/ Nylia Veil (R)",
+"s": "2026-12-28T22:00:00.000Z",
+"e": "2026-12-28T23:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-30T16:19:02Z-512x512.jpeg"
+},
+{
+"t": "Simulacra w/ Losssy",
+"s": "2026-12-28T23:00:00.000Z",
+"e": "2026-12-29T00:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-12T12:20:29Z-512x512.jpeg"
+},
+{
+"t": "Endpapers (Alice's Greek Records) (R)",
+"s": "2026-12-29T10:00:00.000Z",
+"e": "2026-12-29T11:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-16T14:30:01Z-512x512.jpeg"
+},
+{
+"t": "Grandma Love (R)",
+"s": "2026-12-29T11:00:00.000Z",
+"e": "2026-12-29T12:00:00.000Z",
+"img": ""
+},
+{
+"t": "Adre (R)",
+"s": "2026-12-29T12:00:00.000Z",
+"e": "2026-12-29T14:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T17:27:49Z-512x512.jpeg"
+},
+{
+"t": "BRUNO BOF’S BAGFUL OF WALNUTS (R)",
+"s": "2026-12-29T14:00:00.000Z",
+"e": "2026-12-29T15:00:00.000Z",
+"img": ""
+},
+{
+"t": "Zoe Pea (R)",
+"s": "2026-12-29T15:00:00.000Z",
+"e": "2026-12-29T16:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-30T15:04:00Z-512x512.jpeg"
+},
+{
+"t": "Skin Two w/ Silver (R)",
+"s": "2026-12-29T16:00:00.000Z",
+"e": "2026-12-29T17:00:00.000Z",
+"img": ""
 },
 {
 "t": "An Hour For: Chris & Cosey — Technø Primitiv w/ Beautify Junkyards",
@@ -2153,22 +2205,112 @@
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-16T15:07:46Z-512x512.jpeg"
 },
 {
-"t": " Club Mediterraneo w/ Andrea Montalto",
-"s": "2026-12-30T17:00:00.000Z",
-"e": "2026-12-30T19:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-30T16:56:53Z-512x512.jpeg"
+"t": "Shadazz (R)",
+"s": "2026-12-29T18:00:00.000Z",
+"e": "2026-12-29T19:00:00.000Z",
+"img": ""
 },
 {
-"t": "Syrens w/ Jamie Paton",
+"t": "Diamin (R)",
+"s": "2026-12-29T19:00:00.000Z",
+"e": "2026-12-29T20:00:00.000Z",
+"img": ""
+},
+{
+"t": "III DIM w/ Eleftheria (R)",
+"s": "2026-12-29T20:00:00.000Z",
+"e": "2026-12-29T21:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-31T12:14:56Z-512x512.jpeg"
+},
+{
+"t": "Bodañ w/ sinny (R)",
+"s": "2026-12-29T21:00:00.000Z",
+"e": "2026-12-29T22:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-03-25T15:24:18Z-512x512.jpeg"
+},
+{
+"t": "Nocturnal Technology w/ Mars89 (R)",
+"s": "2026-12-29T22:00:00.000Z",
+"e": "2026-12-29T23:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T14:22:08Z-512x512.jpeg"
+},
+{
+"t": "Medis & Gus (R)",
+"s": "2026-12-29T23:00:00.000Z",
+"e": "2026-12-30T00:00:00.000Z",
+"img": ""
+},
+{
+"t": "The Bench (R)",
+"s": "2026-12-30T10:00:00.000Z",
+"e": "2026-12-30T12:00:00.000Z",
+"img": ""
+},
+{
+"t": "An Hour For: Nico w/ Silver (R)",
+"s": "2026-12-30T12:00:00.000Z",
+"e": "2026-12-30T13:00:00.000Z",
+"img": ""
+},
+{
+"t": "A Better Break (R)",
+"s": "2026-12-30T13:00:00.000Z",
+"e": "2026-12-30T14:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-12T12:03:31Z-512x512.jpeg"
+},
+{
+"t": "Esse Pi Enne (R)",
+"s": "2026-12-30T14:00:00.000Z",
+"e": "2026-12-30T15:00:00.000Z",
+"img": ""
+},
+{
+"t": "A Hotline to Your Subconscious Mind w/ Blacklight Chameleon (R)",
+"s": "2026-12-30T15:00:00.000Z",
+"e": "2026-12-30T16:00:00.000Z",
+"img": ""
+},
+{
+"t": "feelings, mostly (R)",
+"s": "2026-12-30T16:00:00.000Z",
+"e": "2026-12-30T17:00:00.000Z",
+"img": ""
+},
+{
+"t": "Freak Heat Waves (R)",
+"s": "2026-12-30T17:00:00.000Z",
+"e": "2026-12-30T18:00:00.000Z",
+"img": ""
+},
+{
+"t": ">scale w/ Suze (R)",
+"s": "2026-12-30T18:00:00.000Z",
+"e": "2026-12-30T19:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-16T13:40:38Z-512x512.jpeg"
+},
+{
+"t": "Syrens w/ Jamie Paton (R)",
 "s": "2026-12-30T19:00:00.000Z",
 "e": "2026-12-30T20:00:00.000Z",
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-27T14:09:24Z-512x512.jpeg"
 },
 {
-"t": "Between Stations",
+"t": "Tongue Twister w/ Son Objet (R)",
 "s": "2026-12-30T20:00:00.000Z",
 "e": "2026-12-30T21:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T15:44:43Z-512x512.jpeg"
+"img": ""
+},
+{
+"t": "La Ruta del Jaguar w/ DJ Putilla (R)",
+"s": "2026-12-30T21:00:00.000Z",
+"e": "2026-12-30T22:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-16T15:34:01Z-512x512.jpeg"
+},
+{
+"t": "Breaka (R)",
+"s": "2026-12-30T22:00:00.000Z",
+"e": "2026-12-30T23:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/noods-radio/c5313cb7-e7b9-4eb5-b200-3ab1ce388f83/2026-12-07T13:08:51.973Z-512x512.jpg"
 },
 {
 "t": "2++ w/ abentis",
@@ -2177,94 +2319,286 @@
 "img": ""
 },
 {
-"t": ">scale w/ Suze",
+"t": "Room 121 is a spiral w/ Chelsea Ann (R)",
+"s": "2026-12-31T10:00:00.000Z",
+"e": "2026-12-31T11:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-07-15T12:57:05Z-512x512.jpg"
+},
+{
+"t": "Beautify Junkyards - From Lisbon With Love (R)",
+"s": "2026-12-31T11:00:00.000Z",
+"e": "2026-12-31T12:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-16T15:07:46Z-512x512.jpeg"
+},
+{
+"t": "An Hour For: Elliott Smith w/ R.E.D (R)",
+"s": "2026-12-31T12:00:00.000Z",
+"e": "2026-12-31T13:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T15:23:40Z-512x512.jpeg"
+},
+{
+"t": "Tiny Bliss w/ Melisa (R)",
+"s": "2026-12-31T13:00:00.000Z",
+"e": "2026-12-31T14:00:00.000Z",
+"img": ""
+},
+{
+"t": "S.I.T.W.S.M. (R)",
+"s": "2026-12-31T14:00:00.000Z",
+"e": "2026-12-31T15:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-27T13:46:33Z-512x512.jpeg"
+},
+{
+"t": "Saskia (R)",
+"s": "2026-12-31T15:00:00.000Z",
+"e": "2026-12-31T16:00:00.000Z",
+"img": ""
+},
+{
+"t": "Poorly Knit w/ Bruce (R)",
+"s": "2026-12-31T16:00:00.000Z",
+"e": "2026-12-31T18:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-30T17:07:27Z-512x512.jpeg"
+},
+{
+"t": "Rizla (R)",
+"s": "2026-12-31T18:00:00.000Z",
+"e": "2026-12-31T19:00:00.000Z",
+"img": ""
+},
+{
+"t": "Between Stations w/ Ana K Miller (R)",
+"s": "2026-12-31T19:00:00.000Z",
+"e": "2026-12-31T20:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T15:44:43Z-512x512.jpeg"
+},
+{
+"t": "Reindeer Gains w/ Jaye Ward (R)",
+"s": "2026-12-31T20:00:00.000Z",
+"e": "2026-12-31T21:00:00.000Z",
+"img": ""
+},
+{
+"t": "PDA w/ Tam Tam (R)",
+"s": "2026-12-31T21:00:00.000Z",
+"e": "2026-12-31T22:00:00.000Z",
+"img": ""
+},
+{
+"t": "Bakisimbatronics Vol 3 (R)",
+"s": "2026-12-31T22:00:00.000Z",
+"e": "2026-12-31T23:00:00.000Z",
+"img": ""
+},
+{
+"t": "Foggy Liquids w/ IDOB",
 "s": "2026-12-31T23:00:00.000Z",
 "e": "2027-01-01T00:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-16T13:40:38Z-512x512.jpeg"
+"img": ""
 },
 {
-"t": "Morning Glory w/ Monika Taneska",
+"t": "Dix à douze.. Zato & Frank Silva (R)",
 "s": "2027-01-01T10:00:00.000Z",
 "e": "2027-01-01T12:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-27T14:43:44Z-512x512.jpeg"
+"img": ""
 },
 {
-"t": "Earth Worms w/ Monksy",
+"t": "An Hour For: George Michael w/ Forever (R)",
+"s": "2027-01-01T12:00:00.000Z",
+"e": "2027-01-01T13:00:00.000Z",
+"img": ""
+},
+{
+"t": "Mystery Train w/ Andy Paypack (R)",
+"s": "2027-01-01T13:00:00.000Z",
+"e": "2027-01-01T14:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-30T16:26:37Z-512x512.jpeg"
+},
+{
+"t": "Musique Plastique (R)",
+"s": "2027-01-01T14:00:00.000Z",
+"e": "2027-01-01T15:00:00.000Z",
+"img": ""
+},
+{
+"t": "Showing Out w/ Dan Traynor (R)",
 "s": "2027-01-01T15:00:00.000Z",
 "e": "2027-01-01T16:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-30T15:07:17Z-512x512.jpeg"
+"img": ""
 },
 {
-"t": "Ambush",
+"t": "cumbia nova (R)",
 "s": "2027-01-01T16:00:00.000Z",
 "e": "2027-01-01T17:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T17:09:43Z-512x512.jpeg"
+"img": ""
 },
 {
-"t": "Peppermint Candy w/ Tetsumasa",
-"s": "2027-01-01T21:00:00.000Z",
+"t": "Ama Ghetto w/ Ghetto Zdaure (R)",
+"s": "2027-01-01T17:00:00.000Z",
+"e": "2027-01-01T18:00:00.000Z",
+"img": ""
+},
+{
+"t": "Cherry Chola & Chico Sonido (El Cuarto Rosa Special) (R)",
+"s": "2027-01-01T18:00:00.000Z",
+"e": "2027-01-01T19:00:00.000Z",
+"img": ""
+},
+{
+"t": "Sixth Garden Show w/ Aluca (R)",
+"s": "2027-01-01T19:00:00.000Z",
+"e": "2027-01-01T20:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-02-19T11:44:33Z-512x512.jpeg"
+},
+{
+"t": "Winkles (R)",
+"s": "2027-01-01T20:00:00.000Z",
 "e": "2027-01-01T22:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-09-25T15:00:10Z-1024x1024.jpg"
+"img": ""
 },
 {
-"t": "Synodig w/ Maelita",
+"t": "Synodig w/ Maelita (R)",
 "s": "2027-01-01T22:00:00.000Z",
 "e": "2027-01-01T23:00:00.000Z",
 "img": ""
 },
 {
-"t": "Room 121 w/ Chelsea Ann",
-"s": "2027-01-02T08:00:00.000Z",
-"e": "2027-01-02T09:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-07-15T12:57:05Z-512x512.jpg"
+"t": "Peppermint Candy w/ Tetsumasa (R)",
+"s": "2027-01-01T23:00:00.000Z",
+"e": "2027-01-02T00:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-09-25T15:00:10Z-1024x1024.jpg"
 },
 {
-"t": "Beautify Junkyards - From Lisbon With Love",
-"s": "2027-01-02T10:00:00.000Z",
-"e": "2027-01-02T11:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-16T15:07:46Z-512x512.jpeg"
+"t": "Tribute to Angelo Badalamenti w/ Break Mode (R)",
+"s": "2027-01-02T12:00:00.000Z",
+"e": "2027-01-02T13:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T17:17:57Z-512x512.jpeg"
 },
 {
-"t": "Tasty Bits w/ Slippery Crisps",
-"s": "2027-01-02T11:00:00.000Z",
-"e": "2027-01-02T12:00:00.000Z",
+"t": "Courtesy of Choice w/ Sacha Mambo (R)",
+"s": "2027-01-02T13:00:00.000Z",
+"e": "2027-01-02T14:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-09-25T14:47:00Z-512x512.jpg"
+},
+{
+"t": "Spit 'n' Static! w/ Heads on Sticks (R)",
+"s": "2027-01-02T14:00:00.000Z",
+"e": "2027-01-02T15:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T14:54:15Z-512x512.jpeg"
+},
+{
+"t": "Chino (R)",
+"s": "2027-01-02T15:00:00.000Z",
+"e": "2027-01-02T16:00:00.000Z",
 "img": ""
 },
 {
-"t": "Piano Heat",
-"s": "2027-01-02T15:00:00.000Z",
+"t": "Disco Hotline 08 x Jeanne (R)",
+"s": "2027-01-02T16:00:00.000Z",
 "e": "2027-01-02T17:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-12T16:40:34Z-512x512.jpeg"
+"img": ""
 },
 {
-"t": "Noise Of The Nile",
-"s": "2027-01-03T10:00:00.000Z",
-"e": "2027-01-03T12:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-11T17:32:15Z-512x512.jpeg"
+"t": "LaubeTraxx w/ Aidan (R)",
+"s": "2027-01-02T17:00:00.000Z",
+"e": "2027-01-02T18:00:00.000Z",
+"img": ""
 },
 {
-"t": "FOYER w/ Rhys Baker",
+"t": "Freak Out! (R)",
+"s": "2027-01-02T18:00:00.000Z",
+"e": "2027-01-02T19:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T17:17:57Z-512x512.jpeg"
+},
+{
+"t": "Henry Greenleaf (R)",
+"s": "2027-01-02T19:00:00.000Z",
+"e": "2027-01-02T21:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T15:52:13Z-512x512.jpeg"
+},
+{
+"t": "Sunil Sharpe (R)",
+"s": "2027-01-02T21:00:00.000Z",
+"e": "2027-01-02T22:00:00.000Z",
+"img": ""
+},
+{
+"t": "Flow State w/ T. Wan (R)",
+"s": "2027-01-02T22:00:00.000Z",
+"e": "2027-01-02T23:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T14:16:38Z-512x512.jpeg"
+},
+{
+"t": "Domenico Crisci presents Summa Cum Laude w/ VSK (R)",
+"s": "2027-01-02T23:00:00.000Z",
+"e": "2027-01-03T00:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-02-19T11:47:07Z-512x512.jpeg"
+},
+{
+"t": "FOYER w/ Rhys Baker (R)",
 "s": "2027-01-03T12:00:00.000Z",
 "e": "2027-01-03T13:00:00.000Z",
 "img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-07-30T10:11:40Z-512x512.jpg"
 },
 {
-"t": "JimmyTheTwin's West Town Jams",
+"t": "R.E.D (R)",
 "s": "2027-01-03T13:00:00.000Z",
-"e": "2027-01-03T14:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-27T13:47:44Z-512x512.jpeg"
-},
-{
-"t": "Slow Heat",
-"s": "2027-01-03T14:00:00.000Z",
 "e": "2027-01-03T15:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-16T14:56:38Z-512x512.jpeg"
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T15:23:40Z-512x512.jpeg"
 },
 {
-"t": "R.E.D",
+"t": "A 5-Hour Dedication to Coil: w/ Dreaming Live (An Interview with Drew McDowall) (R)",
+"s": "2027-01-03T15:00:00.000Z",
+"e": "2027-01-03T16:00:00.000Z",
+"img": ""
+},
+{
+"t": "A 5-Hour Dedication to Coil: w/ Regis & Mayss (Coil Forever) (R)",
 "s": "2027-01-03T16:00:00.000Z",
+"e": "2027-01-03T17:00:00.000Z",
+"img": ""
+},
+{
+"t": "A 5-Hour Dedication to Coil: w/ Surgeon (Peter Christopherson Tribute Mix) (R)",
+"s": "2027-01-03T17:00:00.000Z",
 "e": "2027-01-03T18:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T15:23:40Z-512x512.jpeg"
+"img": ""
+},
+{
+"t": "A 5-Hour Dedication to Coil: w/ DJ Marcelle (I Believe You Mix) (R)",
+"s": "2027-01-03T18:00:00.000Z",
+"e": "2027-01-03T19:00:00.000Z",
+"img": ""
+},
+{
+"t": "A 5-Hour Dedication to Coil: w/ JS Aurelius (A Desperate Vitality - Moon's Altered Vices) (R)",
+"s": "2027-01-03T19:00:00.000Z",
+"e": "2027-01-03T20:00:00.000Z",
+"img": ""
+},
+{
+"t": "Death & Leisure Radio w/ Oliver Ho (R)",
+"s": "2027-01-03T20:00:00.000Z",
+"e": "2027-01-03T21:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-09-25T14:45:04Z-512x512.jpg"
+},
+{
+"t": "Letargia Morale (R)",
+"s": "2027-01-03T21:00:00.000Z",
+"e": "2027-01-03T22:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T14:06:54Z-512x512.jpeg"
+},
+{
+"t": "Once a pond, now tides w/ Sloush (R)",
+"s": "2027-01-03T22:00:00.000Z",
+"e": "2027-01-03T23:00:00.000Z",
+"img": ""
+},
+{
+"t": "Sensitivity Sound Program w/ Ye Gods (R)",
+"s": "2027-01-03T23:00:00.000Z",
+"e": "2027-01-04T00:00:00.000Z",
+"img": ""
 }
 ]
 }
