@@ -1741,42 +1741,6 @@
 ],
 "schedule": [
 {
-"t": "Through The Years: Krautrock w/ Stamppot",
-"s": "2026-12-27T17:00:00.000Z",
-"e": "2026-12-27T18:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-09-10T13:12:28Z-512x512.jpg"
-},
-{
-"t": "i-sha & Anina (R)",
-"s": "2026-12-27T18:00:00.000Z",
-"e": "2026-12-27T20:00:00.000Z",
-"img": ""
-},
-{
-"t": "Stumbling Over Stones",
-"s": "2026-12-27T20:00:00.000Z",
-"e": "2026-12-27T21:00:00.000Z",
-"img": ""
-},
-{
-"t": "Life as Collage / nasor & yusk (year in review)",
-"s": "2026-12-27T21:00:00.000Z",
-"e": "2026-12-27T22:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-11-19T10:39:18Z-512x512.jpg"
-},
-{
-"t": "OOH-Sounds",
-"s": "2026-12-27T22:00:00.000Z",
-"e": "2026-12-27T23:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-31T12:12:43Z-512x512.jpeg"
-},
-{
-"t": "Brain Leak w/ D9 (R)",
-"s": "2026-12-27T23:00:00.000Z",
-"e": "2026-12-28T00:00:00.000Z",
-"img": ""
-},
-{
 "t": "Tape Escape w/ Jamie Nu",
 "s": "2026-12-28T09:00:00.000Z",
 "e": "2026-12-28T10:00:00.000Z",
@@ -2303,6 +2267,336 @@
 "s": "2027-01-03T23:00:00.000Z",
 "e": "2027-01-04T00:00:00.000Z",
 "img": ""
+},
+{
+"t": "Early Doors (R)",
+"s": "2027-01-04T10:00:00.000Z",
+"e": "2027-01-04T12:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T13:59:31Z-512x512.jpeg"
+},
+{
+"t": "Mosaico w/ openthenext",
+"s": "2027-01-04T15:00:00.000Z",
+"e": "2027-01-04T16:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T14:01:19Z-512x512.jpeg"
+},
+{
+"t": "World's Most Beautiful Music w/ Kaltwaßer (R)",
+"s": "2027-01-04T16:00:00.000Z",
+"e": "2027-01-04T17:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-07-10T14:13:38Z-512x512.jpg"
+},
+{
+"t": "Martyn Reid (R)",
+"s": "2027-01-04T19:00:00.000Z",
+"e": "2027-01-04T20:00:00.000Z",
+"img": ""
+},
+{
+"t": "Trax Mori w/ Emmanuel L. Spinelli (R)",
+"s": "2027-01-04T20:00:00.000Z",
+"e": "2027-01-04T21:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-07-10T14:21:01Z-512x512.jpg"
+},
+{
+"t": "Sonic Cynefin with Mochyn Daer",
+"s": "2027-01-04T21:00:00.000Z",
+"e": "2027-01-04T22:00:00.000Z",
+"img": ""
+},
+{
+"t": "Jonny Broth (R)",
+"s": "2027-01-04T22:00:00.000Z",
+"e": "2027-01-04T23:00:00.000Z",
+"img": ""
+},
+{
+"t": "Leisureware (R)",
+"s": "2027-01-05T09:00:00.000Z",
+"e": "2027-01-05T10:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T14:08:31Z-512x512.jpeg"
+},
+{
+"t": "Ships In The Night w/ DJ utu (R)",
+"s": "2027-01-05T10:00:00.000Z",
+"e": "2027-01-05T11:00:00.000Z",
+"img": ""
+},
+{
+"t": "Sanguine Sounds w/ Switch Back Smith",
+"s": "2027-01-05T14:00:00.000Z",
+"e": "2027-01-05T15:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T15:16:54Z-512x512.jpeg"
+},
+{
+"t": "Diminishing Returns",
+"s": "2027-01-05T16:00:00.000Z",
+"e": "2027-01-05T17:00:00.000Z",
+"img": ""
+},
+{
+"t": "Solid Mates w/ Joe House",
+"s": "2027-01-05T18:00:00.000Z",
+"e": "2027-01-05T19:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-27T14:01:36Z-512x512.jpeg"
+},
+{
+"t": "SCALER",
+"s": "2027-01-05T19:00:00.000Z",
+"e": "2027-01-05T20:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T15:56:39Z-512x512.jpeg"
+},
+{
+"t": "Plaque",
+"s": "2027-01-05T20:00:00.000Z",
+"e": "2027-01-05T22:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-27T13:59:24Z-512x512.jpeg"
+},
+{
+"t": "Sweet Galenas w/ Rosie Solomon",
+"s": "2027-01-05T22:00:00.000Z",
+"e": "2027-01-05T23:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-07-30T09:41:16Z-512x512.jpg"
+},
+{
+"t": "weather report w/ ewa",
+"s": "2027-01-06T12:00:00.000Z",
+"e": "2027-01-06T13:00:00.000Z",
+"img": ""
+},
+{
+"t": "HAAR w/ Ben Rothes",
+"s": "2027-01-06T13:00:00.000Z",
+"e": "2027-01-06T14:00:00.000Z",
+"img": ""
+},
+{
+"t": "Back To The Future w/ Murphy McFly",
+"s": "2027-01-06T17:00:00.000Z",
+"e": "2027-01-06T19:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T14:39:26Z-512x512.jpeg"
+},
+{
+"t": "Hellfire Video Club",
+"s": "2027-01-06T19:00:00.000Z",
+"e": "2027-01-06T21:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T15:14:48Z-512x512.jpeg"
+},
+{
+"t": "Infinite Spirit Music",
+"s": "2027-01-06T21:00:00.000Z",
+"e": "2027-01-06T22:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T14:31:55Z-512x512.jpeg"
+},
+{
+"t": "The Rest Is Noise w/ Haime",
+"s": "2027-01-07T12:00:00.000Z",
+"e": "2027-01-07T13:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-16T09:47:00Z-512x512.jpeg"
+},
+{
+"t": "Viridian Vault",
+"s": "2027-01-07T13:00:00.000Z",
+"e": "2027-01-07T14:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T15:49:09Z-512x512.jpeg"
+},
+{
+"t": "Esther",
+"s": "2027-01-07T14:00:00.000Z",
+"e": "2027-01-07T15:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T16:52:17Z-512x512.jpeg"
+},
+{
+"t": "Amaia",
+"s": "2027-01-07T16:00:00.000Z",
+"e": "2027-01-07T17:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-27T13:43:46Z-512x512.jpeg"
+},
+{
+"t": "All Fruits Ripe",
+"s": "2027-01-07T17:00:00.000Z",
+"e": "2027-01-07T18:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T16:59:16Z-512x512.jpeg"
+},
+{
+"t": "Circadian Rhythms w/ Caro",
+"s": "2027-01-07T18:00:00.000Z",
+"e": "2027-01-07T19:00:00.000Z",
+"img": ""
+},
+{
+"t": "Bex",
+"s": "2027-01-07T20:00:00.000Z",
+"e": "2027-01-07T21:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-31T11:29:24Z-512x512.jpeg"
+},
+{
+"t": "Public Affair",
+"s": "2027-01-07T21:00:00.000Z",
+"e": "2027-01-07T23:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-27T14:46:10Z-512x512.jpeg"
+},
+{
+"t": "Uncanny",
+"s": "2027-01-08T00:00:00.000Z",
+"e": "2027-01-08T01:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-30T16:19:02Z-512x512.jpeg"
+},
+{
+"t": "Trust Waves w/ State O",
+"s": "2027-01-08T09:00:00.000Z",
+"e": "2027-01-08T10:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-09-10T12:48:01Z-512x512.jpg"
+},
+{
+"t": "Morning Glory w/ Monika Taneska",
+"s": "2027-01-08T10:00:00.000Z",
+"e": "2027-01-08T12:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-27T14:43:44Z-512x512.jpeg"
+},
+{
+"t": "slow roasted w/ dj peanut",
+"s": "2027-01-08T14:00:00.000Z",
+"e": "2027-01-08T15:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-06-10T15:18:06Z-512x512.jpeg"
+},
+{
+"t": "Gramrcy",
+"s": "2027-01-08T18:00:00.000Z",
+"e": "2027-01-08T19:00:00.000Z",
+"img": ""
+},
+{
+"t": "Plantera",
+"s": "2027-01-08T19:00:00.000Z",
+"e": "2027-01-08T20:00:00.000Z",
+"img": ""
+},
+{
+"t": "Melodic Odds w/ Rosie Ama",
+"s": "2027-01-08T20:00:00.000Z",
+"e": "2027-01-08T21:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-30T16:22:32Z-512x512.jpeg"
+},
+{
+"t": "Attitude Radio Club w/ Dr. Oso",
+"s": "2027-01-08T21:00:00.000Z",
+"e": "2027-01-08T22:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-09-10T13:23:16Z-512x512.jpg"
+},
+{
+"t": "Basic Instinct",
+"s": "2027-01-09T00:00:00.000Z",
+"e": "2027-01-09T01:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T17:36:24Z-512x512.jpeg"
+},
+{
+"t": "Voidstepping",
+"s": "2027-01-09T09:00:00.000Z",
+"e": "2027-01-09T10:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-11T17:12:49Z-512x512.jpeg"
+},
+{
+"t": "Sonic Stew",
+"s": "2027-01-09T10:00:00.000Z",
+"e": "2027-01-09T11:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T15:54:38Z-512x512.jpeg"
+},
+{
+"t": "Patchwork",
+"s": "2027-01-09T11:00:00.000Z",
+"e": "2027-01-09T12:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-11T17:40:33Z-512x512.jpeg"
+},
+{
+"t": "Testament w/ Dom Porter",
+"s": "2027-01-09T12:00:00.000Z",
+"e": "2027-01-09T13:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-06-10T13:54:50Z-512x512.jpeg"
+},
+{
+"t": "Jumble Sale Radio",
+"s": "2027-01-09T14:00:00.000Z",
+"e": "2027-01-09T15:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-11T17:52:41Z-512x512.jpeg"
+},
+{
+"t": "All Fruits Ripe",
+"s": "2027-01-09T15:00:00.000Z",
+"e": "2027-01-09T16:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T17:00:22Z-512x512.jpeg"
+},
+{
+"t": "Overdraft",
+"s": "2027-01-09T16:00:00.000Z",
+"e": "2027-01-09T17:00:00.000Z",
+"img": ""
+},
+{
+"t": "Cosmic Relief",
+"s": "2027-01-09T17:00:00.000Z",
+"e": "2027-01-09T18:00:00.000Z",
+"img": ""
+},
+{
+"t": "The Kelan Show",
+"s": "2027-01-09T18:00:00.000Z",
+"e": "2027-01-09T19:00:00.000Z",
+"img": ""
+},
+{
+"t": "Tutamen",
+"s": "2027-01-09T19:00:00.000Z",
+"e": "2027-01-09T20:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-31T11:29:55Z-512x512.jpeg"
+},
+{
+"t": "Dream Sequence",
+"s": "2027-01-10T07:00:00.000Z",
+"e": "2027-01-10T08:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-16T15:29:11Z-512x512.jpeg"
+},
+{
+"t": "Plaça Tripi",
+"s": "2027-01-10T15:00:00.000Z",
+"e": "2027-01-10T16:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-12T16:31:32Z-512x512.jpeg"
+},
+{
+"t": "Stiff Pigeon",
+"s": "2027-01-10T16:00:00.000Z",
+"e": "2027-01-10T18:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T17:30:20Z-512x512.jpeg"
+},
+{
+"t": "Surface Noise",
+"s": "2027-01-10T18:00:00.000Z",
+"e": "2027-01-10T19:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T17:31:31Z-512x512.jpeg"
+},
+{
+"t": "Radio Limbo",
+"s": "2027-01-10T19:00:00.000Z",
+"e": "2027-01-10T20:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-11T17:26:01Z-512x512.jpeg"
+},
+{
+"t": "Strange Places",
+"s": "2027-01-10T20:00:00.000Z",
+"e": "2027-01-10T21:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-10T18:07:01Z-512x512.jpeg"
+},
+{
+"t": "Act Normal",
+"s": "2027-01-10T21:00:00.000Z",
+"e": "2027-01-10T22:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-28T17:44:10Z-512x512.jpeg"
+},
+{
+"t": "Intersection w/ Kohei Kamoto & Mamoru Watanabe",
+"s": "2027-01-10T23:00:00.000Z",
+"e": "2027-01-11T00:00:00.000Z",
+"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T16:20:29Z-512x512.jpeg"
 }
 ]
 }
