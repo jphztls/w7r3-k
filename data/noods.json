@@ -1741,36 +1741,6 @@
 ],
 "schedule": [
 {
-"t": "Room 121 is a spiral w/ Chelsea Ann (R)",
-"s": "2026-12-31T10:00:00.000Z",
-"e": "2026-12-31T11:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-07-15T12:57:05Z-512x512.jpg"
-},
-{
-"t": "Beautify Junkyards - From Lisbon With Love (R)",
-"s": "2026-12-31T11:00:00.000Z",
-"e": "2026-12-31T12:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-12-16T15:07:46Z-512x512.jpeg"
-},
-{
-"t": "An Hour For: Elliott Smith w/ R.E.D (R)",
-"s": "2026-12-31T12:00:00.000Z",
-"e": "2026-12-31T13:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2024-11-29T15:23:40Z-512x512.jpeg"
-},
-{
-"t": "Tiny Bliss w/ Melisa (R)",
-"s": "2026-12-31T13:00:00.000Z",
-"e": "2026-12-31T14:00:00.000Z",
-"img": ""
-},
-{
-"t": "S.I.T.W.S.M. (R)",
-"s": "2026-12-31T14:00:00.000Z",
-"e": "2026-12-31T15:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-01-27T13:46:33Z-512x512.jpeg"
-},
-{
 "t": "Saskia (R)",
 "s": "2026-12-31T15:00:00.000Z",
 "e": "2026-12-31T16:00:00.000Z",
