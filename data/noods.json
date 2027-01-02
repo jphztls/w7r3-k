@@ -1741,24 +1741,6 @@
 ],
 "schedule": [
 {
-"t": "Winkles (R)",
-"s": "2027-01-01T20:00:00.000Z",
-"e": "2027-01-01T22:00:00.000Z",
-"img": ""
-},
-{
-"t": "Synodig w/ Maelita (R)",
-"s": "2027-01-01T22:00:00.000Z",
-"e": "2027-01-01T23:00:00.000Z",
-"img": ""
-},
-{
-"t": "Peppermint Candy w/ Tetsumasa (R)",
-"s": "2027-01-01T23:00:00.000Z",
-"e": "2027-01-02T00:00:00.000Z",
-"img": "https://d4mt18vwj73wk.cloudfront.net/artistImage/2025-09-25T15:00:10Z-1024x1024.jpg"
-},
-{
 "t": "Tribute to Angelo Badalamenti w/ Break Mode (R)",
 "s": "2027-01-02T12:00:00.000Z",
 "e": "2027-01-02T13:00:00.000Z",
